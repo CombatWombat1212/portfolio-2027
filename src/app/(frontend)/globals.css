@@ -42,8 +42,8 @@
   --breakpoint-lg: 64rem;
   --breakpoint-xl: 80rem;
   --breakpoint-2xl: 86rem;
-  --font-mono: var(--font-geist-mono);
-  --font-sans: var(--font-geist-sans);
+  --font-primary: var(--font-pp-editorial-new), serif;
+  --font-secondary: var(--font-mozilla-text), sans-serif;
 }
 
 @layer utilities {
@@ -106,7 +106,7 @@
   /* --destructive-foreground: oklch(57.7% 0.245 27.325deg); */
   --border: oklch(100% 0 89.9);
   /* --input: oklch(92.2% 0 0deg); */
-  /* --ring: oklch(70.8% 0 0deg); */
+  --ring: oklch(100% 0 89.9);
   /* --chart-1: oklch(64.6% 0.222 41.116deg); */
   /* --chart-2: oklch(60% 0.118 184.704deg); */
   /* --chart-3: oklch(39.8% 0.07 227.392deg); */
@@ -116,8 +116,6 @@
   /* --success: oklch(78% 0.08 200deg);
   --warning: oklch(89% 0.1 75deg);
   --error: oklch(75% 0.15 25deg); */
-
-  --color: #ff0000;
 }
 
 @theme inline {
@@ -139,7 +137,7 @@
   /* --color-destructive-foreground: var(--destructive-foreground); */
   --color-border: var(--border);
   /* --color-input: var(--input); */
-  /* --color-ring: var(--ring); */
+  --color-ring: var(--ring);
   /* --color-chart-1: var(--chart-1); */
   /* --color-chart-2: var(--chart-2); */
   /* --color-chart-3: var(--chart-3); */
@@ -168,5 +166,6 @@
   }
   body {
     @apply bg-background text-foreground min-h-[100vh] flex flex-col;
+    font-family: var(--font-secondary);
   }
 }
