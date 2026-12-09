@@ -15,10 +15,10 @@ import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
 // import { Banner } from '../../blocks/_Banner/config'
 // Disabled block, code kept for reference in src/blocks/_Code
 // import { Code } from '../../blocks/_Code/config'
-import { MediaBlock } from '../../blocks/MediaBlock/config'
+import { MediaBlock } from '../../blocks/Media/config'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { populateAuthors } from './hooks/populateAuthors'
-import { revalidateDelete, revalidatePost } from './hooks/revalidatePost'
+import { revalidateDelete, revalidateWork } from './hooks/revalidateWork'
 
 import {
   MetaDescriptionField,
@@ -29,17 +29,17 @@ import {
 } from '@payloadcms/plugin-seo/fields'
 import { slugField } from 'payload'
 
-export const Posts: CollectionConfig<'posts'> = {
-  slug: 'posts',
+export const Works: CollectionConfig<'works'> = {
+  slug: 'works',
   access: {
     create: authenticated,
     delete: authenticated,
     read: authenticatedOrPublished,
     update: authenticated,
   },
-  // This config controls what's populated by default when a post is referenced
+  // This config controls what's populated by default when a work is referenced
   // https://payloadcms.com/docs/queries/select#defaultpopulate-collection-config-property
-  // Type safe if the collection slug generic is passed to `CollectionConfig` - `CollectionConfig<'posts'>
+  // Type safe if the collection slug generic is passed to `CollectionConfig` - `CollectionConfig<'works'>
   defaultPopulate: {
     title: true,
     slug: true,
@@ -55,14 +55,14 @@ export const Posts: CollectionConfig<'posts'> = {
       url: ({ data, req }) =>
         generatePreviewPath({
           slug: data?.slug,
-          collection: 'posts',
+          collection: 'works',
           req,
         }),
     },
     preview: (data, { req }) =>
       generatePreviewPath({
         slug: data?.slug as string,
-        collection: 'posts',
+        collection: 'works',
         req,
       }),
     useAsTitle: 'title',
@@ -113,7 +113,7 @@ export const Posts: CollectionConfig<'posts'> = {
         {
           fields: [
             {
-              name: 'relatedPosts',
+              name: 'relatedWorks',
               type: 'relationship',
               admin: {
                 position: 'sidebar',
@@ -126,7 +126,7 @@ export const Posts: CollectionConfig<'posts'> = {
                 }
               },
               hasMany: true,
-              relationTo: 'posts',
+              relationTo: 'works',
             },
             {
               name: 'categories',
@@ -225,7 +225,7 @@ export const Posts: CollectionConfig<'posts'> = {
     slugField(),
   ],
   hooks: {
-    afterChange: [revalidatePost],
+    afterChange: [revalidateWork],
     afterRead: [populateAuthors],
     afterDelete: [revalidateDelete],
   },

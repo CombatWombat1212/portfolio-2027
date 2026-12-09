@@ -85,8 +85,8 @@ export default buildConfig({
 ```ts
 import type { CollectionConfig } from 'payload'
 
-export const Posts: CollectionConfig = {
-  slug: 'posts',
+export const Works: CollectionConfig = {
+  slug: 'works',
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'author', 'status', 'createdAt'],
@@ -127,8 +127,8 @@ For all field types (array, blocks, point, join, virtual, conditional, etc.), se
 ### Hook Example
 
 ```ts
-export const Posts: CollectionConfig = {
-  slug: 'posts',
+export const Works: CollectionConfig = {
+  slug: 'works',
   hooks: {
     beforeChange: [
       async ({ data, operation }) => {
@@ -158,7 +158,7 @@ export const adminOnly: Access = ({ req }) => {
 }
 
 // Row-level access control
-export const ownPostsOnly: Access = ({ req }) => {
+export const ownWorksOnly: Access = ({ req }) => {
   const user = req.user as User
   if (!user) return false
   if (user.roles?.includes('admin')) return true
@@ -173,8 +173,8 @@ export const ownPostsOnly: Access = ({ req }) => {
 
 ```ts
 // Local API
-const posts = await payload.find({
-  collection: 'posts',
+const works = await payload.find({
+  collection: 'works',
   where: {
     status: { equals: 'published' },
     'author.name': { contains: 'john' },
@@ -185,16 +185,16 @@ const posts = await payload.find({
 })
 
 // Query with populated relationships
-const post = await payload.findByID({
-  collection: 'posts',
+const work = await payload.findByID({
+  collection: 'works',
   id: '123',
   depth: 2, // Populates relationships (default is 2)
 })
 // Returns: { author: { id: "user123", name: "John" } }
 
 // Without depth, relationships return IDs only
-const post = await payload.findByID({
-  collection: 'posts',
+const work = await payload.findByID({
+  collection: 'works',
   id: '123',
   depth: 0,
 })
@@ -213,11 +213,11 @@ import config from '@payload-config'
 export async function GET() {
   const payload = await getPayload({ config })
 
-  const posts = await payload.find({
-    collection: 'posts',
+  const works = await payload.find({
+    collection: 'works',
   })
 
-  return Response.json(posts)
+  return Response.json(works)
 }
 
 // In Server Components
@@ -226,9 +226,9 @@ import config from '@payload-config'
 
 export default async function Page() {
   const payload = await getPayload({ config })
-  const { docs } = await payload.find({ collection: 'posts' })
+  const { docs } = await payload.find({ collection: 'works' })
 
-  return <div>{docs.map(post => <h1 key={post.id}>{post.title}</h1>)}</div>
+  return <div>{docs.map(work => <h1 key={work.id}>{work.title}</h1>)}</div>
 }
 ```
 
@@ -241,13 +241,13 @@ export default async function Page() {
 ```ts
 // ❌ SECURITY BUG: Passes user but ignores their permissions
 await payload.find({
-  collection: 'posts',
+  collection: 'works',
   user: someUser, // Access control is BYPASSED!
 })
 
 // ✅ SECURE: Actually enforces the user's permissions
 await payload.find({
-  collection: 'posts',
+  collection: 'works',
   user: someUser,
   overrideAccess: false, // REQUIRED for access control
 })
@@ -306,7 +306,7 @@ hooks: {
   afterChange: [
     async ({ doc, req }) => {
       await req.payload.update({
-        collection: 'posts',
+        collection: 'works',
         id: doc.id,
         data: { views: doc.views + 1 },
         req,
@@ -322,7 +322,7 @@ hooks: {
       if (context.skipHooks) return
 
       await req.payload.update({
-        collection: 'posts',
+        collection: 'works',
         id: doc.id,
         data: { views: doc.views + 1 },
         context: { skipHooks: true },
@@ -345,7 +345,7 @@ src/
 │   └── (payload)/
 │       └── admin/[[...segments]]/page.tsx
 ├── collections/
-│   ├── Posts.ts
+│   ├── Works.ts
 │   ├── Media.ts
 │   └── Users.ts
 ├── globals/
@@ -369,7 +369,7 @@ export default buildConfig({
 })
 
 // Usage
-import type { Post, User } from '@/payload-types'
+import type { Work, User } from '@/payload-types'
 ```
 
 ## Common Gotchas

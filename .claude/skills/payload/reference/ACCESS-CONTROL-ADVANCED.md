@@ -22,8 +22,8 @@ export const localeSpecificAccess: Access = ({ req: { user, locale } }) => {
 }
 
 // Usage in collection
-export const Posts: CollectionConfig = {
-  slug: 'posts',
+export const Works: CollectionConfig = {
+  slug: 'works',
   access: {
     read: localeSpecificAccess,
   },
@@ -272,8 +272,8 @@ export function createRoleBasedAccess(roles: string[]): Access {
 const adminOrEditor = createRoleBasedAccess(['admin', 'editor'])
 const moderatorAccess = createRoleBasedAccess(['admin', 'moderator'])
 
-export const Posts: CollectionConfig = {
-  slug: 'posts',
+export const Works: CollectionConfig = {
+  slug: 'works',
   access: {
     create: adminOrEditor,
     update: adminOrEditor,
@@ -426,7 +426,7 @@ export const BasicCollection: CollectionConfig = {
 import type { CollectionConfig } from 'payload'
 
 export const PublicAuthCollection: CollectionConfig = {
-  slug: 'posts',
+  slug: 'works',
   access: {
     // Only admins/editors can create
     create: ({ req: { user } }) => {
@@ -558,7 +558,7 @@ export const timedAsyncAccess: Access = async ({ req }) => {
 ```ts
 // In test/development
 const testAccess = await payload.find({
-  collection: 'posts',
+  collection: 'works',
   overrideAccess: false, // Enforce access control
   user: undefined, // Simulate no user
 })

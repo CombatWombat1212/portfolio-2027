@@ -6,15 +6,15 @@ import { home } from './home'
 import { image1 } from './image-1'
 import { image2 } from './image-2'
 import { imageHero1 } from './image-hero-1'
-import { post1 } from './post-1'
-import { post2 } from './post-2'
-import { post3 } from './post-3'
+import { work1 } from './work-1'
+import { work2 } from './work-2'
+import { work3 } from './work-3'
 
 const collections: CollectionSlug[] = [
   'categories',
   'media',
   'pages',
-  'posts',
+  'works',
   'forms',
   'form-submissions',
   'search',
@@ -138,57 +138,57 @@ export const seed = async ({
     ),
   ])
 
-  payload.logger.info(`— Seeding posts...`)
+  payload.logger.info(`— Seeding works...`)
 
-  // Do not create posts with `Promise.all` because we want the posts to be created in order
+  // Do not create works with `Promise.all` because we want the works to be created in order
   // This way we can sort them by `createdAt` or `publishedAt` and they will be in the expected order
-  const post1Doc = await payload.create({
-    collection: 'posts',
+  const work1Doc = await payload.create({
+    collection: 'works',
     depth: 0,
     context: {
       disableRevalidate: true,
     },
-    data: post1({ heroImage: image1Doc, blockImage: image2Doc, author: demoAuthor }),
+    data: work1({ heroImage: image1Doc, blockImage: image2Doc, author: demoAuthor }),
   })
 
-  const post2Doc = await payload.create({
-    collection: 'posts',
+  const work2Doc = await payload.create({
+    collection: 'works',
     depth: 0,
     context: {
       disableRevalidate: true,
     },
-    data: post2({ heroImage: image2Doc, blockImage: image3Doc, author: demoAuthor }),
+    data: work2({ heroImage: image2Doc, blockImage: image3Doc, author: demoAuthor }),
   })
 
-  const post3Doc = await payload.create({
-    collection: 'posts',
+  const work3Doc = await payload.create({
+    collection: 'works',
     depth: 0,
     context: {
       disableRevalidate: true,
     },
-    data: post3({ heroImage: image3Doc, blockImage: image1Doc, author: demoAuthor }),
+    data: work3({ heroImage: image3Doc, blockImage: image1Doc, author: demoAuthor }),
   })
 
-  // update each post with related posts
+  // update each work with related works
   await payload.update({
-    id: post1Doc.id,
-    collection: 'posts',
+    id: work1Doc.id,
+    collection: 'works',
     data: {
-      relatedPosts: [post2Doc.id, post3Doc.id],
+      relatedWorks: [work2Doc.id, work3Doc.id],
     },
   })
   await payload.update({
-    id: post2Doc.id,
-    collection: 'posts',
+    id: work2Doc.id,
+    collection: 'works',
     data: {
-      relatedPosts: [post1Doc.id, post3Doc.id],
+      relatedWorks: [work1Doc.id, work3Doc.id],
     },
   })
   await payload.update({
-    id: post3Doc.id,
-    collection: 'posts',
+    id: work3Doc.id,
+    collection: 'works',
     data: {
-      relatedPosts: [post1Doc.id, post2Doc.id],
+      relatedWorks: [work1Doc.id, work2Doc.id],
     },
   })
 
@@ -225,8 +225,8 @@ export const seed = async ({
           {
             link: {
               type: 'custom',
-              label: 'Posts',
-              url: '/posts',
+              label: 'Works',
+              url: '/works',
             },
           },
           {

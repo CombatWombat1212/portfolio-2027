@@ -51,8 +51,8 @@ User makes request
 ```ts
 import type { CollectionConfig, Access } from 'payload'
 
-export const Posts: CollectionConfig = {
-  slug: 'posts',
+export const Works: CollectionConfig = {
+  slug: 'works',
   access: {
     // Boolean: Only authenticated users can create
     create: ({ req: { user } }) => Boolean(user),
@@ -73,7 +73,7 @@ export const Posts: CollectionConfig = {
     delete: async ({ req, id }) => {
       const hasComments = await req.payload.count({
         collection: 'comments',
-        where: { post: { equals: id } },
+        where: { work: { equals: id } },
       })
       return hasComments === 0
     },
@@ -189,8 +189,8 @@ export const adminsOrSelf: Access = ({ req: { user } }) => {
 }
 
 // Usage
-export const Posts: CollectionConfig = {
-  slug: 'posts',
+export const Works: CollectionConfig = {
+  slug: 'works',
   access: {
     create: authenticated,
     read: authenticatedOrPublished,
@@ -435,8 +435,8 @@ const tenantAccess: Access = ({ req: { user } }) => {
   }
 }
 
-export const Posts: CollectionConfig = {
-  slug: 'posts',
+export const Works: CollectionConfig = {
+  slug: 'works',
   access: {
     create: tenantAccess,
     read: tenantAccess,
@@ -657,13 +657,13 @@ access: {
    ```ts
    // ❌ WRONG: Passes user but bypasses access control (default behavior)
    await payload.find({
-     collection: 'posts',
+     collection: 'works',
      user: someUser, // User is ignored for access control!
    })
 
    // ✅ CORRECT: Respects the user's permissions
    await payload.find({
-     collection: 'posts',
+     collection: 'works',
      user: someUser,
      overrideAccess: false, // Required to enforce access control
    })

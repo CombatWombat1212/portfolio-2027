@@ -68,7 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     pages: Page;
-    posts: Post;
+    works: Work;
     media: Media;
     categories: Category;
     users: User;
@@ -90,7 +90,7 @@ export interface Config {
   };
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
-    posts: PostsSelect<false> | PostsSelect<true>;
+    works: WorksSelect<false> | WorksSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -186,8 +186,8 @@ export interface Page {
                   value: string | Page;
                 } | null)
               | ({
-                  relationTo: 'posts';
-                  value: string | Post;
+                  relationTo: 'works';
+                  value: string | Work;
                 } | null);
             url?: string | null;
             label: string;
@@ -222,9 +222,9 @@ export interface Page {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "posts".
+ * via the `definition` "works".
  */
-export interface Post {
+export interface Work {
   id: string;
   title: string;
   heroImage?: (string | null) | Media;
@@ -243,7 +243,7 @@ export interface Post {
     };
     [k: string]: unknown;
   };
-  relatedPosts?: (string | Post)[] | null;
+  relatedWorks?: (string | Work)[] | null;
   categories?: (string | Category)[] | null;
   meta?: {
     title?: string | null;
@@ -791,8 +791,8 @@ export interface Redirect {
           value: string | Page;
         } | null)
       | ({
-          relationTo: 'posts';
-          value: string | Post;
+          relationTo: 'works';
+          value: string | Work;
         } | null);
     url?: string | null;
   };
@@ -827,8 +827,8 @@ export interface Search {
   title?: string | null;
   priority?: number | null;
   doc: {
-    relationTo: 'posts';
-    value: string | Post;
+    relationTo: 'works';
+    value: string | Work;
   };
   slug?: string | null;
   meta?: {
@@ -968,8 +968,8 @@ export interface PayloadLockedDocument {
         value: string | Page;
       } | null)
     | ({
-        relationTo: 'posts';
-        value: string | Post;
+        relationTo: 'works';
+        value: string | Work;
       } | null)
     | ({
         relationTo: 'media';
@@ -1182,13 +1182,13 @@ export interface FormBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "posts_select".
+ * via the `definition` "works_select".
  */
-export interface PostsSelect<T extends boolean = true> {
+export interface WorksSelect<T extends boolean = true> {
   title?: T;
   heroImage?: T;
   content?: T;
-  relatedPosts?: T;
+  relatedWorks?: T;
   categories?: T;
   meta?:
     | T
@@ -1641,8 +1641,8 @@ export interface Header {
                 value: string | Page;
               } | null)
             | ({
-                relationTo: 'posts';
-                value: string | Post;
+                relationTo: 'works';
+                value: string | Work;
               } | null);
           url?: string | null;
           label: string;
@@ -1670,8 +1670,8 @@ export interface Footer {
                 value: string | Page;
               } | null)
             | ({
-                relationTo: 'posts';
-                value: string | Post;
+                relationTo: 'works';
+                value: string | Work;
               } | null);
           url?: string | null;
           label: string;
@@ -1752,8 +1752,8 @@ export interface TaskSchedulePublish {
           value: string | Page;
         } | null)
       | ({
-          relationTo: 'posts';
-          value: string | Post;
+          relationTo: 'works';
+          value: string | Work;
         } | null);
     global?: string | null;
     user?: {

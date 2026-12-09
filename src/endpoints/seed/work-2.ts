@@ -1,7 +1,7 @@
 import { RequiredDataFromCollectionSlug } from 'payload'
-import type { PostArgs } from './post-1'
+import type { WorkArgs } from './work-1'
 
-export const post2: (args: PostArgs) => RequiredDataFromCollectionSlug<'posts'> = ({
+export const work2: (args: WorkArgs) => RequiredDataFromCollectionSlug<'works'> = ({
   heroImage,
   blockImage,
   author,
@@ -60,7 +60,7 @@ export const post2: (args: PostArgs) => RequiredDataFromCollectionSlug<'posts'> 
                           format: 0,
                           mode: 'normal',
                           style: '',
-                          text: ' This content is fabricated and for demonstration purposes only. To edit this post, ',
+                          text: ' This content is fabricated and for demonstration purposes only. To edit this work, ',
                           version: 1,
                         },
                         {
@@ -226,7 +226,7 @@ export const post2: (args: PostArgs) => RequiredDataFromCollectionSlug<'posts'> 
       image: heroImage.id,
       title: 'Global Gaze: Beyond the Headlines',
     },
-    relatedPosts: [], // this is populated by the seed script
+    relatedWorks: [], // this is populated by the seed script
     title: 'Global Gaze: Beyond the Headlines',
   }
 }
