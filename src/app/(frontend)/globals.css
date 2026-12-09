@@ -1,13 +1,7 @@
 @import 'tailwindcss';
-@import 'tw-animate-css';
-
 @config '../../../tailwind.config.mjs';
-
-@custom-variant sm (@media (width >= theme(--breakpoint-sm)));
-@custom-variant md (@media (width >= theme(--breakpoint-md)));
-@custom-variant lg (@media (width >= theme(--breakpoint-lg)));
-@custom-variant xl (@media (width >= theme(--breakpoint-xl)));
-@custom-variant 2xl (@media (width >= theme(--breakpoint-2xl)));
+/* @import 'tw-animate-css'; */
+/* @plugin "@tailwindcss/typography"; */
 
 @layer base {
   h1,
@@ -21,21 +15,6 @@
   }
 }
 
-@plugin "@tailwindcss/typography";
-
-@source inline("lg:col-span-4");
-@source inline("lg:col-span-6");
-@source inline("lg:col-span-8");
-@source inline("lg:col-span-12");
-@source inline("border-border");
-@source inline("bg-card");
-@source inline("border-error");
-@source inline("bg-error/30");
-@source inline("border-success");
-@source inline("bg-success/30");
-@source inline("border-warning");
-@source inline("bg-warning/30");
-
 @theme {
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;
@@ -46,48 +25,102 @@
   --font-secondary: var(--font-mozilla-text), sans-serif;
 }
 
-@layer utilities {
-  .container {
-    width: 100%;
-    margin-inline: auto;
-    padding-inline: 1rem;
+@layer components {
+  h1,
+  .type-h1,
+  .prose h1 {
+    font-family: var(--font-primary);
+    font-size: 5.625rem;
+    /* font-size: clamp(2.8125rem, 2.8125rem + ((100vw - 20rem) / 44) * 2.8125, 5.625rem); */
+    font-style: normal;
+    font-weight: 400;
+    line-height: 130%;
+    letter-spacing: -2%;
   }
 
-  @variant sm {
-    .container {
-      max-width: var(--breakpoint-sm);
-    }
+  h2,
+  .type-h2,
+  .prose h2 {
+    font-family: var(--font-primary);
+    font-size: 3.75rem;
+    /* font-size: clamp(2.0625rem, 2.0625rem + ((100vw - 20rem) / 44) * 1.6875, 3.75rem); */
+    font-style: normal;
+    font-weight: 400;
+    line-height: 130%;
   }
 
-  @variant md {
-    .container {
-      max-width: var(--breakpoint-md);
-      padding-inline: 2rem;
-    }
+  h3,
+  .type-h3,
+  .prose h3 {
+    font-family: var(--font-secondary);
+    font-size: 2.125rem;
+    /* font-size: clamp(1.59375rem, 1.59375rem + ((100vw - 20rem) / 44) * 0.53125, 2.125rem); */
+    font-style: normal;
+    font-weight: 600;
+    line-height: 130%;
+    letter-spacing: -5%;
   }
 
-  @variant lg {
-    .container {
-      max-width: var(--breakpoint-lg);
-    }
+  h4,
+  .type-h4,
+  .prose h4 {
+    font-family: var(--font-secondary);
+    font-size: 1.5rem;
+    /* font-size: clamp(1.35rem, 1.35rem + ((100vw - 20rem) / 44) * 0.15, 1.5rem); */
+    font-style: normal;
+    font-weight: 500;
+    line-height: 140%;
+    letter-spacing: -5%;
   }
 
-  @variant xl {
-    .container {
-      max-width: var(--breakpoint-xl);
-    }
+  h5,
+  .type-h5,
+  .prose h5 {
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    /* font-size: clamp(1rem, 1rem + ((100vw - 20rem) / 44) * 0, 1rem); */
+    font-style: normal;
+    font-weight: 700;
+    line-height: 150%;
+    letter-spacing: -2%;
   }
 
-  @variant 2xl {
-    .container {
-      max-width: var(--breakpoint-2xl);
-    }
+  h6,
+  .type-h6,
+  .prose h6 {
+    font-family: var(--font-primary);
+    font-size: 1.038rem;
+    /* font-size: clamp(1.038rem, 1.038rem + ((100vw - 20rem) / 44) * 0, 1.038rem); */
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    letter-spacing: -5%;
+  }
+
+  p,
+  .type-body,
+  .prose p {
+    font-family: var(--font-secondary);
+    font-size: 1rem;
+    /* font-size: clamp(1rem, 1rem + ((100vw - 20rem) / 44) * 0, 1rem); */
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%;
+    letter-spacing: -2%;
+  }
+
+  .type-caption {
+    font-family: var(--font-secondary);
+    font-size: 0.875rem;
+    /* font-size: clamp(0.875rem, 0.875rem + ((100vw - 20rem) / 44) * 0, 0.875rem); */
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%;
+    letter-spacing: -2%;
   }
 }
 
 :root {
-  color-scheme: light;
-
   --background: oklch(0% 0 0);
   --foreground: oklch(100% 0 89.9);
   /* --card: oklch(96.5% 0.005 265deg); */
