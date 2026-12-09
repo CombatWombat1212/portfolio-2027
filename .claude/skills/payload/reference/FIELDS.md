@@ -448,8 +448,8 @@ const conditionalField: TextField = {
 const typeField: SelectField = {
   name: 'type',
   type: 'select',
-  options: ['none', 'highImpact', 'mediumImpact', 'lowImpact'],
-  defaultValue: 'lowImpact',
+  options: ['none', 'home', 'secondary'],
+  defaultValue: 'secondary',
 }
 
 const mediaField: UploadField = {
@@ -457,7 +457,7 @@ const mediaField: UploadField = {
   type: 'upload',
   relationTo: 'media',
   admin: {
-    condition: (_, { type } = {}) => ['highImpact', 'mediumImpact'].includes(type),
+    condition: (_, { type } = {}) => ['home'].includes(type),
   },
   required: true,
 }

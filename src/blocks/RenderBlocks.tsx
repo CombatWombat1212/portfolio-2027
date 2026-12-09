@@ -6,16 +6,31 @@ import type { Page } from '@/payload-types'
 // import { ArchiveBlock } from '@/blocks/_ArchiveBlock/Component'
 // Disabled block, code kept for reference in src/blocks/_CallToAction
 // import { CallToActionBlock } from '@/blocks/_CallToAction/Component'
-import { ContentBlock } from '@/blocks/Content/Component'
+// import { ContentBlock } from '@/blocks/Content/Component'
+
+import { ContentGalleryBlock } from '@/blocks/ContentGallery/Component'
+import { ExperienceBlock } from '@/blocks/Experience/Component'
+import { FocusBlock } from '@/blocks/Focus/Component'
 import { FormBlock } from '@/blocks/Form/Component'
-import { MediaBlock } from '@/blocks/MediaBlock/Component'
+import { GalleryBlock } from '@/blocks/Gallery/Component'
+import { MediaBlock } from '@/blocks/Media/Component'
+import { OtherListBlock } from '@/blocks/OtherList/Component'
+import { RelatedWorksBlock } from '@/blocks/RelatedWorks/Component'
+import { WorkBlock } from '@/blocks/Work/Component'
 
 const blockComponents = {
   // archive: ArchiveBlock,
-  content: ContentBlock,
+  // content: ContentBlock,
   // cta: CallToActionBlock,
+  relatedWorksBlock: RelatedWorksBlock,
   formBlock: FormBlock,
   mediaBlock: MediaBlock,
+  contentGalleryBlock: ContentGalleryBlock,
+  experienceBlock: ExperienceBlock,
+  focusBlock: FocusBlock,
+  galleryBlock: GalleryBlock,
+  otherListBlock: OtherListBlock,
+  workBlock: WorkBlock,
 }
 
 export const RenderBlocks: React.FC<{
@@ -32,7 +47,7 @@ export const RenderBlocks: React.FC<{
           const { blockType } = block
 
           if (blockType && blockType in blockComponents) {
-            const Block = blockComponents[blockType as keyof typeof blockComponents]
+            const Block = blockComponents[blockType]
 
             if (Block) {
               return (
