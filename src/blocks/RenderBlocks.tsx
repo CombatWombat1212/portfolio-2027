@@ -2,16 +2,18 @@ import React, { Fragment } from 'react'
 
 import type { Page } from '@/payload-types'
 
-import { ArchiveBlock } from '@/blocks/ArchiveBlock/Component'
-import { CallToActionBlock } from '@/blocks/CallToAction/Component'
+// Disabled block, code kept for reference in src/blocks/_ArchiveBlock
+// import { ArchiveBlock } from '@/blocks/_ArchiveBlock/Component'
+// Disabled block, code kept for reference in src/blocks/_CallToAction
+// import { CallToActionBlock } from '@/blocks/_CallToAction/Component'
 import { ContentBlock } from '@/blocks/Content/Component'
 import { FormBlock } from '@/blocks/Form/Component'
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
 
 const blockComponents = {
-  archive: ArchiveBlock,
+  // archive: ArchiveBlock,
   content: ContentBlock,
-  cta: CallToActionBlock,
+  // cta: CallToActionBlock,
   formBlock: FormBlock,
   mediaBlock: MediaBlock,
 }
@@ -30,7 +32,7 @@ export const RenderBlocks: React.FC<{
           const { blockType } = block
 
           if (blockType && blockType in blockComponents) {
-            const Block = blockComponents[blockType]
+            const Block = blockComponents[blockType as keyof typeof blockComponents]
 
             if (Block) {
               return (

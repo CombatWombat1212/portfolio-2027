@@ -11,20 +11,21 @@ import {
   RichText as ConvertRichText,
 } from '@payloadcms/richtext-lexical/react'
 
-import { CodeBlock, CodeBlockProps } from '@/blocks/Code/Component'
+// Disabled block, code kept for reference in src/blocks/_Code
+// import { CodeBlock, CodeBlockProps } from '@/blocks/_Code/Component'
 
 import type {
-  BannerBlock as BannerBlockProps,
-  CallToActionBlock as CTABlockProps,
+  // BannerBlock as BannerBlockProps,
+  // CallToActionBlock as CTABlockProps,
   MediaBlock as MediaBlockProps,
 } from '@/payload-types'
-import { BannerBlock } from '@/blocks/Banner/Component'
-import { CallToActionBlock } from '@/blocks/CallToAction/Component'
+// Disabled block, code kept for reference in src/blocks/_Banner
+// import { BannerBlock } from '@/blocks/_Banner/Component'
+// Disabled block, code kept for reference in src/blocks/_CallToAction
+// import { CallToActionBlock } from '@/blocks/_CallToAction/Component'
 import { cn } from '@/utilities/ui'
 
-type NodeTypes =
-  | DefaultNodeTypes
-  | SerializedBlockNode<CTABlockProps | MediaBlockProps | BannerBlockProps | CodeBlockProps>
+type NodeTypes = DefaultNodeTypes | SerializedBlockNode<MediaBlockProps>
 
 const internalDocToHref = ({ linkNode }: { linkNode: SerializedLinkNode }) => {
   const { value, relationTo } = linkNode.fields.doc!
@@ -39,7 +40,7 @@ const jsxConverters: JSXConvertersFunction<NodeTypes> = ({ defaultConverters }) 
   ...defaultConverters,
   ...LinkJSXConverter({ internalDocToHref }),
   blocks: {
-    banner: ({ node }) => <BannerBlock className="col-start-2 mb-4" {...node.fields} />,
+    // banner: ({ node }) => <BannerBlock className="col-start-2 mb-4" {...node.fields} />,
     mediaBlock: ({ node }) => (
       <MediaBlock
         className="col-start-1 col-span-3"
@@ -50,8 +51,8 @@ const jsxConverters: JSXConvertersFunction<NodeTypes> = ({ defaultConverters }) 
         disableInnerContainer={true}
       />
     ),
-    code: ({ node }) => <CodeBlock className="col-start-2" {...node.fields} />,
-    cta: ({ node }) => <CallToActionBlock {...node.fields} />,
+    // code: ({ node }) => <CodeBlock className="col-start-2" {...node.fields} />,
+    // cta: ({ node }) => <CallToActionBlock {...node.fields} />,
   },
 })
 
