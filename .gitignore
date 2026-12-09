@@ -6,6 +6,8 @@ node_modules
 .next
 next-env.d.ts
 .vercel
+pnpm-debug.log*
+.pnpm-store
 
 # Payload default media upload directory
 public/media/
