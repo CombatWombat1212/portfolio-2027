@@ -2,14 +2,12 @@ import React from 'react'
 
 import type { Page } from '@/payload-types'
 
-import { HighImpactHero } from '@/heros/HighImpact'
-import { LowImpactHero } from '@/heros/LowImpact'
-import { MediumImpactHero } from '@/heros/MediumImpact'
+import { HomeHero } from '@/heros/Home'
+import { SecondaryHero } from '@/heros/Secondary'
 
 const heroes = {
-  highImpact: HighImpactHero,
-  lowImpact: LowImpactHero,
-  mediumImpact: MediumImpactHero,
+  home: HomeHero,
+  secondary: SecondaryHero,
 }
 
 export const RenderHero: React.FC<Page['hero']> = (props) => {

@@ -1,16 +1,25 @@
 import type { CollectionConfig } from 'payload'
 
-import { authenticated } from '../../access/authenticated'
-import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
-import { Archive } from '../../blocks/ArchiveBlock/config'
-import { CallToAction } from '../../blocks/CallToAction/config'
-import { Content } from '../../blocks/Content/config'
-import { FormBlock } from '../../blocks/Form/config'
-import { MediaBlock } from '../../blocks/MediaBlock/config'
+import { authenticated } from '@/access/authenticated'
+import { authenticatedOrPublished } from '@/access/authenticatedOrPublished'
+// Disabled block, code kept for reference in src/blocks/_ArchiveBlock
+// import { Archive } from '@/blocks/_ArchiveBlock/config'
+// Disabled block, code kept for reference in src/blocks/_CallToAction
+// import { CallToAction } from '@/blocks/_CallToAction/config'
+import { FormBlock } from '@/blocks/Form/config'
+import { MediaBlock } from '@/blocks/Media/config'
+import { WorkBlock } from '@/blocks/Work/config'
+import { ContentGalleryBlock } from '@/blocks/ContentGallery/config'
+import { ExperienceBlock } from '@/blocks/Experience/config'
+import { FocusBlock } from '@/blocks/Focus/config'
+import { GalleryBlock } from '@/blocks/Gallery/config'
+import { OtherListBlock } from '@/blocks/OtherList/config'
+import { RelatedWorksBlock } from '@/blocks/RelatedWorks/config'
+
 import { hero } from '@/heros/config'
 import { slugField } from 'payload'
-import { populatePublishedAt } from '../../hooks/populatePublishedAt'
-import { generatePreviewPath } from '../../utilities/generatePreviewPath'
+import { populatePublishedAt } from '@/hooks/populatePublishedAt'
+import { generatePreviewPath } from '@/utilities/generatePreviewPath'
 import { revalidateDelete, revalidatePage } from './hooks/revalidatePage'
 
 import {
@@ -72,7 +81,34 @@ export const Pages: CollectionConfig<'pages'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [CallToAction, Content, MediaBlock, Archive, FormBlock],
+              blocks: [
+                // CallToAction,
+                // Content,
+                // Archive,
+                WorkBlock,
+                ContentGalleryBlock,
+                ExperienceBlock,
+                FocusBlock,
+                GalleryBlock,
+                OtherListBlock,
+                RelatedWorksBlock,
+                MediaBlock,
+                FormBlock,
+              ],
+              // Controls which blocks appear in the Pages block menu.
+              // RelatedWorksBlock is intentionally omitted: it's registered above so its
+              // types get generated, but it's only rendered from components, not chosen here.
+              // When adding a new block to `blocks`, add its slug here too or it'll be hidden.
+              filterOptions: [
+                'workBlock',
+                'contentGalleryBlock',
+                'experienceBlock',
+                'focusBlock',
+                'galleryBlock',
+                'otherListBlock',
+                'mediaBlock',
+                'formBlock',
+              ],
               required: true,
               admin: {
                 initCollapsed: true,
