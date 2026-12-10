@@ -16,7 +16,7 @@ import { GalleryBlock } from '@/blocks/Gallery/Component'
 import { MediaBlock } from '@/blocks/Media/Component'
 import { OtherListBlock } from '@/blocks/OtherList/Component'
 import { RelatedWorksBlock } from '@/blocks/RelatedWorks/Component'
-import { WorkBlock } from '@/blocks/Work/Component'
+import { WorkListBlock } from '@/blocks/WorkList/Component'
 
 const blockComponents = {
   // archive: ArchiveBlock,
@@ -30,7 +30,7 @@ const blockComponents = {
   focusBlock: FocusBlock,
   galleryBlock: GalleryBlock,
   otherListBlock: OtherListBlock,
-  workBlock: WorkBlock,
+  workListBlock: WorkListBlock,
 }
 
 export const RenderBlocks: React.FC<{

@@ -194,7 +194,7 @@ export interface Page {
     workHeading?: string | null;
   };
   layout: (
-    | WorkBlock
+    | WorkListBlock
     | ContentGalleryBlock
     | ExperienceBlock
     | FocusBlock
@@ -224,12 +224,12 @@ export interface Page {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "WorkBlock".
+ * via the `definition` "WorkListBlock".
  */
-export interface WorkBlock {
+export interface WorkListBlock {
   id?: string | null;
   blockName?: string | null;
-  blockType: 'workBlock';
+  blockType: 'workListBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -997,7 +997,7 @@ export interface PagesSelect<T extends boolean = true> {
   layout?:
     | T
     | {
-        workBlock?: T | WorkBlockSelect<T>;
+        workListBlock?: T | WorkListBlockSelect<T>;
         contentGalleryBlock?: T | ContentGalleryBlockSelect<T>;
         experienceBlock?: T | ExperienceBlockSelect<T>;
         focusBlock?: T | FocusBlockSelect<T>;
@@ -1023,9 +1023,9 @@ export interface PagesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "WorkBlock_select".
+ * via the `definition` "WorkListBlock_select".
  */
-export interface WorkBlockSelect<T extends boolean = true> {
+export interface WorkListBlockSelect<T extends boolean = true> {
   id?: T;
   blockName?: T;
 }

@@ -8,7 +8,7 @@ import { authenticatedOrPublished } from '@/access/authenticatedOrPublished'
 // import { CallToAction } from '@/blocks/_CallToAction/config'
 import { FormBlock } from '@/blocks/Form/config'
 import { MediaBlock } from '@/blocks/Media/config'
-import { WorkBlock } from '@/blocks/Work/config'
+import { WorkListBlock } from '@/blocks/WorkList/config'
 import { ContentGalleryBlock } from '@/blocks/ContentGallery/config'
 import { ExperienceBlock } from '@/blocks/Experience/config'
 import { FocusBlock } from '@/blocks/Focus/config'
@@ -85,7 +85,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 // CallToAction,
                 // Content,
                 // Archive,
-                WorkBlock,
+                WorkListBlock,
                 ContentGalleryBlock,
                 ExperienceBlock,
                 FocusBlock,
@@ -97,7 +97,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 RelatedWorksBlock,
               ],
               filterOptions: [
-                'workBlock',
+                'workListBlock',
                 'contentGalleryBlock',
                 'experienceBlock',
                 'focusBlock',
