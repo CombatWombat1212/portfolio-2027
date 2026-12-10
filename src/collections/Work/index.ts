@@ -34,8 +34,8 @@ export const Work: CollectionConfig<'work'> = {
   // Type safe if the collection slug generic is passed to `CollectionConfig` - `CollectionConfig<'work'>
   defaultPopulate: {
     title: true,
+    description: true,
     slug: true,
-    industry: true,
     meta: {
       image: true,
       description: true,
