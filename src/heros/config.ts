@@ -2,7 +2,7 @@ import type { Field } from 'payload'
 
 import { homeFields } from './Home/config'
 import { secondaryFields } from './Secondary/config'
-import { workFields } from './Work/config'
+// import { workFields } from './Work/config'
 
 export const hero: Field = {
   name: 'hero',
@@ -48,14 +48,13 @@ export const hero: Field = {
       },
     })),
 
-    // @ts-expect-error the convience of this set up was worth it
-    ...workFields.map((field: Field) => ({
-      ...field,
-      admin: {
-        ...field.admin,
-        condition: (_: any, { type }: { type: string }) => type === 'work',
-      },
-    })),
+    // ...workFields.map((field: Field) => ({
+    //   ...field,
+    //   admin: {
+    //     ...field.admin,
+    //     condition: (_: any, { type }: { type: string }) => type === 'work',
+    //   },
+    // })),
   ],
   labels: {
     plural: 'Heros',

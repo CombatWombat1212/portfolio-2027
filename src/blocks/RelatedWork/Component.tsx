@@ -8,7 +8,7 @@ import type { Work, RelatedWorkBlock as RelatedWorkBlockProps } from '@/payload-
 // import { Card } from '../../components/_Card'
 import { DefaultTypedEditorState } from '@payloadcms/richtext-lexical'
 
-export type RelatedWorkProps = {
+export type RelatedWorkProps = RelatedWorkBlockProps & {
   className?: string
   docs?: Work[]
   introContent?: DefaultTypedEditorState
