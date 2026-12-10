@@ -1,3 +1,5 @@
+// TODO: Create a subdomain for your storage once you get that figured out
+
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import sharp from 'sharp'
 import path from 'path'
@@ -86,7 +88,6 @@ export default buildConfig({
           secretAccessKey: env.R2_SECRET_ACCESS_KEY,
         },
         region: 'auto',
-        // R2 S3 API endpoint — for uploads only, not for serving files
         endpoint: env.R2_ENDPOINT,
         forcePathStyle: true,
       },
