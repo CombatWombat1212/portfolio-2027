@@ -1,13 +1,50 @@
 import type { Field } from 'payload'
+import { InlineImageBlock } from 'src/blocks/InlineImage/config'
 
 import {
+  BoldFeature,
   FixedToolbarFeature,
   HeadingFeature,
-  InlineToolbarFeature,
   lexicalEditor,
+  BlocksFeature,
 } from '@payloadcms/richtext-lexical'
 
-import { linkGroup } from '@/fields/linkGroup'
+const homeFields: Field[] = [
+  {
+    name: 'homeHeading',
+    label: 'Heading',
+    type: 'richText',
+    editor: lexicalEditor({
+      features: () => [
+        BoldFeature(),
+        HeadingFeature({ enabledHeadingSizes: ['h1'] }),
+        FixedToolbarFeature(),
+        BlocksFeature({
+          inlineBlocks: [InlineImageBlock],
+        }),
+      ],
+    }),
+    required: true,
+  },
+]
+
+const secondaryFields: Field[] = [
+  {
+    name: 'secondaryHeading',
+    label: 'Heading',
+    type: 'text',
+    required: true,
+  },
+]
+
+const workFields: Field[] = [
+  {
+    name: 'workHeading',
+    label: 'Heading',
+    type: 'text',
+    required: true,
+  },
+]
 
 export const hero: Field = {
   name: 'hero',
@@ -34,35 +71,36 @@ export const hero: Field = {
       ],
       required: true,
     },
-    {
-      name: 'richText',
-      type: 'richText',
-      editor: lexicalEditor({
-        features: ({ rootFeatures }) => {
-          return [
-            ...rootFeatures,
-            HeadingFeature({ enabledHeadingSizes: ['h1', 'h2', 'h3', 'h4'] }),
-            FixedToolbarFeature(),
-            InlineToolbarFeature(),
-          ]
-        },
-      }),
-      label: false,
-    },
-    linkGroup({
-      overrides: {
-        maxRows: 2,
-      },
-    }),
-    {
-      name: 'media',
-      type: 'upload',
+
+    // @ts-expect-error the convience of this set up was worth it
+    ...homeFields.map((field: Field) => ({
+      ...field,
       admin: {
-        condition: (_, { type } = {}) => ['home'].includes(type),
+        ...field.admin,
+        condition: (_: any, { type }: { type: string }) => type === 'home',
       },
-      relationTo: 'media',
-      required: true,
-    },
+    })),
+
+    // @ts-expect-error the convience of this set up was worth it
+    ...secondaryFields.map((field: Field) => ({
+      ...field,
+      admin: {
+        ...field.admin,
+        condition: (_: any, { type }: { type: string }) => type === 'secondary',
+      },
+    })),
+
+    // @ts-expect-error the convience of this set up was worth it
+    ...workFields.map((field: Field) => ({
+      ...field,
+      admin: {
+        ...field.admin,
+        condition: (_: any, { type }: { type: string }) => type === 'work',
+      },
+    })),
   ],
-  label: false,
+  labels: {
+    plural: 'Heros',
+    singular: 'Hero',
+  },
 }

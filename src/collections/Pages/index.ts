@@ -91,14 +91,11 @@ export const Pages: CollectionConfig<'pages'> = {
                 FocusBlock,
                 GalleryBlock,
                 OtherListBlock,
-                RelatedWorksBlock,
                 MediaBlock,
                 FormBlock,
+
+                RelatedWorksBlock,
               ],
-              // Controls which blocks appear in the Pages block menu.
-              // RelatedWorksBlock is intentionally omitted: it's registered above so its
-              // types get generated, but it's only rendered from components, not chosen here.
-              // When adding a new block to `blocks`, add its slug here too or it'll be hidden.
               filterOptions: [
                 'workBlock',
                 'contentGalleryBlock',
