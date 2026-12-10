@@ -16,6 +16,7 @@ import { s3Storage } from '@payloadcms/storage-s3'
 
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
+import { env } from './env'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -60,7 +61,7 @@ export default buildConfig({
   // This config helps us configure global or default features that the other editors can inherit
   editor: defaultLexical,
   db: mongooseAdapter({
-    url: process.env.DATABASE_URL || '',
+    url: env.DATABASE_URL,
   }),
   collections: [Pages, Works, Media, Categories, Users],
   cors: [getServerSideURL()].filter(Boolean),
@@ -68,30 +69,30 @@ export default buildConfig({
   plugins: [
     ...plugins,
     s3Storage({
-      enabled: Boolean(process.env.R2_BUCKET),
+      enabled: Boolean(env.R2_BUCKET),
       collections: {
         media: {
           disablePayloadAccessControl: true,
           generateFileURL: ({ filename, prefix }) => {
             const key = prefix ? `${prefix}/${filename}` : filename
-            return `${process.env.R2_PUBLIC_URL}/${key}`
+            return `${env.R2_PUBLIC_URL}/${key}`
           },
         },
       },
-      bucket: process.env.R2_BUCKET,
+      bucket: env.R2_BUCKET,
       config: {
         credentials: {
-          accessKeyId: process.env.R2_ACCESS_KEY_ID,
-          secretAccessKey: process.env.R2_SECRET_ACCESS_KEY,
+          accessKeyId: env.R2_ACCESS_KEY_ID,
+          secretAccessKey: env.R2_SECRET_ACCESS_KEY,
         },
         region: 'auto',
         // R2 S3 API endpoint — for uploads only, not for serving files
-        endpoint: process.env.R2_ENDPOINT,
+        endpoint: env.R2_ENDPOINT,
         forcePathStyle: true,
       },
     }),
   ],
-  secret: process.env.PAYLOAD_SECRET,
+  secret: env.PAYLOAD_SECRET,
   sharp,
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
@@ -102,7 +103,7 @@ export default buildConfig({
         // Allow logged in users to execute this endpoint (default)
         if (req.user) return true
 
-        const secret = process.env.CRON_SECRET
+        const secret = env.CRON_SECRET
         if (!secret) return false
 
         // If there is no logged in user, then check
