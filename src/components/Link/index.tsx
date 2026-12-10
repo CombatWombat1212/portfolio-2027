@@ -12,7 +12,7 @@ type CMSLinkType = {
   label?: string | null
   newTab?: boolean | null
   reference?: {
-    relationTo: 'pages' | 'works'
+    relationTo: 'pages' | 'work'
     value: Page | Work | string | number
   } | null
   size?: ButtonProps['size'] | null

@@ -14,7 +14,7 @@ export const Card: React.FC<{
   alignItems?: 'center'
   className?: string
   doc?: CardWorkData
-  relationTo?: 'works'
+  relationTo?: 'work'
   showCategories?: boolean
   title?: string
 }> = (props) => {

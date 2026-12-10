@@ -15,14 +15,14 @@ import { FormBlock } from '@/blocks/Form/Component'
 import { GalleryBlock } from '@/blocks/Gallery/Component'
 import { MediaBlock } from '@/blocks/Media/Component'
 import { OtherListBlock } from '@/blocks/OtherList/Component'
-import { RelatedWorksBlock } from '@/blocks/RelatedWorks/Component'
+import { RelatedWorkBlock } from '@/blocks/RelatedWork/Component'
 import { WorkListBlock } from '@/blocks/WorkList/Component'
 
 const blockComponents = {
   // archive: ArchiveBlock,
   // content: ContentBlock,
   // cta: CallToActionBlock,
-  relatedWorksBlock: RelatedWorksBlock,
+  relatedWorkBlock: RelatedWorkBlock,
   formBlock: FormBlock,
   mediaBlock: MediaBlock,
   contentGalleryBlock: ContentGalleryBlock,

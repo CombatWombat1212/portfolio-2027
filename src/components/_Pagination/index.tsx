@@ -34,7 +34,7 @@ export const Pagination: React.FC<{
             <PaginationPrevious
               disabled={!hasPrevPage}
               onClick={() => {
-                router.push(`/works/page/${page - 1}`)
+                router.push(`/work/page/${page - 1}`)
               }}
             />
           </PaginationItem>
@@ -49,7 +49,7 @@ export const Pagination: React.FC<{
             <PaginationItem>
               <PaginationLink
                 onClick={() => {
-                  router.push(`/works/page/${page - 1}`)
+                  router.push(`/work/page/${page - 1}`)
                 }}
               >
                 {page - 1}
@@ -61,7 +61,7 @@ export const Pagination: React.FC<{
             <PaginationLink
               isActive
               onClick={() => {
-                router.push(`/works/page/${page}`)
+                router.push(`/work/page/${page}`)
               }}
             >
               {page}
@@ -72,7 +72,7 @@ export const Pagination: React.FC<{
             <PaginationItem>
               <PaginationLink
                 onClick={() => {
-                  router.push(`/works/page/${page + 1}`)
+                  router.push(`/work/page/${page + 1}`)
                 }}
               >
                 {page + 1}
@@ -90,7 +90,7 @@ export const Pagination: React.FC<{
             <PaginationNext
               disabled={!hasNextPage}
               onClick={() => {
-                router.push(`/works/page/${page + 1}`)
+                router.push(`/work/page/${page + 1}`)
               }}
             />
           </PaginationItem>

@@ -1,7 +1,7 @@
 import { RequiredDataFromCollectionSlug } from 'payload'
 import type { WorkArgs } from './work-1'
 
-export const work3: (args: WorkArgs) => RequiredDataFromCollectionSlug<'works'> = ({
+export const work3: (args: WorkArgs) => RequiredDataFromCollectionSlug<'work'> = ({
   heroImage,
   blockImage,
   author,
@@ -262,7 +262,7 @@ export const work3: (args: WorkArgs) => RequiredDataFromCollectionSlug<'works'> 
       image: heroImage.id,
       title: 'Dollar and Sense: The Financial Forecast',
     },
-    relatedWorks: [], // this is populated by the seed script
+    relatedWork: [], // this is populated by the seed script
     title: 'Dollar and Sense: The Financial Forecast',
   }
 }

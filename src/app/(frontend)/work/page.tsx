@@ -14,8 +14,8 @@ export const revalidate = 600
 export default async function Page() {
   const payload = await getPayload({ config: configPromise })
 
-  const works = await payload.find({
-    collection: 'works',
+  const work = await payload.find({
+    collection: 'work',
     depth: 1,
     limit: 12,
     overrideAccess: false,
@@ -32,24 +32,24 @@ export default async function Page() {
       <PageClient />
       <div className="container mb-16">
         <div className="prose max-w-none">
-          <h1>Works</h1>
+          <h1>Work</h1>
         </div>
       </div>
 
       <div className="container mb-8">
         <PageRange
-          collection="works"
-          currentPage={works.page}
+          collection="work"
+          currentPage={work.page}
           limit={12}
-          totalDocs={works.totalDocs}
+          totalDocs={work.totalDocs}
         />
       </div>
 
-      <CollectionArchive works={works.docs} />
+      <CollectionArchive work={work.docs} />
 
       <div className="container">
-        {works.totalPages > 1 && works.page && (
-          <Pagination page={works.page} totalPages={works.totalPages} />
+        {work.totalPages > 1 && work.page && (
+          <Pagination page={work.page} totalPages={work.totalPages} />
         )}
       </div>
     </div>
@@ -58,6 +58,6 @@ export default async function Page() {
 
 export function generateMetadata(): Metadata {
   return {
-    title: `Payload Website Template Works`,
+    title: `Payload Website Template Work`,
   }
 }

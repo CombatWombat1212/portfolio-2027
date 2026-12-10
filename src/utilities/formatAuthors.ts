@@ -1,7 +1,7 @@
 import { Work } from '@/payload-types'
 
 /**
- * Formats an array of populatedAuthors from Works into a prettified string.
+ * Formats an array of populatedAuthors from Work into a prettified string.
  * @param authors - The populatedAuthors array from a Work.
  * @returns A prettified string of authors.
  * @example

@@ -20,8 +20,8 @@ export const home: (args: HomeArgs) => RequiredDataFromCollectionSlug<'pages'> =
           link: {
             type: 'custom',
             appearance: 'default',
-            label: 'All works',
-            url: '/works',
+            label: 'All work',
+            url: '/work',
           },
         },
         {

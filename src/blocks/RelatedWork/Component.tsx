@@ -2,19 +2,19 @@ import clsx from 'clsx'
 import React from 'react'
 import RichText from '@/components/RichText'
 
-import type { Work, RelatedWorksBlock as RelatedWorksBlockProps } from '@/payload-types'
+import type { Work, RelatedWorkBlock as RelatedWorkBlockProps } from '@/payload-types'
 
 // Disabled component, code kept for reference in src/components/_Card
 // import { Card } from '../../components/_Card'
 import { DefaultTypedEditorState } from '@payloadcms/richtext-lexical'
 
-export type RelatedWorksProps = {
+export type RelatedWorkProps = {
   className?: string
   docs?: Work[]
   introContent?: DefaultTypedEditorState
 }
 
-export const RelatedWorksBlock: React.FC<RelatedWorksProps> = (props) => {
+export const RelatedWorkBlock: React.FC<RelatedWorkProps> = (props) => {
   const { className, docs, introContent } = props
 
   return (
@@ -25,7 +25,7 @@ export const RelatedWorksBlock: React.FC<RelatedWorksProps> = (props) => {
         {docs?.map((doc) => {
           if (typeof doc === 'string') return null
 
-          // return <Card key={index} doc={doc} relationTo="works" showCategories />
+          // return <Card key={index} doc={doc} relationTo="work" showCategories />
           return null
         })}
       </div>

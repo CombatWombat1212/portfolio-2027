@@ -29,8 +29,12 @@ import {
 } from '@payloadcms/plugin-seo/fields'
 import { slugField } from 'payload'
 
-export const Works: CollectionConfig<'works'> = {
-  slug: 'works',
+export const Work: CollectionConfig<'work'> = {
+  slug: 'work',
+  labels: {
+    singular: 'Work',
+    plural: 'Work',
+  },
   access: {
     create: authenticated,
     delete: authenticated,
@@ -39,7 +43,7 @@ export const Works: CollectionConfig<'works'> = {
   },
   // This config controls what's populated by default when a work is referenced
   // https://payloadcms.com/docs/queries/select#defaultpopulate-collection-config-property
-  // Type safe if the collection slug generic is passed to `CollectionConfig` - `CollectionConfig<'works'>
+  // Type safe if the collection slug generic is passed to `CollectionConfig` - `CollectionConfig<'work'>
   defaultPopulate: {
     title: true,
     slug: true,
@@ -55,14 +59,14 @@ export const Works: CollectionConfig<'works'> = {
       url: ({ data, req }) =>
         generatePreviewPath({
           slug: data?.slug,
-          collection: 'works',
+          collection: 'work',
           req,
         }),
     },
     preview: (data, { req }) =>
       generatePreviewPath({
         slug: data?.slug as string,
-        collection: 'works',
+        collection: 'work',
         req,
       }),
     useAsTitle: 'title',
@@ -113,7 +117,7 @@ export const Works: CollectionConfig<'works'> = {
         {
           fields: [
             {
-              name: 'relatedWorks',
+              name: 'relatedWork',
               type: 'relationship',
               admin: {
                 position: 'sidebar',
@@ -126,7 +130,7 @@ export const Works: CollectionConfig<'works'> = {
                 }
               },
               hasMany: true,
-              relationTo: 'works',
+              relationTo: 'work',
             },
             {
               name: 'categories',

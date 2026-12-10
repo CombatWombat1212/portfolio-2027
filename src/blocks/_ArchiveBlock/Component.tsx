@@ -16,7 +16,7 @@
 
 //   const limit = limitFromProps || 3
 
-//   let works: Work[] = []
+//   let work: Work[] = []
 
 //   if (populateBy === 'collection') {
 //     const payload = await getPayload({ config: configPromise })
@@ -26,8 +26,8 @@
 //       else return category
 //     })
 
-//     const fetchedWorks = await payload.find({
-//       collection: 'works',
+//     const fetchedWork = await payload.find({
+//       collection: 'work',
 //       depth: 1,
 //       limit,
 //       ...(flattenedCategories && flattenedCategories.length > 0
@@ -41,14 +41,14 @@
 //         : {}),
 //     })
 
-//     works = fetchedWorks.docs
+//     work = fetchedWork.docs
 //   } else {
 //     if (selectedDocs?.length) {
-//       const filteredSelectedWorks = selectedDocs.map((work) => {
+//       const filteredSelectedWork = selectedDocs.map((work) => {
 //         if (typeof work.value === 'object') return work.value
 //       }) as Work[]
 
-//       works = filteredSelectedWorks
+//       work = filteredSelectedWork
 //     }
 //   }
 
@@ -59,7 +59,7 @@
 //           <RichText className="ms-0 max-w-[48rem]" data={introContent} enableGutter={false} />
 //         </div>
 //       )}
-//       <CollectionArchive works={works} />
+//       <CollectionArchive work={work} />
 //     </div>
 //   )
 // }

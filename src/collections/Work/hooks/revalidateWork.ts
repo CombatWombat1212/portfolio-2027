@@ -11,22 +11,22 @@ export const revalidateWork: CollectionAfterChangeHook<Work> = ({
 }) => {
   if (!context.disableRevalidate) {
     if (doc._status === 'published') {
-      const path = `/works/${doc.slug}`
+      const path = `/work/${doc.slug}`
 
       payload.logger.info(`Revalidating work at path: ${path}`)
 
       revalidatePath(path)
-      revalidateTag('works-sitemap', 'max')
+      revalidateTag('work-sitemap', 'max')
     }
 
     // If the work was previously published, we need to revalidate the old path
     if (previousDoc._status === 'published' && doc._status !== 'published') {
-      const oldPath = `/works/${previousDoc.slug}`
+      const oldPath = `/work/${previousDoc.slug}`
 
       payload.logger.info(`Revalidating old work at path: ${oldPath}`)
 
       revalidatePath(oldPath)
-      revalidateTag('works-sitemap', 'max')
+      revalidateTag('work-sitemap', 'max')
     }
   }
   return doc
@@ -34,10 +34,10 @@ export const revalidateWork: CollectionAfterChangeHook<Work> = ({
 
 export const revalidateDelete: CollectionAfterDeleteHook<Work> = ({ doc, req: { context } }) => {
   if (!context.disableRevalidate) {
-    const path = `/works/${doc?.slug}`
+    const path = `/work/${doc?.slug}`
 
     revalidatePath(path)
-    revalidateTag('works-sitemap', 'max')
+    revalidateTag('work-sitemap', 'max')
   }
 
   return doc

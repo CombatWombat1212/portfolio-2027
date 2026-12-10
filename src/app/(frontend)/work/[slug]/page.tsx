@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { RelatedWorksBlock as RelatedWorks } from '@/blocks/RelatedWorks/Component'
+import { RelatedWorkBlock as RelatedWork } from '@/blocks/RelatedWork/Component'
 import { PayloadRedirects } from '@/components/PayloadRedirects'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
@@ -17,8 +17,8 @@ import { LivePreviewListener } from '@/components/LivePreviewListener'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
-  const works = await payload.find({
-    collection: 'works',
+  const work = await payload.find({
+    collection: 'work',
     draft: false,
     limit: 1000,
     overrideAccess: false,
@@ -28,7 +28,7 @@ export async function generateStaticParams() {
     },
   })
 
-  const params = works.docs.map(({ slug }) => {
+  const params = work.docs.map(({ slug }) => {
     return { slug }
   })
 
@@ -46,7 +46,7 @@ export default async function Work({ params: paramsPromise }: Args) {
   const { slug = '' } = await paramsPromise
   // Decode to support slugs with special characters
   const decodedSlug = decodeURIComponent(slug)
-  const url = '/works/' + decodedSlug
+  const url = '/work/' + decodedSlug
   const work = await queryWorkBySlug({ slug: decodedSlug })
 
   if (!work) return <PayloadRedirects url={url} />
@@ -65,10 +65,10 @@ export default async function Work({ params: paramsPromise }: Args) {
       <div className="flex flex-col items-center gap-4 pt-8">
         <div className="container">
           <RichText className="max-w-[48rem] mx-auto" data={work.content} enableGutter={false} />
-          {work.relatedWorks && work.relatedWorks.length > 0 && (
-            <RelatedWorks
+          {work.relatedWork && work.relatedWork.length > 0 && (
+            <RelatedWork
               className="mt-12 max-w-[52rem] lg:grid lg:grid-cols-subgrid col-start-1 col-span-3 grid-rows-[2fr]"
-              docs={work.relatedWorks.filter((work) => typeof work === 'object')}
+              docs={work.relatedWork.filter((work) => typeof work === 'object')}
             />
           )}
         </div>
@@ -92,7 +92,7 @@ const queryWorkBySlug = cache(async ({ slug }: { slug: string }) => {
   const payload = await getPayload({ config: configPromise })
 
   const result = await payload.find({
-    collection: 'works',
+    collection: 'work',
     draft,
     limit: 1,
     overrideAccess: draft,

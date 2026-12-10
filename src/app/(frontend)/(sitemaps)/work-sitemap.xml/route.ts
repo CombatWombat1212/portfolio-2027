@@ -4,7 +4,7 @@ import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
 import { env } from '@/env'
 
-const getWorksSitemap = unstable_cache(
+const getWorkSitemap = unstable_cache(
   async () => {
     const payload = await getPayload({ config })
     const SITE_URL =
@@ -13,7 +13,7 @@ const getWorksSitemap = unstable_cache(
       'https://example.com'
 
     const results = await payload.find({
-      collection: 'works',
+      collection: 'work',
       overrideAccess: false,
       draft: false,
       depth: 0,
@@ -36,21 +36,21 @@ const getWorksSitemap = unstable_cache(
       ? results.docs
           .filter((work) => Boolean(work?.slug))
           .map((work) => ({
-            loc: `${SITE_URL}/works/${work?.slug}`,
+            loc: `${SITE_URL}/work/${work?.slug}`,
             lastmod: work.updatedAt || dateFallback,
           }))
       : []
 
     return sitemap
   },
-  ['works-sitemap'],
+  ['work-sitemap'],
   {
-    tags: ['works-sitemap'],
+    tags: ['work-sitemap'],
   },
 )
 
 export async function GET() {
-  const sitemap = await getWorksSitemap()
+  const sitemap = await getWorkSitemap()
 
   return getServerSideSitemap(sitemap)
 }

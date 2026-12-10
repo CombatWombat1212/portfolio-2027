@@ -14,7 +14,7 @@ import { ExperienceBlock } from '@/blocks/Experience/config'
 import { FocusBlock } from '@/blocks/Focus/config'
 import { GalleryBlock } from '@/blocks/Gallery/config'
 import { OtherListBlock } from '@/blocks/OtherList/config'
-import { RelatedWorksBlock } from '@/blocks/RelatedWorks/config'
+import { RelatedWorkBlock } from '@/blocks/RelatedWork/config'
 
 import { hero } from '@/heros/config'
 import { slugField } from 'payload'
@@ -94,7 +94,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 MediaBlock,
                 FormBlock,
 
-                RelatedWorksBlock,
+                RelatedWorkBlock,
               ],
               filterOptions: [
                 'workListBlock',

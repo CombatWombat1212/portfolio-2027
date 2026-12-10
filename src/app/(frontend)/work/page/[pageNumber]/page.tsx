@@ -25,8 +25,8 @@ export default async function Page({ params: paramsPromise }: Args) {
 
   if (!Number.isInteger(sanitizedPageNumber)) notFound()
 
-  const works = await payload.find({
-    collection: 'works',
+  const work = await payload.find({
+    collection: 'work',
     depth: 1,
     limit: 12,
     page: sanitizedPageNumber,
@@ -38,24 +38,24 @@ export default async function Page({ params: paramsPromise }: Args) {
       <PageClient />
       <div className="container mb-16">
         <div className="prose max-w-none">
-          <h1>Works</h1>
+          <h1>Work</h1>
         </div>
       </div>
 
       <div className="container mb-8">
         <PageRange
-          collection="works"
-          currentPage={works.page}
+          collection="work"
+          currentPage={work.page}
           limit={12}
-          totalDocs={works.totalDocs}
+          totalDocs={work.totalDocs}
         />
       </div>
 
-      <CollectionArchive works={works.docs} />
+      <CollectionArchive work={work.docs} />
 
       <div className="container">
-        {works?.page && works?.totalPages > 1 && (
-          <Pagination page={works.page} totalPages={works.totalPages} />
+        {work?.page && work?.totalPages > 1 && (
+          <Pagination page={work.page} totalPages={work.totalPages} />
         )}
       </div>
     </div>
@@ -65,14 +65,14 @@ export default async function Page({ params: paramsPromise }: Args) {
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
   const { pageNumber } = await paramsPromise
   return {
-    title: `Payload Website Template Works Page ${pageNumber || ''}`,
+    title: `Payload Website Template Work Page ${pageNumber || ''}`,
   }
 }
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
   const { totalDocs } = await payload.count({
-    collection: 'works',
+    collection: 'work',
     overrideAccess: false,
   })
 

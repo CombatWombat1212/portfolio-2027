@@ -7,7 +7,7 @@ export type WorkArgs = {
   author: User
 }
 
-export const work1: (args: WorkArgs) => RequiredDataFromCollectionSlug<'works'> = ({
+export const work1: (args: WorkArgs) => RequiredDataFromCollectionSlug<'work'> = ({
   heroImage,
   blockImage,
   author,
@@ -309,7 +309,7 @@ export const work1: (args: WorkArgs) => RequiredDataFromCollectionSlug<'works'> 
       image: heroImage.id,
       title: 'Digital Horizons: A Glimpse into Tomorrow',
     },
-    relatedWorks: [], // this is populated by the seed script
+    relatedWork: [], // this is populated by the seed script
     title: 'Digital Horizons: A Glimpse into Tomorrow',
   }
 }

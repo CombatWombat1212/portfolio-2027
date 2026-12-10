@@ -3,7 +3,7 @@ import { PayloadRequest, CollectionSlug } from 'payload'
 import { env } from '@/env'
 
 const collectionPrefixMap: Partial<Record<CollectionSlug, string>> = {
-  works: '/works',
+  work: '/work',
   pages: '',
 }
 

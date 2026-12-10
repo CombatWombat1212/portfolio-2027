@@ -68,7 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     pages: Page;
-    works: Work;
+    work: Work;
     media: Media;
     categories: Category;
     users: User;
@@ -90,7 +90,7 @@ export interface Config {
   };
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
-    works: WorksSelect<false> | WorksSelect<true>;
+    work: WorkSelect<false> | WorkSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -202,7 +202,7 @@ export interface Page {
     | OtherListBlock
     | MediaBlock
     | FormBlock
-    | RelatedWorksBlock
+    | RelatedWorkBlock
   )[];
   meta?: {
     title?: string | null;
@@ -599,16 +599,16 @@ export interface Form {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "RelatedWorksBlock".
+ * via the `definition` "RelatedWorkBlock".
  */
-export interface RelatedWorksBlock {
+export interface RelatedWorkBlock {
   id?: string | null;
   blockName?: string | null;
-  blockType: 'relatedWorksBlock';
+  blockType: 'relatedWorkBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "works".
+ * via the `definition` "work".
  */
 export interface Work {
   id: string;
@@ -629,7 +629,7 @@ export interface Work {
     };
     [k: string]: unknown;
   };
-  relatedWorks?: (string | Work)[] | null;
+  relatedWork?: (string | Work)[] | null;
   categories?: (string | Category)[] | null;
   meta?: {
     title?: string | null;
@@ -725,7 +725,7 @@ export interface Redirect {
           value: string | Page;
         } | null)
       | ({
-          relationTo: 'works';
+          relationTo: 'work';
           value: string | Work;
         } | null);
     url?: string | null;
@@ -761,7 +761,7 @@ export interface Search {
   title?: string | null;
   priority?: number | null;
   doc: {
-    relationTo: 'works';
+    relationTo: 'work';
     value: string | Work;
   };
   slug?: string | null;
@@ -902,7 +902,7 @@ export interface PayloadLockedDocument {
         value: string | Page;
       } | null)
     | ({
-        relationTo: 'works';
+        relationTo: 'work';
         value: string | Work;
       } | null)
     | ({
@@ -1005,7 +1005,7 @@ export interface PagesSelect<T extends boolean = true> {
         otherListBlock?: T | OtherListBlockSelect<T>;
         mediaBlock?: T | MediaBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
-        relatedWorksBlock?: T | RelatedWorksBlockSelect<T>;
+        relatedWorkBlock?: T | RelatedWorkBlockSelect<T>;
       };
   meta?:
     | T
@@ -1091,21 +1091,21 @@ export interface FormBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "RelatedWorksBlock_select".
+ * via the `definition` "RelatedWorkBlock_select".
  */
-export interface RelatedWorksBlockSelect<T extends boolean = true> {
+export interface RelatedWorkBlockSelect<T extends boolean = true> {
   id?: T;
   blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "works_select".
+ * via the `definition` "work_select".
  */
-export interface WorksSelect<T extends boolean = true> {
+export interface WorkSelect<T extends boolean = true> {
   title?: T;
   heroImage?: T;
   content?: T;
-  relatedWorks?: T;
+  relatedWork?: T;
   categories?: T;
   meta?:
     | T
@@ -1559,7 +1559,7 @@ export interface Header {
                 value: string | Page;
               } | null)
             | ({
-                relationTo: 'works';
+                relationTo: 'work';
                 value: string | Work;
               } | null);
           url?: string | null;
@@ -1588,7 +1588,7 @@ export interface Footer {
                 value: string | Page;
               } | null)
             | ({
-                relationTo: 'works';
+                relationTo: 'work';
                 value: string | Work;
               } | null);
           url?: string | null;
@@ -1670,7 +1670,7 @@ export interface TaskSchedulePublish {
           value: string | Page;
         } | null)
       | ({
-          relationTo: 'works';
+          relationTo: 'work';
           value: string | Work;
         } | null);
     global?: string | null;

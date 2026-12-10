@@ -14,7 +14,7 @@ const collections: CollectionSlug[] = [
   'categories',
   'media',
   'pages',
-  'works',
+  'work',
   'forms',
   'form-submissions',
   'search',
@@ -138,12 +138,12 @@ export const seed = async ({
     ),
   ])
 
-  payload.logger.info(`— Seeding works...`)
+  payload.logger.info(`— Seeding work...`)
 
-  // Do not create works with `Promise.all` because we want the works to be created in order
+  // Do not create work with `Promise.all` because we want the work to be created in order
   // This way we can sort them by `createdAt` or `publishedAt` and they will be in the expected order
   const work1Doc = await payload.create({
-    collection: 'works',
+    collection: 'work',
     depth: 0,
     context: {
       disableRevalidate: true,
@@ -152,7 +152,7 @@ export const seed = async ({
   })
 
   const work2Doc = await payload.create({
-    collection: 'works',
+    collection: 'work',
     depth: 0,
     context: {
       disableRevalidate: true,
@@ -161,7 +161,7 @@ export const seed = async ({
   })
 
   const work3Doc = await payload.create({
-    collection: 'works',
+    collection: 'work',
     depth: 0,
     context: {
       disableRevalidate: true,
@@ -169,26 +169,26 @@ export const seed = async ({
     data: work3({ heroImage: image3Doc, blockImage: image1Doc, author: demoAuthor }),
   })
 
-  // update each work with related works
+  // update each work with related work
   await payload.update({
     id: work1Doc.id,
-    collection: 'works',
+    collection: 'work',
     data: {
-      relatedWorks: [work2Doc.id, work3Doc.id],
+      relatedWork: [work2Doc.id, work3Doc.id],
     },
   })
   await payload.update({
     id: work2Doc.id,
-    collection: 'works',
+    collection: 'work',
     data: {
-      relatedWorks: [work1Doc.id, work3Doc.id],
+      relatedWork: [work1Doc.id, work3Doc.id],
     },
   })
   await payload.update({
     id: work3Doc.id,
-    collection: 'works',
+    collection: 'work',
     data: {
-      relatedWorks: [work1Doc.id, work2Doc.id],
+      relatedWork: [work1Doc.id, work2Doc.id],
     },
   })
 
@@ -225,8 +225,8 @@ export const seed = async ({
           {
             link: {
               type: 'custom',
-              label: 'Works',
-              url: '/works',
+              label: 'Work',
+              url: '/work',
             },
           },
           {

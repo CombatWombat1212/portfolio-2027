@@ -6,8 +6,8 @@ const defaultLabels = {
 }
 
 const defaultCollectionLabels = {
-  works: {
-    plural: 'Works',
+  work: {
+    plural: 'Work',
     singular: 'Work',
   },
 }

@@ -47,12 +47,12 @@ export const Archive: Block = {
       admin: {
         condition: (_, siblingData) => siblingData.populateBy === 'collection',
       },
-      defaultValue: 'works',
+      defaultValue: 'work',
       label: 'Collections To Show',
       options: [
         {
-          label: 'Works',
-          value: 'works',
+          label: 'Work',
+          value: 'work',
         },
       ],
     },
@@ -84,7 +84,7 @@ export const Archive: Block = {
       },
       hasMany: true,
       label: 'Selection',
-      relationTo: ['works'],
+      relationTo: ['work'],
     },
   ],
   labels: {
