@@ -1,50 +1,8 @@
 import type { Field } from 'payload'
-import { InlineImageBlock } from 'src/blocks/InlineImage/config'
 
-import {
-  BoldFeature,
-  FixedToolbarFeature,
-  HeadingFeature,
-  lexicalEditor,
-  BlocksFeature,
-} from '@payloadcms/richtext-lexical'
-
-const homeFields: Field[] = [
-  {
-    name: 'homeHeading',
-    label: 'Heading',
-    type: 'richText',
-    editor: lexicalEditor({
-      features: () => [
-        BoldFeature(),
-        HeadingFeature({ enabledHeadingSizes: ['h1'] }),
-        FixedToolbarFeature(),
-        BlocksFeature({
-          inlineBlocks: [InlineImageBlock],
-        }),
-      ],
-    }),
-    required: true,
-  },
-]
-
-const secondaryFields: Field[] = [
-  {
-    name: 'secondaryHeading',
-    label: 'Heading',
-    type: 'text',
-    required: true,
-  },
-]
-
-const workFields: Field[] = [
-  {
-    name: 'workHeading',
-    label: 'Heading',
-    type: 'text',
-    required: true,
-  },
-]
+import { homeFields } from './Home/config'
+import { secondaryFields } from './Secondary/config'
+import { workFields } from './Work/config'
 
 export const hero: Field = {
   name: 'hero',

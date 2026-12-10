@@ -175,6 +175,21 @@ export interface Page {
       };
       [k: string]: unknown;
     } | null;
+    description?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
     secondaryHeading?: string | null;
     workHeading?: string | null;
   };
@@ -974,6 +989,7 @@ export interface PagesSelect<T extends boolean = true> {
     | {
         type?: T;
         homeHeading?: T;
+        description?: T;
         secondaryHeading?: T;
         workHeading?: T;
       };
