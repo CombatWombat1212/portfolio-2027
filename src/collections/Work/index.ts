@@ -4,6 +4,7 @@ import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
 import { ContentGalleryBlock } from '../../blocks/ContentGallery/config'
 import { workHero } from '../../heros/Work/config'
+import { populatePublishedAt } from '../../hooks/populatePublishedAt'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { revalidateDelete, revalidateWork } from './hooks/revalidateWork'
 
@@ -65,6 +66,25 @@ export const Work: CollectionConfig<'work'> = {
       required: true,
     },
     {
+      name: 'description',
+      type: 'textarea',
+    },
+    {
+      name: 'liveUrl',
+      label: 'Live Website',
+      type: 'text',
+    },
+    {
+      name: 'publishedAt',
+      type: 'date',
+      admin: {
+        position: 'sidebar',
+      },
+    },
+    slugField({
+      position: undefined,
+    }),
+    {
       type: 'tabs',
       tabs: [
         {
@@ -87,23 +107,6 @@ export const Work: CollectionConfig<'work'> = {
         },
         {
           fields: [
-            // TODO: Make this selection override automatically generated related works. Add a feature where by default they're selected by order of importance (ordered in the works collection itself), and then with works they've already seen today taken out based on cookies. Or maybe not, maybe just importance for simplicity.
-            {
-              name: 'relatedWork',
-              type: 'relationship',
-              admin: {
-                position: 'sidebar',
-              },
-              filterOptions: ({ id }) => {
-                return {
-                  id: {
-                    not_in: [id],
-                  },
-                }
-              },
-              hasMany: true,
-              relationTo: 'work',
-            },
             {
               name: 'industry',
               type: 'relationship',
@@ -140,6 +143,23 @@ export const Work: CollectionConfig<'work'> = {
               hasMany: true,
               relationTo: 'tags',
             },
+            // TODO: Make this selection override automatically generated related works. Add a feature where by default they're selected by order of importance (ordered in the works collection itself), and then with works they've already seen today taken out based on cookies. Or maybe not, maybe just importance for simplicity.
+            {
+              name: 'relatedWork',
+              type: 'relationship',
+              admin: {
+                position: 'sidebar',
+              },
+              filterOptions: ({ id }) => {
+                return {
+                  id: {
+                    not_in: [id],
+                  },
+                }
+              },
+              hasMany: true,
+              relationTo: 'work',
+            },
           ],
           label: 'Meta',
         },
@@ -172,30 +192,10 @@ export const Work: CollectionConfig<'work'> = {
         },
       ],
     },
-    {
-      name: 'publishedAt',
-      type: 'date',
-      admin: {
-        date: {
-          pickerAppearance: 'dayAndTime',
-        },
-        position: 'sidebar',
-      },
-      hooks: {
-        beforeChange: [
-          ({ siblingData, value }) => {
-            if (siblingData._status === 'published' && !value) {
-              return new Date()
-            }
-            return value
-          },
-        ],
-      },
-    },
-    slugField(),
   ],
   hooks: {
     afterChange: [revalidateWork],
+    beforeChange: [populatePublishedAt],
     afterDelete: [revalidateDelete],
   },
   versions: {

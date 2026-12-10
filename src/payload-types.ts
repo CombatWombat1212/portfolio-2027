@@ -241,15 +241,23 @@ export interface WorkListBlock {
 export interface Work {
   id: string;
   title: string;
+  description?: string | null;
+  liveUrl?: string | null;
+  publishedAt?: string | null;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
   hero: {
     workHeading: string;
   };
   layout: ContentGalleryBlock[];
-  relatedWork?: (string | Work)[] | null;
   industry?: (string | Tag)[] | null;
   tags?: (string | Tag)[] | null;
   role?: (string | Tag)[] | null;
   tools?: (string | Tag)[] | null;
+  relatedWork?: (string | Work)[] | null;
   meta?: {
     title?: string | null;
     /**
@@ -258,12 +266,6 @@ export interface Work {
     image?: (string | null) | Media;
     description?: string | null;
   };
-  publishedAt?: string | null;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -1105,6 +1107,11 @@ export interface RelatedWorkBlockSelect<T extends boolean = true> {
  */
 export interface WorkSelect<T extends boolean = true> {
   title?: T;
+  description?: T;
+  liveUrl?: T;
+  publishedAt?: T;
+  generateSlug?: T;
+  slug?: T;
   hero?:
     | T
     | {
@@ -1115,11 +1122,11 @@ export interface WorkSelect<T extends boolean = true> {
     | {
         contentGalleryBlock?: T | ContentGalleryBlockSelect<T>;
       };
-  relatedWork?: T;
   industry?: T;
   tags?: T;
   role?: T;
   tools?: T;
+  relatedWork?: T;
   meta?:
     | T
     | {
@@ -1127,9 +1134,6 @@ export interface WorkSelect<T extends boolean = true> {
         image?: T;
         description?: T;
       };
-  publishedAt?: T;
-  generateSlug?: T;
-  slug?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
