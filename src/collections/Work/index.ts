@@ -1,21 +1,8 @@
 import type { CollectionConfig } from 'payload'
 
-import {
-  BlocksFeature,
-  FixedToolbarFeature,
-  HeadingFeature,
-  HorizontalRuleFeature,
-  InlineToolbarFeature,
-  lexicalEditor,
-} from '@payloadcms/richtext-lexical'
-
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
-// Disabled block, code kept for reference in src/blocks/_Banner
-// import { Banner } from '../../blocks/_Banner/config'
-// Disabled block, code kept for reference in src/blocks/_Code
-// import { Code } from '../../blocks/_Code/config'
-import { MediaBlock } from '../../blocks/Media/config'
+import { ContentGalleryBlock } from '../../blocks/ContentGallery/config'
 import { workHero } from '../../heros/Work/config'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { populateAuthors } from './hooks/populateAuthors'
@@ -88,28 +75,13 @@ export const Work: CollectionConfig<'work'> = {
         {
           fields: [
             {
-              name: 'content',
-              type: 'richText',
-              editor: lexicalEditor({
-                features: ({ rootFeatures }) => {
-                  return [
-                    ...rootFeatures,
-                    HeadingFeature({ enabledHeadingSizes: ['h1', 'h2', 'h3', 'h4'] }),
-                    BlocksFeature({
-                      blocks: [
-                        // Banner,
-                        // Code,
-                        MediaBlock,
-                      ],
-                    }),
-                    FixedToolbarFeature(),
-                    InlineToolbarFeature(),
-                    HorizontalRuleFeature(),
-                  ]
-                },
-              }),
-              label: false,
+              name: 'layout',
+              type: 'blocks',
+              blocks: [ContentGalleryBlock],
               required: true,
+              admin: {
+                initCollapsed: true,
+              },
             },
           ],
           label: 'Content',

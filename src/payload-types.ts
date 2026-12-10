@@ -242,21 +242,7 @@ export interface Work {
   hero: {
     workHeading: string;
   };
-  content: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
+  layout: ContentGalleryBlock[];
   relatedWork?: (string | Work)[] | null;
   categories?: (string | Category)[] | null;
   meta?: {
@@ -283,6 +269,15 @@ export interface Work {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContentGalleryBlock".
+ */
+export interface ContentGalleryBlock {
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'contentGalleryBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -454,15 +449,6 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ContentGalleryBlock".
- */
-export interface ContentGalleryBlock {
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'contentGalleryBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1112,7 +1098,11 @@ export interface WorkSelect<T extends boolean = true> {
     | {
         workHeading?: T;
       };
-  content?: T;
+  layout?:
+    | T
+    | {
+        contentGalleryBlock?: T | ContentGalleryBlockSelect<T>;
+      };
   relatedWork?: T;
   categories?: T;
   meta?:
