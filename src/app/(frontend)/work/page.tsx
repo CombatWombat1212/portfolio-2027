@@ -1,6 +1,7 @@
 import type { Metadata } from 'next/types'
 
-import { CollectionArchive } from '@/components/_CollectionArchive'
+// Disabled component, code kept for reference in src/components/_CollectionArchive
+// import { CollectionArchive } from '@/components/_CollectionArchive'
 import { PageRange } from '@/components/_PageRange'
 import { Pagination } from '@/components/_Pagination'
 import configPromise from '@payload-config'
@@ -45,7 +46,7 @@ export default async function Page() {
         />
       </div>
 
-      <CollectionArchive work={work.docs} />
+      {/* <CollectionArchive work={work.docs} /> */}
 
       <div className="container">
         {work.totalPages > 1 && work.page && (

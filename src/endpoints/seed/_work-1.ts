@@ -1,13 +1,13 @@
 // import type { Media, User } from '@/payload-types'
 // import { RequiredDataFromCollectionSlug } from 'payload'
 //
-// export type WorkArgs = {
+// export type PostArgs = {
 //   heroImage: Media
 //   blockImage: Media
 //   author: User
 // }
 //
-// export const work1: (args: WorkArgs) => RequiredDataFromCollectionSlug<'work'> = ({
+// export const post1: (args: PostArgs) => RequiredDataFromCollectionSlug<'posts'> = ({
 //   heroImage,
 //   blockImage,
 //   author,
@@ -66,7 +66,7 @@
 //                           format: 0,
 //                           mode: 'normal',
 //                           style: '',
-//                           text: ' This content is fabricated and for demonstration purposes only. To edit this work, ',
+//                           text: ' This content is fabricated and for demonstration purposes only. To edit this post, ',
 //                           version: 1,
 //                         },
 //                         {
@@ -302,16 +302,14 @@
 //         version: 1,
 //       },
 //     },
-//     hero: {
-//       workHeading: 'Digital Horizons: A Glimpse into Tomorrow',
-//     },
+//     heroImage: heroImage.id,
 //     meta: {
 //       description:
 //         'Dive into the marvels of modern innovation, where the only constant is change. A journey where pixels and data converge to craft the future.',
 //       image: heroImage.id,
 //       title: 'Digital Horizons: A Glimpse into Tomorrow',
 //     },
-//     relatedWork: [], // this is populated by the seed script
+//     relatedPosts: [], // this is populated by the seed script
 //     title: 'Digital Horizons: A Glimpse into Tomorrow',
 //   }
 // }

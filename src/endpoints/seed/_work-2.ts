@@ -1,7 +1,7 @@
 // import { RequiredDataFromCollectionSlug } from 'payload'
-// import type { WorkArgs } from './work-1'
+// import type { PostArgs } from './post-1'
 //
-// export const work2: (args: WorkArgs) => RequiredDataFromCollectionSlug<'work'> = ({
+// export const post2: (args: PostArgs) => RequiredDataFromCollectionSlug<'posts'> = ({
 //   heroImage,
 //   blockImage,
 //   author,
@@ -60,7 +60,7 @@
 //                           format: 0,
 //                           mode: 'normal',
 //                           style: '',
-//                           text: ' This content is fabricated and for demonstration purposes only. To edit this work, ',
+//                           text: ' This content is fabricated and for demonstration purposes only. To edit this post, ',
 //                           version: 1,
 //                         },
 //                         {
@@ -219,16 +219,14 @@
 //         version: 1,
 //       },
 //     },
-//     hero: {
-//       workHeading: 'Global Gaze: Beyond the Headlines',
-//     },
+//     heroImage: heroImage.id,
 //     meta: {
 //       description:
 //         'Explore the untold and overlooked. A magnified view into the corners of the world, where every story deserves its spotlight.',
 //       image: heroImage.id,
 //       title: 'Global Gaze: Beyond the Headlines',
 //     },
-//     relatedWork: [], // this is populated by the seed script
+//     relatedPosts: [], // this is populated by the seed script
 //     title: 'Global Gaze: Beyond the Headlines',
 //   }
 // }

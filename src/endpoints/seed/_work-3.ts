@@ -1,7 +1,7 @@
 // import { RequiredDataFromCollectionSlug } from 'payload'
-// import type { WorkArgs } from './work-1'
+// import type { PostArgs } from './post-1'
 //
-// export const work3: (args: WorkArgs) => RequiredDataFromCollectionSlug<'work'> = ({
+// export const post3: (args: PostArgs) => RequiredDataFromCollectionSlug<'posts'> = ({
 //   heroImage,
 //   blockImage,
 //   author,
@@ -41,7 +41,7 @@
 //                           format: 0,
 //                           mode: 'normal',
 //                           style: '',
-//                           text: 'This content is fabricated and for demonstration purposes only. To edit this work, ',
+//                           text: 'This content is fabricated and for demonstration purposes only. To edit this post, ',
 //                           version: 1,
 //                         },
 //                         {
@@ -256,15 +256,13 @@
 //         version: 1,
 //       },
 //     },
-//     hero: {
-//       workHeading: 'Dollar and Sense: The Financial Forecast',
-//     },
+//     heroImage: heroImage.id,
 //     meta: {
 //       description: `Money isn't just currency; it's a language. Dive deep into its nuances, where strategy meets intuition in the vast sea of finance.`,
 //       image: heroImage.id,
 //       title: 'Dollar and Sense: The Financial Forecast',
 //     },
-//     relatedWork: [], // this is populated by the seed script
+//     relatedPosts: [], // this is populated by the seed script
 //     title: 'Dollar and Sense: The Financial Forecast',
 //   }
 // }
