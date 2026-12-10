@@ -87,6 +87,7 @@ export const Work: CollectionConfig<'work'> = {
         },
         {
           fields: [
+            // TODO: Make this selection override automatically generated related works. Add a feature where by default they're selected by order of importance (ordered in the works collection itself), and then with works they've already seen today taken out based on cookies. Or maybe not, maybe just importance for simplicity.
             {
               name: 'relatedWork',
               type: 'relationship',
