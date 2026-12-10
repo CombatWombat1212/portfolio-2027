@@ -191,7 +191,6 @@ export interface Page {
       [k: string]: unknown;
     } | null;
     secondaryHeading?: string | null;
-    workHeading?: string | null;
   };
   layout: (
     | WorkListBlock
@@ -240,7 +239,9 @@ export interface WorkListBlock {
 export interface Work {
   id: string;
   title: string;
-  heroImage?: (string | null) | Media;
+  hero: {
+    workHeading: string;
+  };
   content: {
     root: {
       type: string;
@@ -282,6 +283,30 @@ export interface Work {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export interface Category {
+  id: string;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  parent?: (string | null) | Category;
+  breadcrumbs?:
+    | {
+        doc?: (string | null) | Category;
+        url?: string | null;
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -400,30 +425,6 @@ export interface FolderInterface {
     totalDocs?: number;
   };
   folderType?: 'media'[] | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categories".
- */
-export interface Category {
-  id: string;
-  title: string;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
-  parent?: (string | null) | Category;
-  breadcrumbs?:
-    | {
-        doc?: (string | null) | Category;
-        url?: string | null;
-        label?: string | null;
-        id?: string | null;
-      }[]
-    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -994,7 +995,6 @@ export interface PagesSelect<T extends boolean = true> {
         homeHeading?: T;
         description?: T;
         secondaryHeading?: T;
-        workHeading?: T;
       };
   layout?:
     | T
@@ -1107,7 +1107,11 @@ export interface RelatedWorkBlockSelect<T extends boolean = true> {
  */
 export interface WorkSelect<T extends boolean = true> {
   title?: T;
-  heroImage?: T;
+  hero?:
+    | T
+    | {
+        workHeading?: T;
+      };
   content?: T;
   relatedWork?: T;
   categories?: T;

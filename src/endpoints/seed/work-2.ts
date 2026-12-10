@@ -219,7 +219,9 @@ export const work2: (args: WorkArgs) => RequiredDataFromCollectionSlug<'work'> =
         version: 1,
       },
     },
-    heroImage: heroImage.id,
+    hero: {
+      workHeading: 'Global Gaze: Beyond the Headlines',
+    },
     meta: {
       description:
         'Explore the untold and overlooked. A magnified view into the corners of the world, where every story deserves its spotlight.',

@@ -256,7 +256,9 @@ export const work3: (args: WorkArgs) => RequiredDataFromCollectionSlug<'work'> =
         version: 1,
       },
     },
-    heroImage: heroImage.id,
+    hero: {
+      workHeading: 'Dollar and Sense: The Financial Forecast',
+    },
     meta: {
       description: `Money isn't just currency; it's a language. Dive deep into its nuances, where strategy meets intuition in the vast sea of finance.`,
       image: heroImage.id,

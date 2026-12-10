@@ -302,7 +302,9 @@ export const work1: (args: WorkArgs) => RequiredDataFromCollectionSlug<'work'> =
         version: 1,
       },
     },
-    heroImage: heroImage.id,
+    hero: {
+      workHeading: 'Digital Horizons: A Glimpse into Tomorrow',
+    },
     meta: {
       description:
         'Dive into the marvels of modern innovation, where the only constant is change. A journey where pixels and data converge to craft the future.',

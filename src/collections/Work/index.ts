@@ -16,6 +16,7 @@ import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
 // Disabled block, code kept for reference in src/blocks/_Code
 // import { Code } from '../../blocks/_Code/config'
 import { MediaBlock } from '../../blocks/Media/config'
+import { workHero } from '../../heros/Work/config'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
 import { populateAuthors } from './hooks/populateAuthors'
 import { revalidateDelete, revalidateWork } from './hooks/revalidateWork'
@@ -81,12 +82,11 @@ export const Work: CollectionConfig<'work'> = {
       type: 'tabs',
       tabs: [
         {
+          fields: [workHero],
+          label: 'Hero',
+        },
+        {
           fields: [
-            {
-              name: 'heroImage',
-              type: 'upload',
-              relationTo: 'media',
-            },
             {
               name: 'content',
               type: 'richText',
