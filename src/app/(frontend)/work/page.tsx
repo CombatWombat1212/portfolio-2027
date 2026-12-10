@@ -23,7 +23,7 @@ export default async function Page() {
     select: {
       title: true,
       slug: true,
-      categories: true,
+      industry: true,
       meta: true,
     },
   })

@@ -34,7 +34,7 @@ export const Work: CollectionConfig<'work'> = {
   defaultPopulate: {
     title: true,
     slug: true,
-    categories: true,
+    industry: true,
     meta: {
       image: true,
       description: true,
@@ -105,13 +105,40 @@ export const Work: CollectionConfig<'work'> = {
               relationTo: 'work',
             },
             {
-              name: 'categories',
+              name: 'industry',
               type: 'relationship',
               admin: {
                 position: 'sidebar',
               },
               hasMany: true,
-              relationTo: 'categories',
+              relationTo: 'tags',
+            },
+            {
+              name: 'tags',
+              type: 'relationship',
+              admin: {
+                position: 'sidebar',
+              },
+              hasMany: true,
+              relationTo: 'tags',
+            },
+            {
+              name: 'role',
+              type: 'relationship',
+              admin: {
+                position: 'sidebar',
+              },
+              hasMany: true,
+              relationTo: 'tags',
+            },
+            {
+              name: 'tools',
+              type: 'relationship',
+              admin: {
+                position: 'sidebar',
+              },
+              hasMany: true,
+              relationTo: 'tags',
             },
           ],
           label: 'Meta',
