@@ -9,7 +9,7 @@ import type { Page } from '@/payload-types'
 // import { ContentBlock } from '@/blocks/Content/Component'
 
 import { WorkContentBlock } from '@/blocks/WorkContent/Component'
-import { ExperienceBlock } from '@/blocks/Experience/Component'
+import { ExperienceListBlock } from '@/blocks/ExperienceList/Component'
 import { FocusBlock } from '@/blocks/Focus/Component'
 import { FormBlock } from '@/blocks/Form/Component'
 import { FunListBlock } from '@/blocks/FunList/Component'
@@ -26,7 +26,7 @@ const blockComponents = {
   formBlock: FormBlock,
   mediaBlock: MediaBlock,
   workContentBlock: WorkContentBlock,
-  experienceBlock: ExperienceBlock,
+  experienceListBlock: ExperienceListBlock,
   focusBlock: FocusBlock,
   funGalleryBlock: FunGalleryBlock,
   funListBlock: FunListBlock,

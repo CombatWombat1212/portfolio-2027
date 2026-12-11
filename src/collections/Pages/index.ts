@@ -10,7 +10,7 @@ import { FormBlock } from '@/blocks/Form/config'
 import { MediaBlock } from '@/blocks/Media/config'
 import { WorkListBlock } from '@/blocks/WorkList/config'
 import { WorkContentBlock } from '@/blocks/WorkContent/config'
-import { ExperienceBlock } from '@/blocks/Experience/config'
+import { ExperienceListBlock } from '@/blocks/ExperienceList/config'
 import { FocusBlock } from '@/blocks/Focus/config'
 import { FunGalleryBlock } from '@/blocks/FunGallery/config'
 import { FunListBlock } from '@/blocks/FunList/config'
@@ -87,7 +87,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 // Archive,
                 WorkListBlock,
                 WorkContentBlock,
-                ExperienceBlock,
+                ExperienceListBlock,
                 FocusBlock,
                 FunGalleryBlock,
                 FunListBlock,
@@ -99,7 +99,7 @@ export const Pages: CollectionConfig<'pages'> = {
               filterOptions: [
                 'workListBlock',
                 'workContentBlock',
-                'experienceBlock',
+                'experienceListBlock',
                 'focusBlock',
                 'funGalleryBlock',
                 'funListBlock',

@@ -195,7 +195,7 @@ export interface Page {
   layout: (
     | WorkListBlock
     | WorkContentBlock
-    | ExperienceBlock
+    | ExperienceListBlock
     | FocusBlock
     | FunGalleryBlock
     | FunListBlock
@@ -410,13 +410,13 @@ export interface FolderInterface {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ExperienceBlock".
+ * via the `definition` "ExperienceListBlock".
  */
-export interface ExperienceBlock {
+export interface ExperienceListBlock {
   sectionTitle?: string | null;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'experienceBlock';
+  blockType: 'experienceListBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -976,7 +976,7 @@ export interface PagesSelect<T extends boolean = true> {
     | {
         workListBlock?: T | WorkListBlockSelect<T>;
         workContentBlock?: T | WorkContentBlockSelect<T>;
-        experienceBlock?: T | ExperienceBlockSelect<T>;
+        experienceListBlock?: T | ExperienceListBlockSelect<T>;
         focusBlock?: T | FocusBlockSelect<T>;
         funGalleryBlock?: T | FunGalleryBlockSelect<T>;
         funListBlock?: T | FunListBlockSelect<T>;
@@ -1019,9 +1019,9 @@ export interface WorkContentBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ExperienceBlock_select".
+ * via the `definition` "ExperienceListBlock_select".
  */
-export interface ExperienceBlockSelect<T extends boolean = true> {
+export interface ExperienceListBlockSelect<T extends boolean = true> {
   sectionTitle?: T;
   id?: T;
   blockName?: T;
