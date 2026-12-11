@@ -12,9 +12,9 @@ import { ContentGalleryBlock } from '@/blocks/ContentGallery/Component'
 import { ExperienceBlock } from '@/blocks/Experience/Component'
 import { FocusBlock } from '@/blocks/Focus/Component'
 import { FormBlock } from '@/blocks/Form/Component'
+import { FunListBlock } from '@/blocks/FunList/Component'
 import { GalleryBlock } from '@/blocks/Gallery/Component'
 import { MediaBlock } from '@/blocks/Media/Component'
-import { OtherListBlock } from '@/blocks/OtherList/Component'
 import { RelatedWorkBlock } from '@/blocks/RelatedWork/Component'
 import { WorkListBlock } from '@/blocks/WorkList/Component'
 
@@ -29,7 +29,7 @@ const blockComponents = {
   experienceBlock: ExperienceBlock,
   focusBlock: FocusBlock,
   galleryBlock: GalleryBlock,
-  otherListBlock: OtherListBlock,
+  funListBlock: FunListBlock,
   workListBlock: WorkListBlock,
 }
 

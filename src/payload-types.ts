@@ -198,7 +198,7 @@ export interface Page {
     | ExperienceBlock
     | FocusBlock
     | GalleryBlock
-    | OtherListBlock
+    | FunListBlock
     | MediaBlock
     | FormBlock
     | RelatedWorkBlock
@@ -445,13 +445,13 @@ export interface GalleryBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "OtherListBlock".
+ * via the `definition` "FunListBlock".
  */
-export interface OtherListBlock {
+export interface FunListBlock {
   sectionTitle?: string | null;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'otherListBlock';
+  blockType: 'funListBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -977,7 +977,7 @@ export interface PagesSelect<T extends boolean = true> {
         experienceBlock?: T | ExperienceBlockSelect<T>;
         focusBlock?: T | FocusBlockSelect<T>;
         galleryBlock?: T | GalleryBlockSelect<T>;
-        otherListBlock?: T | OtherListBlockSelect<T>;
+        funListBlock?: T | FunListBlockSelect<T>;
         mediaBlock?: T | MediaBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
         relatedWorkBlock?: T | RelatedWorkBlockSelect<T>;
@@ -1049,9 +1049,9 @@ export interface GalleryBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "OtherListBlock_select".
+ * via the `definition` "FunListBlock_select".
  */
-export interface OtherListBlockSelect<T extends boolean = true> {
+export interface FunListBlockSelect<T extends boolean = true> {
   sectionTitle?: T;
   id?: T;
   blockName?: T;

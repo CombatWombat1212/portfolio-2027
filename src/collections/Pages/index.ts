@@ -13,7 +13,7 @@ import { ContentGalleryBlock } from '@/blocks/ContentGallery/config'
 import { ExperienceBlock } from '@/blocks/Experience/config'
 import { FocusBlock } from '@/blocks/Focus/config'
 import { GalleryBlock } from '@/blocks/Gallery/config'
-import { OtherListBlock } from '@/blocks/OtherList/config'
+import { FunListBlock } from '@/blocks/FunList/config'
 import { RelatedWorkBlock } from '@/blocks/RelatedWork/config'
 
 import { hero } from '@/heros/config'
@@ -90,7 +90,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 ExperienceBlock,
                 FocusBlock,
                 GalleryBlock,
-                OtherListBlock,
+                FunListBlock,
                 MediaBlock,
                 FormBlock,
 
@@ -102,7 +102,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 'experienceBlock',
                 'focusBlock',
                 'galleryBlock',
-                'otherListBlock',
+                'funListBlock',
                 'mediaBlock',
                 'formBlock',
               ],
