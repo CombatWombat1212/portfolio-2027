@@ -196,7 +196,7 @@ export interface Page {
     | WorkListBlock
     | WorkContentBlock
     | ExperienceListBlock
-    | FocusBlock
+    | FocusListBlock
     | FunGalleryBlock
     | FunListBlock
     | MediaBlock
@@ -420,9 +420,9 @@ export interface ExperienceListBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FocusBlock".
+ * via the `definition` "FocusListBlock".
  */
-export interface FocusBlock {
+export interface FocusListBlock {
   sectionTitle?: string | null;
   items?:
     | {
@@ -432,7 +432,7 @@ export interface FocusBlock {
     | null;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'focusBlock';
+  blockType: 'focusListBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -977,7 +977,7 @@ export interface PagesSelect<T extends boolean = true> {
         workListBlock?: T | WorkListBlockSelect<T>;
         workContentBlock?: T | WorkContentBlockSelect<T>;
         experienceListBlock?: T | ExperienceListBlockSelect<T>;
-        focusBlock?: T | FocusBlockSelect<T>;
+        focusListBlock?: T | FocusListBlockSelect<T>;
         funGalleryBlock?: T | FunGalleryBlockSelect<T>;
         funListBlock?: T | FunListBlockSelect<T>;
         mediaBlock?: T | MediaBlockSelect<T>;
@@ -1028,9 +1028,9 @@ export interface ExperienceListBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FocusBlock_select".
+ * via the `definition` "FocusListBlock_select".
  */
-export interface FocusBlockSelect<T extends boolean = true> {
+export interface FocusListBlockSelect<T extends boolean = true> {
   sectionTitle?: T;
   items?:
     | T
