@@ -443,6 +443,15 @@ export interface FunListBlock {
  */
 export interface ExperienceListBlock {
   sectionTitle?: string | null;
+  experience?:
+    | {
+        name: string;
+        role: string;
+        description: string;
+        date: string;
+        id?: string | null;
+      }[]
+    | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'experienceListBlock';
@@ -1056,6 +1065,15 @@ export interface FunListBlockSelect<T extends boolean = true> {
  */
 export interface ExperienceListBlockSelect<T extends boolean = true> {
   sectionTitle?: T;
+  experience?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        description?: T;
+        date?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -1578,6 +1596,28 @@ export interface Header {
  */
 export interface Footer {
   id: string;
+  heading?: string | null;
+  description?: string | null;
+  mainButton?:
+    | {
+        link: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: string | Page;
+              } | null)
+            | ({
+                relationTo: 'work';
+                value: string | Work;
+              } | null);
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
   navItems?:
     | {
         link: {
@@ -1629,6 +1669,22 @@ export interface HeaderSelect<T extends boolean = true> {
  * via the `definition` "footer_select".
  */
 export interface FooterSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  mainButton?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
   navItems?:
     | T
     | {
