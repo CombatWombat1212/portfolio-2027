@@ -6,7 +6,7 @@ import path from 'path'
 import { buildConfig, PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
 
-import { Categories } from './collections/Categories'
+import { FunCategories } from './collections/FunCategories'
 import { Tags } from './collections/Tags'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
@@ -66,7 +66,7 @@ export default buildConfig({
   db: mongooseAdapter({
     url: env.DATABASE_URL,
   }),
-  collections: [Pages, Work, Media, Categories, Tags, Users],
+  collections: [Pages, Work, Media, FunCategories, Tags, Users],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
   plugins: [

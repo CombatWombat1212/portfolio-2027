@@ -70,7 +70,7 @@ export interface Config {
     pages: Page;
     work: Work;
     media: Media;
-    categories: Category;
+    'fun-categories': FunCategory;
     tags: Tag;
     users: User;
     redirects: Redirect;
@@ -92,7 +92,7 @@ export interface Config {
     pages: PagesSelect<false> | PagesSelect<true>;
     work: WorkSelect<false> | WorkSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
-    categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    'fun-categories': FunCategoriesSelect<false> | FunCategoriesSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -665,9 +665,9 @@ export interface RelatedWorkBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categories".
+ * via the `definition` "fun-categories".
  */
-export interface Category {
+export interface FunCategory {
   id: string;
   title: string;
   /**
@@ -675,10 +675,10 @@ export interface Category {
    */
   generateSlug?: boolean | null;
   slug: string;
-  parent?: (string | null) | Category;
+  parent?: (string | null) | FunCategory;
   breadcrumbs?:
     | {
-        doc?: (string | null) | Category;
+        doc?: (string | null) | FunCategory;
         url?: string | null;
         label?: string | null;
         id?: string | null;
@@ -886,8 +886,8 @@ export interface PayloadLockedDocument {
         value: string | Media;
       } | null)
     | ({
-        relationTo: 'categories';
-        value: string | Category;
+        relationTo: 'fun-categories';
+        value: string | FunCategory;
       } | null)
     | ({
         relationTo: 'tags';
@@ -1218,9 +1218,9 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categories_select".
+ * via the `definition` "fun-categories_select".
  */
-export interface CategoriesSelect<T extends boolean = true> {
+export interface FunCategoriesSelect<T extends boolean = true> {
   title?: T;
   generateSlug?: T;
   slug?: T;

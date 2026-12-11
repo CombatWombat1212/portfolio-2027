@@ -11,7 +11,7 @@ import { work2 } from './work-2'
 import { work3 } from './work-3'
 
 const collections: CollectionSlug[] = [
-  'categories',
+  'fun-categories',
   'media',
   'pages',
   'work',
@@ -22,7 +22,7 @@ const collections: CollectionSlug[] = [
 
 const globals: GlobalSlug[] = ['header', 'footer']
 
-const categories = ['Technology', 'News', 'Finance', 'Design', 'Software', 'Engineering']
+const funCategories = ['Technology', 'News', 'Finance', 'Design', 'Software', 'Engineering']
 
 // Next.js revalidation errors are normal when seeding the database without a server running
 // i.e. running `pnpm seed` locally instead of using the admin UI within an active app
@@ -127,12 +127,12 @@ export const seed = async ({
       data: imageHero1,
       file: hero1Buffer,
     }),
-    categories.map((category) =>
+    funCategories.map((funCategory) =>
       payload.create({
-        collection: 'categories',
+        collection: 'fun-categories',
         data: {
-          title: category,
-          slug: category,
+          title: funCategory,
+          slug: funCategory,
         },
       }),
     ),
