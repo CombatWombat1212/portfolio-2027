@@ -4,6 +4,10 @@ import { sectionTitleFields } from 'src/components/SectionTitle/config'
 export const FocusListBlock: Block = {
   slug: 'focusListBlock',
   interfaceName: 'FocusListBlock',
+  labels: {
+    singular: 'Focus List',
+    plural: 'Focus Lists',
+  },
   fields: [
     ...sectionTitleFields,
     {

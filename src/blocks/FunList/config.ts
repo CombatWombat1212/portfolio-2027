@@ -4,6 +4,10 @@ import { sectionTitleFields } from 'src/components/SectionTitle/config'
 export const FunListBlock: Block = {
   slug: 'funListBlock',
   interfaceName: 'FunListBlock',
+  labels: {
+    singular: 'Fun List',
+    plural: 'Fun Lists',
+  },
   fields: [
     ...sectionTitleFields,
     {
