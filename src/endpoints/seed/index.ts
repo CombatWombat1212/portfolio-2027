@@ -17,7 +17,7 @@ const collections: CollectionSlug[] = [
   'work',
   'forms',
   'form-submissions',
-  'search',
+  // 'search',
 ]
 
 const globals: GlobalSlug[] = ['header', 'footer']
