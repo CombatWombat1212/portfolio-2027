@@ -69,8 +69,9 @@ export interface Config {
   collections: {
     pages: Page;
     work: Work;
-    media: Media;
+    fun: Fun;
     'fun-categories': FunCategory;
+    media: Media;
     tags: Tag;
     users: User;
     redirects: Redirect;
@@ -91,8 +92,9 @@ export interface Config {
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
     work: WorkSelect<false> | WorkSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
+    fun: FunSelect<false> | FunSelect<true>;
     'fun-categories': FunCategoriesSelect<false> | FunCategoriesSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -430,35 +432,10 @@ export interface FocusListBlock {
  */
 export interface FunListBlock {
   sectionTitle?: string | null;
-  funCategories?: (string | FunCategory)[] | null;
   showViewAll?: boolean | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'funListBlock';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "fun-categories".
- */
-export interface FunCategory {
-  id: string;
-  title: string;
-  /**
-   * When enabled, the slug will auto-generate from the title field on save and autosave.
-   */
-  generateSlug?: boolean | null;
-  slug: string;
-  parent?: (string | null) | FunCategory;
-  breadcrumbs?:
-    | {
-        doc?: (string | null) | FunCategory;
-        url?: string | null;
-        label?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -691,6 +668,41 @@ export interface RelatedWorkBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fun".
+ */
+export interface Fun {
+  id: string;
+  _order?: string | null;
+  title: string;
+  description?: string | null;
+  tags?: (string | Tag)[] | null;
+  media: (string | Media)[];
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fun-categories".
+ */
+export interface FunCategory {
+  id: string;
+  _order?: string | null;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -884,12 +896,16 @@ export interface PayloadLockedDocument {
         value: string | Work;
       } | null)
     | ({
-        relationTo: 'media';
-        value: string | Media;
+        relationTo: 'fun';
+        value: string | Fun;
       } | null)
     | ({
         relationTo: 'fun-categories';
         value: string | FunCategory;
+      } | null)
+    | ({
+        relationTo: 'media';
+        value: string | Media;
       } | null)
     | ({
         relationTo: 'tags';
@@ -1030,7 +1046,6 @@ export interface FocusListBlockSelect<T extends boolean = true> {
  */
 export interface FunListBlockSelect<T extends boolean = true> {
   sectionTitle?: T;
-  funCategories?: T;
   showViewAll?: T;
   id?: T;
   blockName?: T;
@@ -1127,6 +1142,33 @@ export interface WorkSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fun_select".
+ */
+export interface FunSelect<T extends boolean = true> {
+  _order?: T;
+  title?: T;
+  description?: T;
+  tags?: T;
+  media?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "fun-categories_select".
+ */
+export interface FunCategoriesSelect<T extends boolean = true> {
+  _order?: T;
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -1219,26 +1261,6 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
       };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "fun-categories_select".
- */
-export interface FunCategoriesSelect<T extends boolean = true> {
-  title?: T;
-  generateSlug?: T;
-  slug?: T;
-  parent?: T;
-  breadcrumbs?:
-    | T
-    | {
-        doc?: T;
-        url?: T;
-        label?: T;
-        id?: T;
-      };
-  updatedAt?: T;
-  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

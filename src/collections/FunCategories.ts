@@ -6,6 +6,11 @@ import { slugField } from 'payload'
 
 export const FunCategories: CollectionConfig = {
   slug: 'fun-categories',
+  labels: {
+    singular: 'Fun Category',
+    plural: 'Fun Categories',
+  },
+  orderable: true,
   access: {
     create: authenticated,
     delete: authenticated,

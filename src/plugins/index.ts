@@ -1,3 +1,4 @@
+import { env } from 'src/env'
 import { formBuilderPlugin } from '@payloadcms/plugin-form-builder'
 import { nestedDocsPlugin } from '@payloadcms/plugin-nested-docs'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
@@ -7,6 +8,8 @@ import { Plugin } from 'payload'
 import { revalidateRedirects } from '@/hooks/revalidateRedirects'
 import { GenerateTitle, GenerateURL } from '@payloadcms/plugin-seo/types'
 import { FixedToolbarFeature, HeadingFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
+import { s3Storage } from '@payloadcms/storage-s3'
+
 // import { searchFields } from 'src/_search/fieldOverrides'
 // import { beforeSyncWithSearch } from 'src/_search/beforeSync'
 
@@ -46,10 +49,10 @@ export const plugins: Plugin[] = [
       },
     },
   }),
-  nestedDocsPlugin({
-    collections: ['fun-categories'],
-    generateURL: (docs) => docs.reduce((url, doc) => `${url}/${doc.slug}`, ''),
-  }),
+  // nestedDocsPlugin({
+  //   collections: ['fun-categories'],
+  //   generateURL: (docs) => docs.reduce((url, doc) => `${url}/${doc.slug}`, ''),
+  // }),
   seoPlugin({
     generateTitle,
     generateURL,
@@ -80,6 +83,29 @@ export const plugins: Plugin[] = [
       },
     },
   }),
+  s3Storage({
+    enabled: Boolean(env.R2_BUCKET),
+    collections: {
+      media: {
+        disablePayloadAccessControl: true,
+        generateFileURL: ({ filename, prefix }) => {
+          const key = prefix ? `${prefix}/${filename}` : filename
+          return `${env.R2_PUBLIC_URL}/${key}`
+        },
+      },
+    },
+    bucket: env.R2_BUCKET,
+    config: {
+      credentials: {
+        accessKeyId: env.R2_ACCESS_KEY_ID,
+        secretAccessKey: env.R2_SECRET_ACCESS_KEY,
+      },
+      region: 'auto',
+      endpoint: env.R2_ENDPOINT,
+      forcePathStyle: true,
+    },
+  }),
+
   // searchPlugin({
   //   collections: ['work'],
   //   beforeSync: beforeSyncWithSearch,

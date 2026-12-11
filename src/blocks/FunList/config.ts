@@ -10,12 +10,14 @@ export const FunListBlock: Block = {
   },
   fields: [
     ...sectionTitleFields,
-    {
-      name: 'funCategories',
-      type: 'relationship',
-      relationTo: 'fun-categories',
-      hasMany: true,
-    },
+
+    // Just query for all of them, and use the order in the collection.
+    // {
+    //   name: 'funCategories',
+    //   type: 'relationship',
+    //   relationTo: 'fun-categories',
+    //   hasMany: true,
+    // },
     {
       name: 'showViewAll',
       type: 'checkbox',

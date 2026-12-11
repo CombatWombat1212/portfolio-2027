@@ -6,6 +6,7 @@ import path from 'path'
 import { buildConfig, PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
 
+import { Fun } from './collections/Fun'
 import { FunCategories } from './collections/FunCategories'
 import { Tags } from './collections/Tags'
 import { Media } from './collections/Media'
@@ -15,7 +16,6 @@ import { Users } from './collections/Users'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
 import { plugins } from './plugins'
-import { s3Storage } from '@payloadcms/storage-s3'
 
 import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
@@ -66,34 +66,10 @@ export default buildConfig({
   db: mongooseAdapter({
     url: env.DATABASE_URL,
   }),
-  collections: [Pages, Work, Media, FunCategories, Tags, Users],
+  collections: [Pages, Work, Fun, FunCategories, Media, Tags, Users],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
-  plugins: [
-    ...plugins,
-    s3Storage({
-      enabled: Boolean(env.R2_BUCKET),
-      collections: {
-        media: {
-          disablePayloadAccessControl: true,
-          generateFileURL: ({ filename, prefix }) => {
-            const key = prefix ? `${prefix}/${filename}` : filename
-            return `${env.R2_PUBLIC_URL}/${key}`
-          },
-        },
-      },
-      bucket: env.R2_BUCKET,
-      config: {
-        credentials: {
-          accessKeyId: env.R2_ACCESS_KEY_ID,
-          secretAccessKey: env.R2_SECRET_ACCESS_KEY,
-        },
-        region: 'auto',
-        endpoint: env.R2_ENDPOINT,
-        forcePathStyle: true,
-      },
-    }),
-  ],
+  plugins: plugins,
   secret: env.PAYLOAD_SECRET,
   sharp,
   typescript: {

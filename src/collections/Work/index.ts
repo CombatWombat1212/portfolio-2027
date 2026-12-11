@@ -20,7 +20,7 @@ import { slugField } from 'payload'
 export const Work: CollectionConfig<'work'> = {
   slug: 'work',
   labels: {
-    singular: 'Work',
+    singular: 'Single Work',
     plural: 'Work',
   },
   access: {
