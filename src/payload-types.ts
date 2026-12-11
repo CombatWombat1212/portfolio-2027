@@ -228,6 +228,7 @@ export interface Page {
  * via the `definition` "WorkListBlock".
  */
 export interface WorkListBlock {
+  sectionTitle?: string | null;
   work?: (string | Work)[] | null;
   highlightCount: number;
   id?: string | null;
@@ -414,6 +415,7 @@ export interface FolderInterface {
  * via the `definition` "ExperienceBlock".
  */
 export interface ExperienceBlock {
+  sectionTitle?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'experienceBlock';
@@ -423,6 +425,13 @@ export interface ExperienceBlock {
  * via the `definition` "FocusBlock".
  */
 export interface FocusBlock {
+  sectionTitle?: string | null;
+  items?:
+    | {
+        item?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'focusBlock';
@@ -441,6 +450,7 @@ export interface GalleryBlock {
  * via the `definition` "OtherListBlock".
  */
 export interface OtherListBlock {
+  sectionTitle?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'otherListBlock';
@@ -1028,6 +1038,7 @@ export interface PagesSelect<T extends boolean = true> {
  * via the `definition` "WorkListBlock_select".
  */
 export interface WorkListBlockSelect<T extends boolean = true> {
+  sectionTitle?: T;
   work?: T;
   highlightCount?: T;
   id?: T;
@@ -1046,6 +1057,7 @@ export interface ContentGalleryBlockSelect<T extends boolean = true> {
  * via the `definition` "ExperienceBlock_select".
  */
 export interface ExperienceBlockSelect<T extends boolean = true> {
+  sectionTitle?: T;
   id?: T;
   blockName?: T;
 }
@@ -1054,6 +1066,13 @@ export interface ExperienceBlockSelect<T extends boolean = true> {
  * via the `definition` "FocusBlock_select".
  */
 export interface FocusBlockSelect<T extends boolean = true> {
+  sectionTitle?: T;
+  items?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -1070,6 +1089,7 @@ export interface GalleryBlockSelect<T extends boolean = true> {
  * via the `definition` "OtherListBlock_select".
  */
 export interface OtherListBlockSelect<T extends boolean = true> {
+  sectionTitle?: T;
   id?: T;
   blockName?: T;
 }

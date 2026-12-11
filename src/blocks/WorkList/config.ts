@@ -1,9 +1,11 @@
 import type { Block } from 'payload'
+import { sectionTitleFields } from 'src/components/SectionTitle/config'
 
 export const WorkListBlock: Block = {
   slug: 'workListBlock',
   interfaceName: 'WorkListBlock',
   fields: [
+    ...sectionTitleFields,
     {
       name: 'work',
       type: 'relationship',
