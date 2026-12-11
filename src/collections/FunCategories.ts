@@ -26,6 +26,11 @@ export const FunCategories: CollectionConfig = {
       type: 'text',
       required: true,
     },
+    {
+      name: 'description',
+      type: 'textarea',
+      required: true,
+    },
     slugField({
       position: undefined,
     }),

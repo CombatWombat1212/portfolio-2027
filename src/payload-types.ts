@@ -702,6 +702,7 @@ export interface FunCategory {
   id: string;
   _order?: string | null;
   title: string;
+  description: string;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
@@ -1180,6 +1181,7 @@ export interface FunSelect<T extends boolean = true> {
 export interface FunCategoriesSelect<T extends boolean = true> {
   _order?: T;
   title?: T;
+  description?: T;
   generateSlug?: T;
   slug?: T;
   updatedAt?: T;
