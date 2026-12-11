@@ -197,7 +197,7 @@ export interface Page {
     | ContentGalleryBlock
     | ExperienceBlock
     | FocusBlock
-    | GalleryBlock
+    | FunGalleryBlock
     | FunListBlock
     | MediaBlock
     | FormBlock
@@ -436,12 +436,12 @@ export interface FocusBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "GalleryBlock".
+ * via the `definition` "FunGalleryBlock".
  */
-export interface GalleryBlock {
+export interface FunGalleryBlock {
   id?: string | null;
   blockName?: string | null;
-  blockType: 'galleryBlock';
+  blockType: 'funGalleryBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -978,7 +978,7 @@ export interface PagesSelect<T extends boolean = true> {
         contentGalleryBlock?: T | ContentGalleryBlockSelect<T>;
         experienceBlock?: T | ExperienceBlockSelect<T>;
         focusBlock?: T | FocusBlockSelect<T>;
-        galleryBlock?: T | GalleryBlockSelect<T>;
+        funGalleryBlock?: T | FunGalleryBlockSelect<T>;
         funListBlock?: T | FunListBlockSelect<T>;
         mediaBlock?: T | MediaBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
@@ -1043,9 +1043,9 @@ export interface FocusBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "GalleryBlock_select".
+ * via the `definition` "FunGalleryBlock_select".
  */
-export interface GalleryBlockSelect<T extends boolean = true> {
+export interface FunGalleryBlockSelect<T extends boolean = true> {
   id?: T;
   blockName?: T;
 }
