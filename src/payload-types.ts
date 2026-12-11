@@ -194,11 +194,11 @@ export interface Page {
   };
   layout: (
     | WorkListBlock
-    | WorkContentBlock
-    | ExperienceListBlock
     | FocusListBlock
-    | FunGalleryBlock
     | FunListBlock
+    | ExperienceListBlock
+    | WorkContentBlock
+    | FunGalleryBlock
     | MediaBlock
     | FormBlock
     | RelatedWorkBlock
@@ -410,16 +410,6 @@ export interface FolderInterface {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ExperienceListBlock".
- */
-export interface ExperienceListBlock {
-  sectionTitle?: string | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'experienceListBlock';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "FocusListBlock".
  */
 export interface FocusListBlock {
@@ -433,15 +423,6 @@ export interface FocusListBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'focusListBlock';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FunGalleryBlock".
- */
-export interface FunGalleryBlock {
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'funGalleryBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -478,6 +459,25 @@ export interface FunCategory {
     | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ExperienceListBlock".
+ */
+export interface ExperienceListBlock {
+  sectionTitle?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'experienceListBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FunGalleryBlock".
+ */
+export interface FunGalleryBlock {
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'funGalleryBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -975,11 +975,11 @@ export interface PagesSelect<T extends boolean = true> {
     | T
     | {
         workListBlock?: T | WorkListBlockSelect<T>;
-        workContentBlock?: T | WorkContentBlockSelect<T>;
-        experienceListBlock?: T | ExperienceListBlockSelect<T>;
         focusListBlock?: T | FocusListBlockSelect<T>;
-        funGalleryBlock?: T | FunGalleryBlockSelect<T>;
         funListBlock?: T | FunListBlockSelect<T>;
+        experienceListBlock?: T | ExperienceListBlockSelect<T>;
+        workContentBlock?: T | WorkContentBlockSelect<T>;
+        funGalleryBlock?: T | FunGalleryBlockSelect<T>;
         mediaBlock?: T | MediaBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
         relatedWorkBlock?: T | RelatedWorkBlockSelect<T>;
@@ -1011,23 +1011,6 @@ export interface WorkListBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "WorkContentBlock_select".
- */
-export interface WorkContentBlockSelect<T extends boolean = true> {
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ExperienceListBlock_select".
- */
-export interface ExperienceListBlockSelect<T extends boolean = true> {
-  sectionTitle?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "FocusListBlock_select".
  */
 export interface FocusListBlockSelect<T extends boolean = true> {
@@ -1043,20 +1026,37 @@ export interface FocusListBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FunGalleryBlock_select".
- */
-export interface FunGalleryBlockSelect<T extends boolean = true> {
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "FunListBlock_select".
  */
 export interface FunListBlockSelect<T extends boolean = true> {
   sectionTitle?: T;
   funCategories?: T;
   showViewAll?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ExperienceListBlock_select".
+ */
+export interface ExperienceListBlockSelect<T extends boolean = true> {
+  sectionTitle?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "WorkContentBlock_select".
+ */
+export interface WorkContentBlockSelect<T extends boolean = true> {
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FunGalleryBlock_select".
+ */
+export interface FunGalleryBlockSelect<T extends boolean = true> {
   id?: T;
   blockName?: T;
 }

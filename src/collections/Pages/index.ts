@@ -6,14 +6,14 @@ import { authenticatedOrPublished } from '@/access/authenticatedOrPublished'
 // import { Archive } from '@/blocks/_ArchiveBlock/config'
 // Disabled block, code kept for reference in src/blocks/_CallToAction
 // import { CallToAction } from '@/blocks/_CallToAction/config'
-import { FormBlock } from '@/blocks/Form/config'
-import { MediaBlock } from '@/blocks/Media/config'
 import { WorkListBlock } from '@/blocks/WorkList/config'
-import { WorkContentBlock } from '@/blocks/WorkContent/config'
-import { ExperienceListBlock } from '@/blocks/ExperienceList/config'
 import { FocusListBlock } from '@/blocks/FocusList/config'
-import { FunGalleryBlock } from '@/blocks/FunGallery/config'
 import { FunListBlock } from '@/blocks/FunList/config'
+import { ExperienceListBlock } from '@/blocks/ExperienceList/config'
+import { WorkContentBlock } from '@/blocks/WorkContent/config'
+import { FunGalleryBlock } from '@/blocks/FunGallery/config'
+import { MediaBlock } from '@/blocks/Media/config'
+import { FormBlock } from '@/blocks/Form/config'
 import { RelatedWorkBlock } from '@/blocks/RelatedWork/config'
 
 import { hero } from '@/heros/config'
@@ -86,11 +86,11 @@ export const Pages: CollectionConfig<'pages'> = {
                 // Content,
                 // Archive,
                 WorkListBlock,
-                WorkContentBlock,
-                ExperienceListBlock,
                 FocusListBlock,
-                FunGalleryBlock,
                 FunListBlock,
+                ExperienceListBlock,
+                WorkContentBlock,
+                FunGalleryBlock,
                 MediaBlock,
                 FormBlock,
 
@@ -98,12 +98,11 @@ export const Pages: CollectionConfig<'pages'> = {
               ],
               filterOptions: [
                 'workListBlock',
-                'workContentBlock',
-                'experienceListBlock',
                 'focusListBlock',
-                'funGalleryBlock',
                 'funListBlock',
-                'mediaBlock',
+                'experienceListBlock',
+                'workContentBlock',
+                'funGalleryBlock',
                 'formBlock',
               ],
               required: true,
