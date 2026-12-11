@@ -2,7 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { authenticated } from '../../access/authenticated'
 import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
-import { ContentGalleryBlock } from '../../blocks/ContentGallery/config'
+import { WorkContentBlock } from '../../blocks/WorkContent/config'
 import { workHero } from '../../heros/Work/config'
 import { populatePublishedAt } from '../../hooks/populatePublishedAt'
 import { generatePreviewPath } from '../../utilities/generatePreviewPath'
@@ -96,7 +96,7 @@ export const Work: CollectionConfig<'work'> = {
             {
               name: 'layout',
               type: 'blocks',
-              blocks: [ContentGalleryBlock],
+              blocks: [WorkContentBlock],
               required: true,
               admin: {
                 initCollapsed: true,

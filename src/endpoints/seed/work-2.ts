@@ -10,6 +10,6 @@ export const work2: (args: WorkArgs) => RequiredDataFromCollectionSlug<'work'> =
     hero: {
       workHeading: 'Global Gaze: Beyond the Headlines',
     },
-    layout: [{ blockType: 'contentGalleryBlock' }],
+    layout: [{ blockType: 'workContentBlock' }],
   }
 }

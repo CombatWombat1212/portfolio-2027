@@ -194,7 +194,7 @@ export interface Page {
   };
   layout: (
     | WorkListBlock
-    | ContentGalleryBlock
+    | WorkContentBlock
     | ExperienceBlock
     | FocusBlock
     | FunGalleryBlock
@@ -251,7 +251,7 @@ export interface Work {
   hero: {
     workHeading: string;
   };
-  layout: ContentGalleryBlock[];
+  layout: WorkContentBlock[];
   industry?: (string | Tag)[] | null;
   tags?: (string | Tag)[] | null;
   role?: (string | Tag)[] | null;
@@ -271,12 +271,12 @@ export interface Work {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ContentGalleryBlock".
+ * via the `definition` "WorkContentBlock".
  */
-export interface ContentGalleryBlock {
+export interface WorkContentBlock {
   id?: string | null;
   blockName?: string | null;
-  blockType: 'contentGalleryBlock';
+  blockType: 'workContentBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -975,7 +975,7 @@ export interface PagesSelect<T extends boolean = true> {
     | T
     | {
         workListBlock?: T | WorkListBlockSelect<T>;
-        contentGalleryBlock?: T | ContentGalleryBlockSelect<T>;
+        workContentBlock?: T | WorkContentBlockSelect<T>;
         experienceBlock?: T | ExperienceBlockSelect<T>;
         focusBlock?: T | FocusBlockSelect<T>;
         funGalleryBlock?: T | FunGalleryBlockSelect<T>;
@@ -1011,9 +1011,9 @@ export interface WorkListBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ContentGalleryBlock_select".
+ * via the `definition` "WorkContentBlock_select".
  */
-export interface ContentGalleryBlockSelect<T extends boolean = true> {
+export interface WorkContentBlockSelect<T extends boolean = true> {
   id?: T;
   blockName?: T;
 }
@@ -1107,7 +1107,7 @@ export interface WorkSelect<T extends boolean = true> {
   layout?:
     | T
     | {
-        contentGalleryBlock?: T | ContentGalleryBlockSelect<T>;
+        workContentBlock?: T | WorkContentBlockSelect<T>;
       };
   industry?: T;
   tags?: T;

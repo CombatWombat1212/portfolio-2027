@@ -10,6 +10,6 @@ export const work3: (args: WorkArgs) => RequiredDataFromCollectionSlug<'work'> =
     hero: {
       workHeading: 'Dollar and Sense: The Financial Forecast',
     },
-    layout: [{ blockType: 'contentGalleryBlock' }],
+    layout: [{ blockType: 'workContentBlock' }],
   }
 }

@@ -16,6 +16,6 @@ export const work1: (args: WorkArgs) => RequiredDataFromCollectionSlug<'work'> =
     hero: {
       workHeading: 'Digital Horizons: A Glimpse into Tomorrow',
     },
-    layout: [{ blockType: 'contentGalleryBlock' }],
+    layout: [{ blockType: 'workContentBlock' }],
   }
 }
