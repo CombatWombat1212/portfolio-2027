@@ -203,6 +203,7 @@ export interface Page {
     | FunGalleryBlock
     | MediaBlock
     | FormBlock
+    | NoteablesBlock
     | RelatedWorkBlock
   )[];
   meta?: {
@@ -276,19 +277,31 @@ export interface Work {
  * via the `definition` "WorkContentBlock".
  */
 export interface WorkContentBlock {
+  heading?: string | null;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  graphics?:
+    | {
+        media: (string | Media)[];
+        id?: string | null;
+      }[]
+    | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'workContentBlock';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "tags".
- */
-export interface Tag {
-  id: string;
-  title: string;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -407,6 +420,16 @@ export interface FolderInterface {
     totalDocs?: number;
   };
   folderType?: 'media'[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags".
+ */
+export interface Tag {
+  id: string;
+  title: string;
   updatedAt: string;
   createdAt: string;
 }
@@ -665,6 +688,23 @@ export interface Form {
     | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NoteablesBlock".
+ */
+export interface NoteablesBlock {
+  point?:
+    | {
+        heading: string;
+        description: string;
+        tag: string | Tag;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'noteables';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1008,6 +1048,7 @@ export interface PagesSelect<T extends boolean = true> {
         funGalleryBlock?: T | FunGalleryBlockSelect<T>;
         mediaBlock?: T | MediaBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
+        noteables?: T | NoteablesBlockSelect<T>;
         relatedWorkBlock?: T | RelatedWorkBlockSelect<T>;
       };
   meta?:
@@ -1083,6 +1124,14 @@ export interface ExperienceListBlockSelect<T extends boolean = true> {
  * via the `definition` "WorkContentBlock_select".
  */
 export interface WorkContentBlockSelect<T extends boolean = true> {
+  heading?: T;
+  description?: T;
+  graphics?:
+    | T
+    | {
+        media?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -1111,6 +1160,22 @@ export interface FormBlockSelect<T extends boolean = true> {
   form?: T;
   enableIntro?: T;
   introContent?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NoteablesBlock_select".
+ */
+export interface NoteablesBlockSelect<T extends boolean = true> {
+  point?:
+    | T
+    | {
+        heading?: T;
+        description?: T;
+        tag?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }

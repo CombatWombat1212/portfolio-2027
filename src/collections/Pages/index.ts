@@ -15,6 +15,7 @@ import { FunGalleryBlock } from '@/blocks/FunGallery/config'
 import { MediaBlock } from '@/blocks/Media/config'
 import { FormBlock } from '@/blocks/Form/config'
 import { RelatedWorkBlock } from '@/blocks/RelatedWork/config'
+import { NoteablesBlock } from '@/blocks/Noteables/config'
 
 import { hero } from '@/heros/config'
 import { slugField } from 'payload'
@@ -93,6 +94,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 FunGalleryBlock,
                 MediaBlock,
                 FormBlock,
+                NoteablesBlock,
 
                 RelatedWorkBlock,
               ],
