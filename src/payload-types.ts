@@ -192,7 +192,21 @@ export interface Page {
       };
       [k: string]: unknown;
     } | null;
-    secondaryHeading?: string | null;
+    secondaryHeading?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
   };
   layout: (
     | WorkListBlock
