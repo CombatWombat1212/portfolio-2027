@@ -1,5 +1,7 @@
 import type { Block } from 'payload'
 import { sectionTitleFields } from 'src/components/SectionTitle/config'
+import { sectionId } from '@/fields/sectionId/field'
+import { link } from '@/fields/link'
 
 export const ContactBlock: Block = {
   slug: 'contactBlock',
@@ -25,15 +27,21 @@ export const ContactBlock: Block = {
       label: false,
       type: 'group',
       fields: [
-        {
-          name: 'email',
-          type: 'email',
-        },
-        {
-          name: 'linkedin',
-          label: 'LinkedIn',
-          type: 'text',
-        },
+        link({
+          disableLabel: true,
+          appearances: false,
+          overrides: {
+            name: 'email',
+          },
+        }),
+        link({
+          disableLabel: true,
+          appearances: false,
+          overrides: {
+            name: 'linkedin',
+            label: 'LinkedIn',
+          },
+        }),
         {
           name: 'resume',
           type: 'upload',
@@ -41,5 +49,6 @@ export const ContactBlock: Block = {
         },
       ],
     },
+    sectionId(),
   ],
 }

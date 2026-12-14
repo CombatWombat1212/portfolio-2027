@@ -4,6 +4,7 @@ import { authenticated } from '@/access/authenticated'
 import { authenticatedOrPublished } from '@/access/authenticatedOrPublished'
 import { WorkContentBlock } from '@/blocks/WorkContent/config'
 import { relatedWork } from '@/fields/relatedWork'
+import { link } from '@/fields/link'
 import { populatePublishedAt } from '@/hooks/populatePublishedAt'
 import { generatePreviewPath } from '@/utilities/generatePreviewPath'
 import { revalidateDelete, revalidateWork } from './hooks/revalidateWork'
@@ -69,11 +70,14 @@ export const Work: CollectionConfig<'work'> = {
       name: 'description',
       type: 'textarea',
     },
-    {
-      name: 'liveUrl',
-      label: 'Live Website',
-      type: 'text',
-    },
+    link({
+      disableLabel: true,
+      appearances: false,
+      overrides: {
+        name: 'liveUrl',
+        label: 'Live Website',
+      },
+    }),
 
     // Sidebar
     {
