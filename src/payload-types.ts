@@ -218,6 +218,7 @@ export interface Page {
     | MediaBlock
     | FormBlock
     | NoteablesBlock
+    | ContactBlock
     | RelatedWorkBlock
   )[];
   meta?: {
@@ -723,6 +724,23 @@ export interface NoteablesBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactBlock".
+ */
+export interface ContactBlock {
+  sectionTitle?: string | null;
+  description?: string | null;
+  form: string | Form;
+  reachMe?: {
+    email?: string | null;
+    linkedin?: string | null;
+    resume?: (string | null) | Media;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'contactBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "RelatedWorkBlock".
  */
 export interface RelatedWorkBlock {
@@ -1069,6 +1087,7 @@ export interface PagesSelect<T extends boolean = true> {
         mediaBlock?: T | MediaBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
         noteables?: T | NoteablesBlockSelect<T>;
+        contactBlock?: T | ContactBlockSelect<T>;
         relatedWorkBlock?: T | RelatedWorkBlockSelect<T>;
       };
   meta?:
@@ -1195,6 +1214,24 @@ export interface NoteablesBlockSelect<T extends boolean = true> {
         description?: T;
         tag?: T;
         id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactBlock_select".
+ */
+export interface ContactBlockSelect<T extends boolean = true> {
+  sectionTitle?: T;
+  description?: T;
+  form?: T;
+  reachMe?:
+    | T
+    | {
+        email?: T;
+        linkedin?: T;
+        resume?: T;
       };
   id?: T;
   blockName?: T;

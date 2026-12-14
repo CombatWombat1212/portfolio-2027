@@ -12,6 +12,7 @@ import { FunListBlock } from '@/blocks/FunList/config'
 import { ExperienceListBlock } from '@/blocks/ExperienceList/config'
 import { WorkContentBlock } from '@/blocks/WorkContent/config'
 import { FunGalleryBlock } from '@/blocks/FunGallery/config'
+import { ContactBlock } from '@/blocks/ContactBlock/config'
 import { MediaBlock } from '@/blocks/Media/config'
 import { FormBlock } from '@/blocks/Form/config'
 import { RelatedWorkBlock } from '@/blocks/RelatedWork/config'
@@ -95,6 +96,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 MediaBlock,
                 FormBlock,
                 NoteablesBlock,
+                ContactBlock,
 
                 RelatedWorkBlock,
               ],
@@ -106,6 +108,7 @@ export const Pages: CollectionConfig<'pages'> = {
                 'workContentBlock',
                 'funGalleryBlock',
                 'formBlock',
+                'contactBlock',
               ],
               required: true,
               admin: {
