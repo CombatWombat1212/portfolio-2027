@@ -48,6 +48,7 @@ export const hero: Field = {
       },
     })),
 
+    // Work hero isn't a block payload is internally aware of. It doesnt need to be because its data comes from the work collection schema, which doesn't use any specific "hero" tab because the necessary data is used in multiple places and isn't just quote unqote "hero" data. The component is still saved under heros/ for organization.
     // ...workFields.map((field: Field) => ({
     //   ...field,
     //   admin: {

@@ -1,11 +1,10 @@
 import type { CollectionConfig } from 'payload'
 
-import { authenticated } from '../../access/authenticated'
-import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
-import { WorkContentBlock } from '../../blocks/WorkContent/config'
-import { workHero } from '../../heros/Work/config'
-import { populatePublishedAt } from '../../hooks/populatePublishedAt'
-import { generatePreviewPath } from '../../utilities/generatePreviewPath'
+import { authenticated } from '@/access/authenticated'
+import { authenticatedOrPublished } from '@/access/authenticatedOrPublished'
+import { WorkContentBlock } from '@/blocks/WorkContent/config'
+import { populatePublishedAt } from '@/hooks/populatePublishedAt'
+import { generatePreviewPath } from '@/utilities/generatePreviewPath'
 import { revalidateDelete, revalidateWork } from './hooks/revalidateWork'
 
 import {
@@ -87,10 +86,6 @@ export const Work: CollectionConfig<'work'> = {
     {
       type: 'tabs',
       tabs: [
-        {
-          fields: [workHero],
-          label: 'Hero',
-        },
         {
           fields: [
             {

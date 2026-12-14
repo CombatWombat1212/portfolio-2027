@@ -251,9 +251,6 @@ export interface Work {
    */
   generateSlug?: boolean | null;
   slug: string;
-  hero: {
-    workHeading: string;
-  };
   layout: WorkContentBlock[];
   industry?: (string | Tag)[] | null;
   tags?: (string | Tag)[] | null;
@@ -1198,11 +1195,6 @@ export interface WorkSelect<T extends boolean = true> {
   publishedAt?: T;
   generateSlug?: T;
   slug?: T;
-  hero?:
-    | T
-    | {
-        workHeading?: T;
-      };
   layout?:
     | T
     | {
