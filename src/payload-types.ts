@@ -251,12 +251,16 @@ export interface Work {
    */
   generateSlug?: boolean | null;
   slug: string;
+  relatedWork?: {
+    showRelatedWork?: boolean | null;
+    overrideRelatedWork?: boolean | null;
+    work?: (string | Work)[] | null;
+  };
   layout: WorkContentBlock[];
   industry?: (string | Tag)[] | null;
   tags?: (string | Tag)[] | null;
   role?: (string | Tag)[] | null;
   tools?: (string | Tag)[] | null;
-  relatedWork?: (string | Work)[] | null;
   meta?: {
     title?: string | null;
     /**
@@ -708,6 +712,11 @@ export interface NoteablesBlock {
  * via the `definition` "RelatedWorkBlock".
  */
 export interface RelatedWorkBlock {
+  relatedWork?: {
+    showRelatedWork?: boolean | null;
+    overrideRelatedWork?: boolean | null;
+    work?: (string | Work)[] | null;
+  };
   id?: string | null;
   blockName?: string | null;
   blockType: 'relatedWorkBlock';
@@ -1181,6 +1190,13 @@ export interface NoteablesBlockSelect<T extends boolean = true> {
  * via the `definition` "RelatedWorkBlock_select".
  */
 export interface RelatedWorkBlockSelect<T extends boolean = true> {
+  relatedWork?:
+    | T
+    | {
+        showRelatedWork?: T;
+        overrideRelatedWork?: T;
+        work?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -1195,6 +1211,13 @@ export interface WorkSelect<T extends boolean = true> {
   publishedAt?: T;
   generateSlug?: T;
   slug?: T;
+  relatedWork?:
+    | T
+    | {
+        showRelatedWork?: T;
+        overrideRelatedWork?: T;
+        work?: T;
+      };
   layout?:
     | T
     | {
@@ -1204,7 +1227,6 @@ export interface WorkSelect<T extends boolean = true> {
   tags?: T;
   role?: T;
   tools?: T;
-  relatedWork?: T;
   meta?:
     | T
     | {
