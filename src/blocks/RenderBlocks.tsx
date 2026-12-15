@@ -2,6 +2,8 @@ import React, { Fragment } from 'react'
 
 import type { Page } from '@/payload-types'
 
+import { slugify } from '@/fields/sectionId/slugify'
+
 // Disabled block, code kept for reference in src/blocks/_ArchiveBlock
 // import { ArchiveBlock } from '@/blocks/_ArchiveBlock/Component'
 // Disabled block, code kept for reference in src/blocks/_CallToAction
@@ -17,6 +19,8 @@ import { FunGalleryBlock } from '@/blocks/FunGallery/Component'
 import { MediaBlock } from '@/blocks/Media/Component'
 import { RelatedWorkBlock } from '@/blocks/RelatedWork/Component'
 import { WorkListBlock } from '@/blocks/WorkList/Component'
+import { VibeListBlock } from '@/blocks/VibeList/Component'
+import { VibeCarouselBlock } from '@/blocks/VibeCarousel/Component'
 
 const blockComponents = {
   // archive: ArchiveBlock,
@@ -29,6 +33,8 @@ const blockComponents = {
   experienceListBlock: ExperienceListBlock,
   focusListBlock: FocusListBlock,
   funGalleryBlock: FunGalleryBlock,
+  vibeListBlock: VibeListBlock,
+  vibeCarouselBlock: VibeCarouselBlock,
   funListBlock: FunListBlock,
   workListBlock: WorkListBlock,
 }
@@ -47,12 +53,15 @@ export const RenderBlocks: React.FC<{
           const { blockType } = block
 
           if (blockType && blockType in blockComponents) {
-            const Block = blockComponents[blockType]
+            const Block = blockComponents[blockType as keyof typeof blockComponents]
 
             if (Block) {
+              const anchorId = block.sectionId ? slugify(block.sectionId) : block.id || undefined
+
               return (
-                <div className="my-16" key={index}>
+                <div className="my-16" key={index} id={anchorId}>
                   {/* @ts-expect-error there may be some mismatch between the expected types here */}
+
                   <Block {...block} disableInnerContainer />
                 </div>
               )

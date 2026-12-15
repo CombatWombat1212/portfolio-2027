@@ -1,3 +1,6 @@
+// TODO: Will use a server action or server side logic to algorithmically pull related works. Possibly using cookies. Not sure yet.
+// TODO: This component will also work like `Work Hero` where its technically a block, and I want it built as one, following the same structure and prop handling, but it will be hardcoded inside the work page.
+
 import clsx from 'clsx'
 import React from 'react'
 import RichText from '@/components/RichText'

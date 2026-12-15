@@ -1,4 +1,5 @@
 import type { Block } from 'payload'
+import { sectionId } from '@/fields/sectionId/field'
 
 export const MediaBlock: Block = {
   slug: 'mediaBlock',
@@ -8,6 +9,7 @@ export const MediaBlock: Block = {
     plural: 'Media',
   },
   fields: [
+    sectionId(),
     {
       name: 'media',
       type: 'upload',

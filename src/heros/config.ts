@@ -2,7 +2,6 @@ import type { Field } from 'payload'
 
 import { homeFields } from './Home/config'
 import { secondaryFields } from './Secondary/config'
-// import { workFields } from './Work/config'
 
 export const hero: Field = {
   name: 'hero',
@@ -30,24 +29,29 @@ export const hero: Field = {
       required: true,
     },
 
-    // @ts-expect-error the convience of this set up was worth it
-    ...homeFields.map((field: Field) => ({
-      ...field,
-      admin: {
-        ...field.admin,
-        condition: (_: any, { type }: { type: string }) => type === 'home',
-      },
-    })),
+    ...homeFields.map(
+      (field) =>
+        ({
+          ...field,
+          admin: {
+            ...field.admin,
+            condition: (_, { type }) => type === 'home',
+          },
+        }) as Field,
+    ),
 
-    // @ts-expect-error the convience of this set up was worth it
-    ...secondaryFields.map((field: Field) => ({
-      ...field,
-      admin: {
-        ...field.admin,
-        condition: (_: any, { type }: { type: string }) => type === 'secondary',
-      },
-    })),
+    ...secondaryFields.map(
+      (field) =>
+        ({
+          ...field,
+          admin: {
+            ...field.admin,
+            condition: (_, { type }) => type === 'secondary',
+          },
+        }) as Field,
+    ),
 
+    // Work hero isn't a block payload is internally aware of. It doesnt need to be because its data comes from the work collection schema, which doesn't use any specific "hero" tab because the necessary data is used in multiple places and isn't just quote unqote "hero" data. The component is still saved under heros/ for organization.
     // ...workFields.map((field: Field) => ({
     //   ...field,
     //   admin: {
@@ -56,8 +60,4 @@ export const hero: Field = {
     //   },
     // })),
   ],
-  labels: {
-    plural: 'Heros',
-    singular: 'Hero',
-  },
 }

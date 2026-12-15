@@ -79,6 +79,18 @@ export const link: LinkType = ({ appearances, disableLabel = false, overrides = 
       required: true,
     },
     {
+      name: 'section',
+      type: 'text',
+      admin: {
+        condition: (_, siblingData) => siblingData?.type === 'reference',
+        components: {
+          Field: {
+            path: '@/components/SectionSelect',
+          },
+        },
+      },
+    },
+    {
       name: 'url',
       type: 'text',
       admin: {

@@ -12,12 +12,17 @@ import { FunListBlock } from '@/blocks/FunList/config'
 import { ExperienceListBlock } from '@/blocks/ExperienceList/config'
 import { WorkContentBlock } from '@/blocks/WorkContent/config'
 import { FunGalleryBlock } from '@/blocks/FunGallery/config'
+import { VibeListBlock } from '@/blocks/VibeList/config'
+import { VibeCarouselBlock } from '@/blocks/VibeCarousel/config'
+import { ContactBlock } from '@/blocks/ContactBlock/config'
 import { MediaBlock } from '@/blocks/Media/config'
 import { FormBlock } from '@/blocks/Form/config'
 import { RelatedWorkBlock } from '@/blocks/RelatedWork/config'
 import { NoteablesBlock } from '@/blocks/Noteables/config'
 
 import { hero } from '@/heros/config'
+import { link } from '@/fields/link'
+import { anchor } from '@/fields/anchor'
 import { slugField } from 'payload'
 import { populatePublishedAt } from '@/hooks/populatePublishedAt'
 import { generatePreviewPath } from '@/utilities/generatePreviewPath'
@@ -92,11 +97,14 @@ export const Pages: CollectionConfig<'pages'> = {
                 ExperienceListBlock,
                 WorkContentBlock,
                 FunGalleryBlock,
+                VibeListBlock,
                 MediaBlock,
                 FormBlock,
                 NoteablesBlock,
+                ContactBlock,
 
                 RelatedWorkBlock,
+                VibeCarouselBlock,
               ],
               filterOptions: [
                 'workListBlock',
@@ -105,7 +113,9 @@ export const Pages: CollectionConfig<'pages'> = {
                 'experienceListBlock',
                 'workContentBlock',
                 'funGalleryBlock',
+                'vibeListBlock',
                 'formBlock',
+                'contactBlock',
               ],
               required: true,
               admin: {
@@ -144,6 +154,13 @@ export const Pages: CollectionConfig<'pages'> = {
         },
       ],
     },
+    anchor({
+      overrides: {
+        admin: {
+          position: 'sidebar',
+        },
+      },
+    }),
     {
       name: 'publishedAt',
       type: 'date',

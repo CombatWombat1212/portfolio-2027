@@ -192,7 +192,21 @@ export interface Page {
       };
       [k: string]: unknown;
     } | null;
-    secondaryHeading?: string | null;
+    secondaryHeading?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
   };
   layout: (
     | WorkListBlock
@@ -201,10 +215,13 @@ export interface Page {
     | ExperienceListBlock
     | WorkContentBlock
     | FunGalleryBlock
+    | VibeListBlock
     | MediaBlock
     | FormBlock
     | NoteablesBlock
+    | ContactBlock
     | RelatedWorkBlock
+    | VibeCarouselBlock
   )[];
   meta?: {
     title?: string | null;
@@ -213,6 +230,34 @@ export interface Page {
      */
     image?: (string | null) | Media;
     description?: string | null;
+  };
+  anchors?: {
+    showAnchors?: boolean | null;
+    anchors?:
+      | {
+          link: {
+            type?: ('reference' | 'custom') | null;
+            newTab?: boolean | null;
+            reference?:
+              | ({
+                  relationTo: 'pages';
+                  value: string | Page;
+                } | null)
+              | ({
+                  relationTo: 'work';
+                  value: string | Work;
+                } | null);
+            section?: string | null;
+            url?: string | null;
+            label: string;
+            /**
+             * Choose how the link should be rendered.
+             */
+            appearance?: ('default' | 'outline') | null;
+          };
+          id?: string | null;
+        }[]
+      | null;
   };
   publishedAt?: string | null;
   /**
@@ -229,6 +274,7 @@ export interface Page {
  * via the `definition` "WorkListBlock".
  */
 export interface WorkListBlock {
+  sectionId?: string | null;
   sectionTitle?: string | null;
   work?: (string | Work)[] | null;
   highlightCount: number;
@@ -244,22 +290,37 @@ export interface Work {
   id: string;
   title: string;
   description?: string | null;
-  liveUrl?: string | null;
+  liveUrl?: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'work';
+          value: string | Work;
+        } | null);
+    section?: string | null;
+    url?: string | null;
+  };
   publishedAt?: string | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
   slug: string;
-  hero: {
-    workHeading: string;
+  relatedWork?: {
+    showRelatedWork?: boolean | null;
+    overrideRelatedWork?: boolean | null;
+    work?: (string | Work)[] | null;
   };
   layout: WorkContentBlock[];
   industry?: (string | Tag)[] | null;
   tags?: (string | Tag)[] | null;
   role?: (string | Tag)[] | null;
   tools?: (string | Tag)[] | null;
-  relatedWork?: (string | Work)[] | null;
   meta?: {
     title?: string | null;
     /**
@@ -277,6 +338,7 @@ export interface Work {
  * via the `definition` "WorkContentBlock".
  */
 export interface WorkContentBlock {
+  sectionId?: string | null;
   heading?: string | null;
   description?: {
     root: {
@@ -438,6 +500,7 @@ export interface Tag {
  * via the `definition` "FocusListBlock".
  */
 export interface FocusListBlock {
+  sectionId?: string | null;
   sectionTitle?: string | null;
   items?:
     | {
@@ -454,6 +517,7 @@ export interface FocusListBlock {
  * via the `definition` "FunListBlock".
  */
 export interface FunListBlock {
+  sectionId?: string | null;
   sectionTitle?: string | null;
   showViewAll?: boolean | null;
   id?: string | null;
@@ -465,6 +529,7 @@ export interface FunListBlock {
  * via the `definition` "ExperienceListBlock".
  */
 export interface ExperienceListBlock {
+  sectionId?: string | null;
   sectionTitle?: string | null;
   experience?:
     | {
@@ -484,15 +549,73 @@ export interface ExperienceListBlock {
  * via the `definition` "FunGalleryBlock".
  */
 export interface FunGalleryBlock {
+  sectionId?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'funGalleryBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VibeListBlock".
+ */
+export interface VibeListBlock {
+  sectionId?: string | null;
+  sectionTitle?: string | null;
+  tabs?:
+    | {
+        title: string;
+        description: string;
+        blocks?: VibeCarouselBlock[] | null;
+        showButton?: boolean | null;
+        button?: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: string | Page;
+              } | null)
+            | ({
+                relationTo: 'work';
+                value: string | Work;
+              } | null);
+          section?: string | null;
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'vibeListBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VibeCarouselBlock".
+ */
+export interface VibeCarouselBlock {
+  sectionId?: string | null;
+  sectionTitle?: string | null;
+  items?:
+    | {
+        graphic: string | Media;
+        heading?: string | null;
+        subheading?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  showNumbers?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'vibeCarouselBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "MediaBlock".
  */
 export interface MediaBlock {
+  sectionId?: string | null;
   media: string | Media;
   id?: string | null;
   blockName?: string | null;
@@ -503,6 +626,7 @@ export interface MediaBlock {
  * via the `definition` "FormBlock".
  */
 export interface FormBlock {
+  sectionId?: string | null;
   form: string | Form;
   enableIntro?: boolean | null;
   introContent?: {
@@ -694,6 +818,7 @@ export interface Form {
  * via the `definition` "NoteablesBlock".
  */
 export interface NoteablesBlock {
+  sectionId?: string | null;
   point?:
     | {
         heading: string;
@@ -708,9 +833,61 @@ export interface NoteablesBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactBlock".
+ */
+export interface ContactBlock {
+  sectionId?: string | null;
+  sectionTitle?: string | null;
+  description?: string | null;
+  form: string | Form;
+  reachMe?: {
+    email?: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'work';
+            value: string | Work;
+          } | null);
+      section?: string | null;
+      url?: string | null;
+    };
+    linkedin?: {
+      type?: ('reference' | 'custom') | null;
+      newTab?: boolean | null;
+      reference?:
+        | ({
+            relationTo: 'pages';
+            value: string | Page;
+          } | null)
+        | ({
+            relationTo: 'work';
+            value: string | Work;
+          } | null);
+      section?: string | null;
+      url?: string | null;
+    };
+    resume?: (string | null) | Media;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'contactBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "RelatedWorkBlock".
  */
 export interface RelatedWorkBlock {
+  sectionId?: string | null;
+  relatedWork?: {
+    showRelatedWork?: boolean | null;
+    overrideRelatedWork?: boolean | null;
+    work?: (string | Work)[] | null;
+  };
   id?: string | null;
   blockName?: string | null;
   blockType: 'relatedWorkBlock';
@@ -1046,10 +1223,13 @@ export interface PagesSelect<T extends boolean = true> {
         experienceListBlock?: T | ExperienceListBlockSelect<T>;
         workContentBlock?: T | WorkContentBlockSelect<T>;
         funGalleryBlock?: T | FunGalleryBlockSelect<T>;
+        vibeListBlock?: T | VibeListBlockSelect<T>;
         mediaBlock?: T | MediaBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
         noteables?: T | NoteablesBlockSelect<T>;
+        contactBlock?: T | ContactBlockSelect<T>;
         relatedWorkBlock?: T | RelatedWorkBlockSelect<T>;
+        vibeCarouselBlock?: T | VibeCarouselBlockSelect<T>;
       };
   meta?:
     | T
@@ -1057,6 +1237,27 @@ export interface PagesSelect<T extends boolean = true> {
         title?: T;
         image?: T;
         description?: T;
+      };
+  anchors?:
+    | T
+    | {
+        showAnchors?: T;
+        anchors?:
+          | T
+          | {
+              link?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    section?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+            };
       };
   publishedAt?: T;
   generateSlug?: T;
@@ -1070,6 +1271,7 @@ export interface PagesSelect<T extends boolean = true> {
  * via the `definition` "WorkListBlock_select".
  */
 export interface WorkListBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   sectionTitle?: T;
   work?: T;
   highlightCount?: T;
@@ -1081,6 +1283,7 @@ export interface WorkListBlockSelect<T extends boolean = true> {
  * via the `definition` "FocusListBlock_select".
  */
 export interface FocusListBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   sectionTitle?: T;
   items?:
     | T
@@ -1096,6 +1299,7 @@ export interface FocusListBlockSelect<T extends boolean = true> {
  * via the `definition` "FunListBlock_select".
  */
 export interface FunListBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   sectionTitle?: T;
   showViewAll?: T;
   id?: T;
@@ -1106,6 +1310,7 @@ export interface FunListBlockSelect<T extends boolean = true> {
  * via the `definition` "ExperienceListBlock_select".
  */
 export interface ExperienceListBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   sectionTitle?: T;
   experience?:
     | T
@@ -1124,6 +1329,7 @@ export interface ExperienceListBlockSelect<T extends boolean = true> {
  * via the `definition` "WorkContentBlock_select".
  */
 export interface WorkContentBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   heading?: T;
   description?: T;
   graphics?:
@@ -1140,6 +1346,59 @@ export interface WorkContentBlockSelect<T extends boolean = true> {
  * via the `definition` "FunGalleryBlock_select".
  */
 export interface FunGalleryBlockSelect<T extends boolean = true> {
+  sectionId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VibeListBlock_select".
+ */
+export interface VibeListBlockSelect<T extends boolean = true> {
+  sectionId?: T;
+  sectionTitle?: T;
+  tabs?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        blocks?:
+          | T
+          | {
+              vibeCarouselBlock?: T | VibeCarouselBlockSelect<T>;
+            };
+        showButton?: T;
+        button?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              section?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VibeCarouselBlock_select".
+ */
+export interface VibeCarouselBlockSelect<T extends boolean = true> {
+  sectionId?: T;
+  sectionTitle?: T;
+  items?:
+    | T
+    | {
+        graphic?: T;
+        heading?: T;
+        subheading?: T;
+        id?: T;
+      };
+  showNumbers?: T;
   id?: T;
   blockName?: T;
 }
@@ -1148,6 +1407,7 @@ export interface FunGalleryBlockSelect<T extends boolean = true> {
  * via the `definition` "MediaBlock_select".
  */
 export interface MediaBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   media?: T;
   id?: T;
   blockName?: T;
@@ -1157,6 +1417,7 @@ export interface MediaBlockSelect<T extends boolean = true> {
  * via the `definition` "FormBlock_select".
  */
 export interface FormBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   form?: T;
   enableIntro?: T;
   introContent?: T;
@@ -1168,6 +1429,7 @@ export interface FormBlockSelect<T extends boolean = true> {
  * via the `definition` "NoteablesBlock_select".
  */
 export interface NoteablesBlockSelect<T extends boolean = true> {
+  sectionId?: T;
   point?:
     | T
     | {
@@ -1181,9 +1443,52 @@ export interface NoteablesBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactBlock_select".
+ */
+export interface ContactBlockSelect<T extends boolean = true> {
+  sectionId?: T;
+  sectionTitle?: T;
+  description?: T;
+  form?: T;
+  reachMe?:
+    | T
+    | {
+        email?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              section?: T;
+              url?: T;
+            };
+        linkedin?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              section?: T;
+              url?: T;
+            };
+        resume?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "RelatedWorkBlock_select".
  */
 export interface RelatedWorkBlockSelect<T extends boolean = true> {
+  sectionId?: T;
+  relatedWork?:
+    | T
+    | {
+        showRelatedWork?: T;
+        overrideRelatedWork?: T;
+        work?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -1194,14 +1499,24 @@ export interface RelatedWorkBlockSelect<T extends boolean = true> {
 export interface WorkSelect<T extends boolean = true> {
   title?: T;
   description?: T;
-  liveUrl?: T;
+  liveUrl?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        section?: T;
+        url?: T;
+      };
   publishedAt?: T;
   generateSlug?: T;
   slug?: T;
-  hero?:
+  relatedWork?:
     | T
     | {
-        workHeading?: T;
+        showRelatedWork?: T;
+        overrideRelatedWork?: T;
+        work?: T;
       };
   layout?:
     | T
@@ -1212,7 +1527,6 @@ export interface WorkSelect<T extends boolean = true> {
   tags?: T;
   role?: T;
   tools?: T;
-  relatedWork?: T;
   meta?:
     | T
     | {
@@ -1648,6 +1962,7 @@ export interface Header {
                 relationTo: 'work';
                 value: string | Work;
               } | null);
+          section?: string | null;
           url?: string | null;
           label: string;
         };
@@ -1679,6 +1994,7 @@ export interface Footer {
                 relationTo: 'work';
                 value: string | Work;
               } | null);
+          section?: string | null;
           url?: string | null;
           label: string;
         };
@@ -1699,6 +2015,7 @@ export interface Footer {
                 relationTo: 'work';
                 value: string | Work;
               } | null);
+          section?: string | null;
           url?: string | null;
           label: string;
         };
@@ -1722,6 +2039,7 @@ export interface HeaderSelect<T extends boolean = true> {
               type?: T;
               newTab?: T;
               reference?: T;
+              section?: T;
               url?: T;
               label?: T;
             };
@@ -1747,6 +2065,7 @@ export interface FooterSelect<T extends boolean = true> {
               type?: T;
               newTab?: T;
               reference?: T;
+              section?: T;
               url?: T;
               label?: T;
             };
@@ -1761,6 +2080,7 @@ export interface FooterSelect<T extends boolean = true> {
               type?: T;
               newTab?: T;
               reference?: T;
+              section?: T;
               url?: T;
               label?: T;
             };
@@ -1810,6 +2130,7 @@ export interface TaskSchedulePublish {
  * via the `definition` "InlineImageBlock".
  */
 export interface InlineImageBlock {
+  sectionId?: string | null;
   image: (string | Media)[];
   id?: string | null;
   blockName?: string | null;

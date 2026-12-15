@@ -1,4 +1,5 @@
 import type { Block } from 'payload'
+import { sectionId } from '@/fields/sectionId/field'
 
 export const FunGalleryBlock: Block = {
   slug: 'funGalleryBlock',
@@ -7,5 +8,5 @@ export const FunGalleryBlock: Block = {
     singular: 'Fun Gallery',
     plural: 'Fun Galleries',
   },
-  fields: [],
+  fields: [sectionId()],
 }

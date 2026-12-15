@@ -1,4 +1,5 @@
 import type { Block } from 'payload'
+import { sectionId } from '@/fields/sectionId/field'
 
 export const NoteablesBlock: Block = {
   slug: 'noteables',
@@ -8,6 +9,7 @@ export const NoteablesBlock: Block = {
     plural: 'Noteables',
   },
   fields: [
+    sectionId(),
     {
       name: 'point',
       type: 'array',

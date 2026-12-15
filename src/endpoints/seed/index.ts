@@ -132,6 +132,7 @@ export const seed = async ({
         collection: 'fun-categories',
         data: {
           title: funCategory,
+          description: funCategory,
           slug: funCategory,
         },
       }),
@@ -174,21 +175,33 @@ export const seed = async ({
     id: work1Doc.id,
     collection: 'work',
     data: {
-      relatedWork: [work2Doc.id, work3Doc.id],
+      relatedWork: {
+        showRelatedWork: true,
+        overrideRelatedWork: true,
+        work: [work2Doc.id, work3Doc.id],
+      },
     },
   })
   await payload.update({
     id: work2Doc.id,
     collection: 'work',
     data: {
-      relatedWork: [work1Doc.id, work3Doc.id],
+      relatedWork: {
+        showRelatedWork: true,
+        overrideRelatedWork: true,
+        work: [work1Doc.id, work3Doc.id],
+      },
     },
   })
   await payload.update({
     id: work3Doc.id,
     collection: 'work',
     data: {
-      relatedWork: [work1Doc.id, work2Doc.id],
+      relatedWork: {
+        showRelatedWork: true,
+        overrideRelatedWork: true,
+        work: [work1Doc.id, work2Doc.id],
+      },
     },
   })
 

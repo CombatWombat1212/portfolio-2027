@@ -1,11 +1,12 @@
 import type { CollectionConfig } from 'payload'
 
-import { authenticated } from '../../access/authenticated'
-import { authenticatedOrPublished } from '../../access/authenticatedOrPublished'
-import { WorkContentBlock } from '../../blocks/WorkContent/config'
-import { workHero } from '../../heros/Work/config'
-import { populatePublishedAt } from '../../hooks/populatePublishedAt'
-import { generatePreviewPath } from '../../utilities/generatePreviewPath'
+import { authenticated } from '@/access/authenticated'
+import { authenticatedOrPublished } from '@/access/authenticatedOrPublished'
+import { WorkContentBlock } from '@/blocks/WorkContent/config'
+import { relatedWork } from '@/fields/relatedWork'
+import { link } from '@/fields/link'
+import { populatePublishedAt } from '@/hooks/populatePublishedAt'
+import { generatePreviewPath } from '@/utilities/generatePreviewPath'
 import { revalidateDelete, revalidateWork } from './hooks/revalidateWork'
 
 import {
@@ -69,11 +70,16 @@ export const Work: CollectionConfig<'work'> = {
       name: 'description',
       type: 'textarea',
     },
-    {
-      name: 'liveUrl',
-      label: 'Live Website',
-      type: 'text',
-    },
+    link({
+      disableLabel: true,
+      appearances: false,
+      overrides: {
+        name: 'liveUrl',
+        label: 'Live Website',
+      },
+    }),
+
+    // Sidebar
     {
       name: 'publishedAt',
       type: 'date',
@@ -84,13 +90,16 @@ export const Work: CollectionConfig<'work'> = {
     slugField({
       position: undefined,
     }),
+    relatedWork({
+      overrides: {
+        admin: {
+          position: 'sidebar',
+        },
+      },
+    }),
     {
       type: 'tabs',
       tabs: [
-        {
-          fields: [workHero],
-          label: 'Hero',
-        },
         {
           fields: [
             {
@@ -142,23 +151,6 @@ export const Work: CollectionConfig<'work'> = {
               },
               hasMany: true,
               relationTo: 'tags',
-            },
-            // TODO: Make this selection override automatically generated related works. Add a feature where by default they're selected by order of importance (ordered in the works collection itself), and then with works they've already seen today taken out based on cookies. Or maybe not, maybe just importance for simplicity.
-            {
-              name: 'relatedWork',
-              type: 'relationship',
-              admin: {
-                position: 'sidebar',
-              },
-              filterOptions: ({ id }) => {
-                return {
-                  id: {
-                    not_in: [id],
-                  },
-                }
-              },
-              hasMany: true,
-              relationTo: 'work',
             },
           ],
           label: 'Meta',

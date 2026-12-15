@@ -15,6 +15,7 @@ type CMSLinkType = {
     relationTo: 'pages' | 'work'
     value: Page | Work | string | number
   } | null
+  section?: string | null
   size?: ButtonProps['size'] | null
   type?: 'custom' | 'reference' | null
   url?: string | null
@@ -29,16 +30,21 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
     label,
     newTab,
     reference,
+    section,
     size: sizeFromProps,
     url,
   } = props
 
-  const href =
+  let href =
     type === 'reference' && typeof reference?.value === 'object' && reference.value.slug
       ? `${reference?.relationTo !== 'pages' ? `/${reference?.relationTo}` : ''}/${
           reference.value.slug
         }`
       : url
+
+  if (type === 'reference' && section && href) {
+    href += `#${section}`
+  }
 
   if (!href) return null
 

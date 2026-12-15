@@ -1,6 +1,7 @@
 import { BlocksFeature, lexicalEditor, ParagraphFeature } from '@payloadcms/richtext-lexical'
 import { NoteablesBlock } from '../Noteables/config'
 import type { Block } from 'payload'
+import { sectionId } from '@/fields/sectionId/field'
 
 export const WorkContentBlock: Block = {
   slug: 'workContentBlock',
@@ -10,6 +11,7 @@ export const WorkContentBlock: Block = {
     plural: 'Work Content',
   },
   fields: [
+    sectionId(),
     {
       name: 'heading',
       type: 'text',
