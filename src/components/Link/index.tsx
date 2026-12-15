@@ -38,7 +38,9 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
   let href =
     type === 'reference' && typeof reference?.value === 'object' && reference.value.slug
       ? `${reference?.relationTo !== 'pages' ? `/${reference?.relationTo}` : ''}/${
-          reference.value.slug
+          reference.value.slug === 'home' && reference.relationTo === 'pages'
+            ? ''
+            : reference.value.slug
         }`
       : url
 
