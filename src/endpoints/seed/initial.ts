@@ -1,5 +1,7 @@
 import type { CollectionSlug, Payload } from 'payload'
 
+import { createPlaceholders, createRandom, randomPlaceholder as pickPlaceholder } from './placeholders'
+
 // One-off initial content seed for the homepage (Figma "Portfolio-2026", node 362:716).
 // Wipes pages / work / tags / fun-categories / experience, then creates bare-bones content.
 // Not wired into the main seed — kept here for reference only.
@@ -40,8 +42,6 @@ const block = (type: 'paragraph' | 'heading', children: any[], extra: object = {
   ...extra,
 })
 
-const placeholderSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><rect width="1600" height="900" fill="#d9d9d9"/><path d="M0 0L1600 900M1600 0L0 900" stroke="#bdbdbd" stroke-width="4"/><text x="800" y="465" font-family="sans-serif" font-size="64" fill="#8a8a8a" text-anchor="middle">Placeholder</text></svg>`
-
 export const seedInitial = async (payload: Payload): Promise<void> => {
   // ---------- 0. wipe ----------
   payload.logger.info('— Wiping pages, work, tags, fun-categories, experience...')
@@ -55,17 +55,9 @@ export const seedInitial = async (payload: Payload): Promise<void> => {
 
   // ---------- 1. media ----------
   payload.logger.info('— Media...')
-  const svgBuffer = Buffer.from(placeholderSvg)
-  const placeholder = await payload.create({
-    collection: 'media',
-    data: { alt: 'Placeholder' },
-    file: {
-      name: 'placeholder.svg',
-      data: svgBuffer,
-      mimetype: 'image/svg+xml',
-      size: svgBuffer.length,
-    },
-  })
+  const placeholders = await createPlaceholders(payload)
+  const random = createRandom(1)
+  const randomPlaceholder = () => pickPlaceholder(placeholders, random)
 
   // ---------- 2. tags ----------
   payload.logger.info('— Tags...')
@@ -169,7 +161,7 @@ export const seedInitial = async (payload: Payload): Promise<void> => {
         industry: [tag[w.industry]],
         tags: w.tags.map((t) => tag[t]),
         layout: [{ blockType: 'workContentBlock' }],
-        meta: { image: placeholder.id },
+        meta: { image: randomPlaceholder() },
       },
     })
     workIds.push(doc.id)
@@ -264,7 +256,7 @@ export const seedInitial = async (payload: Payload): Promise<void> => {
                   blockName: '',
                   blockType: 'inlineImage',
                   caption: '(She / Her)',
-                  image: [placeholder.id],
+                  image: Array.from({ length: 4 }, randomPlaceholder),
                 },
               },
               text(', '),

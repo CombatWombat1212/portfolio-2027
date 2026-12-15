@@ -893,7 +893,22 @@ export interface Fun {
   id: string;
   _order?: string | null;
   title: string;
-  description?: string | null;
+  category: string | FunCategory;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   tags?: (string | Tag)[] | null;
   media: (string | Media)[];
   /**
@@ -1547,6 +1562,7 @@ export interface WorkSelect<T extends boolean = true> {
 export interface FunSelect<T extends boolean = true> {
   _order?: T;
   title?: T;
+  category?: T;
   description?: T;
   tags?: T;
   media?: T;

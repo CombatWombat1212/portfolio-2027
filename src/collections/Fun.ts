@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { anyone } from '../access/anyone'
 import { authenticated } from '../access/authenticated'
 import { slugField } from 'payload'
+import { lexicalEditor, ParagraphFeature } from '@payloadcms/richtext-lexical'
 
 export const Fun: CollectionConfig = {
   slug: 'fun',
@@ -27,8 +28,17 @@ export const Fun: CollectionConfig = {
       required: true,
     },
     {
+      name: 'category',
+      type: 'relationship',
+      relationTo: 'fun-categories',
+      required: true,
+    },
+    {
       name: 'description',
-      type: 'textarea',
+      type: 'richText',
+      editor: lexicalEditor({
+        features: () => [ParagraphFeature()],
+      }),
     },
     {
       name: 'tags',
