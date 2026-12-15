@@ -9,6 +9,12 @@ export const Header: GlobalConfig = {
     read: () => true,
   },
   fields: [
+    link({
+      appearances: false,
+      overrides: {
+        name: 'home',
+      },
+    }),
     {
       name: 'navItems',
       type: 'array',

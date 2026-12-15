@@ -22,6 +22,9 @@ export const anchor: AnchorType = ({ overrides = {} } = {}) => {
         fields: [link()],
         admin: {
           condition: (_, siblingData) => Boolean(siblingData?.showAnchors),
+          components: {
+            RowLabel: '@/fields/LinkRowLabel#LinkRowLabel',
+          },
         },
       },
     ],

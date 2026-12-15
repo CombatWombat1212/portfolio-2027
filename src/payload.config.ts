@@ -8,6 +8,7 @@ import { fileURLToPath } from 'url'
 
 import { Fun } from './collections/Fun'
 import { FunCategories } from './collections/FunCategories'
+import { Experience } from './collections/Experience'
 import { Tags } from './collections/Tags'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
@@ -32,7 +33,7 @@ export default buildConfig({
       beforeLogin: ['@/components/BeforeLogin'],
       // The `BeforeDashboard` component renders the 'welcome' block that you see after logging into your admin panel.
       // Feel free to delete this at any time. Simply remove the line below.
-      beforeDashboard: ['@/components/BeforeDashboard'],
+      // beforeDashboard: ['@/components/BeforeDashboard'],
     },
     importMap: {
       baseDir: path.resolve(dirname),
@@ -66,7 +67,7 @@ export default buildConfig({
   db: mongooseAdapter({
     url: env.DATABASE_URL,
   }),
-  collections: [Pages, Work, Fun, FunCategories, Media, Tags, Users],
+  collections: [Pages, Work, Fun, FunCategories, Experience, Media, Tags, Users],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
   plugins: plugins,

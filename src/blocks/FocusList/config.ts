@@ -15,6 +15,11 @@ export const FocusListBlock: Block = {
     {
       name: 'items',
       type: 'array',
+      admin: {
+        components: {
+          RowLabel: '@/blocks/FocusList/RowLabel#RowLabel',
+        },
+      },
       fields: [
         {
           name: 'item',

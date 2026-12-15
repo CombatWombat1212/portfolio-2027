@@ -71,6 +71,7 @@ export interface Config {
     work: Work;
     fun: Fun;
     'fun-categories': FunCategory;
+    experience: Experience;
     media: Media;
     tags: Tag;
     users: User;
@@ -94,6 +95,7 @@ export interface Config {
     work: WorkSelect<false> | WorkSelect<true>;
     fun: FunSelect<false> | FunSelect<true>;
     'fun-categories': FunCategoriesSelect<false> | FunCategoriesSelect<true>;
+    experience: ExperienceSelect<false> | ExperienceSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -531,15 +533,6 @@ export interface FunListBlock {
 export interface ExperienceListBlock {
   sectionId?: string | null;
   sectionTitle?: string | null;
-  experience?:
-    | {
-        name: string;
-        role: string;
-        description: string;
-        date: string;
-        id?: string | null;
-      }[]
-    | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'experienceListBlock';
@@ -930,6 +923,20 @@ export interface FunCategory {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "experience".
+ */
+export interface Experience {
+  id: string;
+  _order?: string | null;
+  name: string;
+  role: string;
+  description: string;
+  date: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -1131,6 +1138,10 @@ export interface PayloadLockedDocument {
         value: string | FunCategory;
       } | null)
     | ({
+        relationTo: 'experience';
+        value: string | Experience;
+      } | null)
+    | ({
         relationTo: 'media';
         value: string | Media;
       } | null)
@@ -1312,15 +1323,6 @@ export interface FunListBlockSelect<T extends boolean = true> {
 export interface ExperienceListBlockSelect<T extends boolean = true> {
   sectionId?: T;
   sectionTitle?: T;
-  experience?:
-    | T
-    | {
-        name?: T;
-        role?: T;
-        description?: T;
-        date?: T;
-        id?: T;
-      };
   id?: T;
   blockName?: T;
 }
@@ -1563,6 +1565,19 @@ export interface FunCategoriesSelect<T extends boolean = true> {
   description?: T;
   generateSlug?: T;
   slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "experience_select".
+ */
+export interface ExperienceSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  role?: T;
+  description?: T;
+  date?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1948,6 +1963,22 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface Header {
   id: string;
+  home: {
+    type?: ('reference' | 'custom') | null;
+    newTab?: boolean | null;
+    reference?:
+      | ({
+          relationTo: 'pages';
+          value: string | Page;
+        } | null)
+      | ({
+          relationTo: 'work';
+          value: string | Work;
+        } | null);
+    section?: string | null;
+    url?: string | null;
+    label: string;
+  };
   navItems?:
     | {
         link: {
@@ -2030,6 +2061,16 @@ export interface Footer {
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
+  home?:
+    | T
+    | {
+        type?: T;
+        newTab?: T;
+        reference?: T;
+        section?: T;
+        url?: T;
+        label?: T;
+      };
   navItems?:
     | T
     | {
@@ -2131,6 +2172,7 @@ export interface TaskSchedulePublish {
  */
 export interface InlineImageBlock {
   sectionId?: string | null;
+  caption?: string | null;
   image: (string | Media)[];
   id?: string | null;
   blockName?: string | null;

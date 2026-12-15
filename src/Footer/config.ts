@@ -26,6 +26,11 @@ export const Footer: GlobalConfig = {
           appearances: false,
         }),
       ],
+      admin: {
+        components: {
+          RowLabel: '@/fields/LinkRowLabel#LinkRowLabel',
+        },
+      },
     },
     {
       name: 'navItems',

@@ -7,6 +7,10 @@ export const InlineImageBlock: Block = {
   fields: [
     sectionId(),
     {
+      name: 'caption',
+      type: 'text',
+    },
+    {
       name: 'image',
       type: 'upload',
       relationTo: 'media',

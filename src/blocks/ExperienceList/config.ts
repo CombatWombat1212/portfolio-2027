@@ -9,35 +9,5 @@ export const ExperienceListBlock: Block = {
     singular: 'Experience List',
     plural: 'Experience Lists',
   },
-  fields: [
-    sectionId(),
-    ...sectionTitleFields,
-
-    {
-      name: 'experience',
-      type: 'array',
-      fields: [
-        {
-          name: 'name',
-          type: 'text',
-          required: true,
-        },
-        {
-          name: 'role',
-          type: 'text',
-          required: true,
-        },
-        {
-          name: 'description',
-          type: 'textarea',
-          required: true,
-        },
-        {
-          name: 'date',
-          type: 'text',
-          required: true,
-        },
-      ],
-    },
-  ],
+  fields: [sectionId(), ...sectionTitleFields],
 }
