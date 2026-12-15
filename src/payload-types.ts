@@ -215,11 +215,13 @@ export interface Page {
     | ExperienceListBlock
     | WorkContentBlock
     | FunGalleryBlock
+    | VibeListBlock
     | MediaBlock
     | FormBlock
     | NoteablesBlock
     | ContactBlock
     | RelatedWorkBlock
+    | VibeCarouselBlock
   )[];
   meta?: {
     title?: string | null;
@@ -551,6 +553,62 @@ export interface FunGalleryBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'funGalleryBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VibeListBlock".
+ */
+export interface VibeListBlock {
+  sectionId?: string | null;
+  sectionTitle?: string | null;
+  tabs?:
+    | {
+        title: string;
+        description: string;
+        blocks?: VibeCarouselBlock[] | null;
+        showButton?: boolean | null;
+        button?: {
+          type?: ('reference' | 'custom') | null;
+          newTab?: boolean | null;
+          reference?:
+            | ({
+                relationTo: 'pages';
+                value: string | Page;
+              } | null)
+            | ({
+                relationTo: 'work';
+                value: string | Work;
+              } | null);
+          section?: string | null;
+          url?: string | null;
+          label: string;
+        };
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'vibeListBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VibeCarouselBlock".
+ */
+export interface VibeCarouselBlock {
+  sectionId?: string | null;
+  sectionTitle?: string | null;
+  items?:
+    | {
+        graphic: string | Media;
+        heading?: string | null;
+        subheading?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  showNumbers?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'vibeCarouselBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1165,11 +1223,13 @@ export interface PagesSelect<T extends boolean = true> {
         experienceListBlock?: T | ExperienceListBlockSelect<T>;
         workContentBlock?: T | WorkContentBlockSelect<T>;
         funGalleryBlock?: T | FunGalleryBlockSelect<T>;
+        vibeListBlock?: T | VibeListBlockSelect<T>;
         mediaBlock?: T | MediaBlockSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
         noteables?: T | NoteablesBlockSelect<T>;
         contactBlock?: T | ContactBlockSelect<T>;
         relatedWorkBlock?: T | RelatedWorkBlockSelect<T>;
+        vibeCarouselBlock?: T | VibeCarouselBlockSelect<T>;
       };
   meta?:
     | T
@@ -1287,6 +1347,58 @@ export interface WorkContentBlockSelect<T extends boolean = true> {
  */
 export interface FunGalleryBlockSelect<T extends boolean = true> {
   sectionId?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VibeListBlock_select".
+ */
+export interface VibeListBlockSelect<T extends boolean = true> {
+  sectionId?: T;
+  sectionTitle?: T;
+  tabs?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        blocks?:
+          | T
+          | {
+              vibeCarouselBlock?: T | VibeCarouselBlockSelect<T>;
+            };
+        showButton?: T;
+        button?:
+          | T
+          | {
+              type?: T;
+              newTab?: T;
+              reference?: T;
+              section?: T;
+              url?: T;
+              label?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VibeCarouselBlock_select".
+ */
+export interface VibeCarouselBlockSelect<T extends boolean = true> {
+  sectionId?: T;
+  sectionTitle?: T;
+  items?:
+    | T
+    | {
+        graphic?: T;
+        heading?: T;
+        subheading?: T;
+        id?: T;
+      };
+  showNumbers?: T;
   id?: T;
   blockName?: T;
 }

@@ -19,6 +19,8 @@ import { FunGalleryBlock } from '@/blocks/FunGallery/Component'
 import { MediaBlock } from '@/blocks/Media/Component'
 import { RelatedWorkBlock } from '@/blocks/RelatedWork/Component'
 import { WorkListBlock } from '@/blocks/WorkList/Component'
+import { VibeListBlock } from '@/blocks/VibeList/Component'
+import { VibeCarouselBlock } from '@/blocks/VibeCarousel/Component'
 
 const blockComponents = {
   // archive: ArchiveBlock,
@@ -31,6 +33,8 @@ const blockComponents = {
   experienceListBlock: ExperienceListBlock,
   focusListBlock: FocusListBlock,
   funGalleryBlock: FunGalleryBlock,
+  vibeListBlock: VibeListBlock,
+  vibeCarouselBlock: VibeCarouselBlock,
   funListBlock: FunListBlock,
   workListBlock: WorkListBlock,
 }
