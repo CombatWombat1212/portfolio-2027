@@ -11,6 +11,7 @@ export const ContactBlock: Block = {
     plural: 'Contacts',
   },
   fields: [
+    sectionId(),
     ...sectionTitleFields,
     {
       name: 'description',
@@ -49,6 +50,5 @@ export const ContactBlock: Block = {
         },
       ],
     },
-    sectionId(),
   ],
 }

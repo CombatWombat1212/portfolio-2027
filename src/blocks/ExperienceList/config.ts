@@ -1,5 +1,6 @@
 import type { Block } from 'payload'
 import { sectionTitleFields } from 'src/components/SectionTitle/config'
+import { sectionId } from '@/fields/sectionId/field'
 
 export const ExperienceListBlock: Block = {
   slug: 'experienceListBlock',
@@ -9,6 +10,7 @@ export const ExperienceListBlock: Block = {
     plural: 'Experience Lists',
   },
   fields: [
+    sectionId(),
     ...sectionTitleFields,
 
     {
