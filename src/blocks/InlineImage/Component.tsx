@@ -1,34 +1,72 @@
+'use client'
+
 import React from 'react'
 
 import type { InlineImageBlock as InlineImageBlockProps } from '@/payload-types'
 
-import { Media } from '@/components/Media'
+import { cn } from '@/utilities/ui'
+
+import { ImageFrame } from './ImageFrame'
+import { useImageCycle } from './utilities/useImageCycle'
+
+const config = {
+  popDistance: '0.4rem',
+  thumbnailWidth: '8rem',
+  expandedScale: 2, // Multiplier
+  openTransitionDuration: 0, // ms
+  openToStartDelay: 700, // ms
+  imageHoldDuration: 700, // ms
+  loopDelay: 1800, // ms
+}
 
 export const InlineImageBlock: React.FC<InlineImageBlockProps> = ({ caption, image }) => {
-  const firstImage = image?.[0]
-  if (!firstImage) return null
+  const images = (image ?? []).filter((img) => typeof img === 'object' && img !== null)
+  const count = images.length
+
+  const { hovered, activeIndex, onMouseEnter, onMouseLeave } = useImageCycle(count, config)
+
+  if (count === 0) return null
 
   const vars = {
-    '--pop-distance': '0.4rem',
+    '--pop-distance': config.popDistance,
+    '--thumbnail-width': config.thumbnailWidth,
+    '--expanded-scale': config.expandedScale,
   } as React.CSSProperties
 
   return (
-    <span className="relative inline-block align-baseline mx-2 group z-10" style={vars}>
+    <span
+      className="relative inline-block align-baseline mx-2 z-10"
+      style={vars}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+    >
       {caption && (
         <span className="type-h6 absolute bottom-full left-0 mb-2 whitespace-nowrap">
           {caption}
         </span>
       )}
-      <div className="relative transition-transform duration-300 ease-spring group-hover:scale-200 z-10">
-        <Media
-          resource={firstImage}
-          className="w-[8rem] h-auto pr-(--pop-distance) pb-(--pop-distance) block z-1"
-          imgClassName="size-full border-2 border-foreground object-cover"
-        />
-        <div className="pt-(--pop-distance) pl-(--pop-distance) absolute inset-0 -z-1">
-          <div className="bg-foreground size-full" />
-        </div>
-      </div>
+
+      <ImageFrame
+        images={images.slice(0, 1)}
+        activeIndex={0}
+        className="w-(--thumbnail-width) z-10"
+      />
+
+      <ImageFrame
+        images={images}
+        activeIndex={activeIndex}
+        className={cn(
+          'pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50',
+          'w-[calc((var(--thumbnail-width)-var(--pop-distance))*var(--expanded-scale)+var(--pop-distance))]',
+          hovered ? '' : 'invisible',
+        )}
+      >
+        {count > 1 && (
+          <span className="type-h6 absolute bottom-full right-(--pop-distance) mb-2 whitespace-nowrap">
+            {activeIndex + 1}/{count}
+          </span>
+        )}
+      </ImageFrame>
     </span>
   )
 }
