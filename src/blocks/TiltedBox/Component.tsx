@@ -33,7 +33,7 @@ export const TiltedBoxBlock: React.FC<TiltedBoxBlockProps> = ({ text }) => {
 
   return (
     <>
-      <span id="tilted-box" ref={target} className="**:text-background z-[1] inline">
+      <span id="tilted-box" ref={target} className="**:text-background z-[1] inline mx-1">
         {text}
       </span>
 

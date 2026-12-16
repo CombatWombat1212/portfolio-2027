@@ -1,4 +1,5 @@
 // TODO: Create a subdomain for your storage once you get that figured out
+// TODO: Write all your alt text at the end.
 
 import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import sharp from 'sharp'
