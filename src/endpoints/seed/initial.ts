@@ -19,7 +19,6 @@ const text = (t: string, format = 0) => ({
   version: 1,
 })
 const br = () => ({ type: 'linebreak', version: 1 })
-const UNDERLINE = 8
 
 const root = (children: any[]) => ({
   root: {
@@ -260,7 +259,16 @@ export const seedInitial = async (payload: Payload): Promise<void> => {
                 },
               },
               text(', '),
-              text('Toronto-Based', UNDERLINE),
+              {
+                type: 'inlineBlock',
+                version: 1,
+                fields: {
+                  id: crypto.randomUUID().replace(/-/g, '').slice(0, 24),
+                  blockName: '',
+                  blockType: 'tiltedBox',
+                  text: 'Toronto-Based',
+                },
+              },
               br(),
               text('UX/UI Designer'),
               br(),

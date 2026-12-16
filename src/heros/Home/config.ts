@@ -1,8 +1,8 @@
 import type { Field } from 'payload'
 import { InlineImageBlock } from 'src/blocks/InlineImage/config'
+import { TiltedBoxBlock } from 'src/blocks/TiltedBox/config'
 
 import {
-  UnderlineFeature,
   FixedToolbarFeature,
   HeadingFeature,
   lexicalEditor,
@@ -17,10 +17,9 @@ export const homeFields: Field[] = [
     editor: lexicalEditor({
       features: () => [
         HeadingFeature({ enabledHeadingSizes: ['h1'] }),
-        UnderlineFeature(),
         FixedToolbarFeature(),
         BlocksFeature({
-          inlineBlocks: [InlineImageBlock],
+          inlineBlocks: [InlineImageBlock, TiltedBoxBlock],
         }),
       ],
     }),

@@ -9,10 +9,12 @@ import type {
   MediaBlock as MediaBlockProps,
   NoteablesBlock as NoteablesBlockProps,
   InlineImageBlock as InlineImageBlockProps,
+  TiltedBoxBlock as TiltedBoxBlockProps,
 } from '@/payload-types'
 import { MediaBlock } from '@/blocks/Media/Component'
 import { NoteablesBlock } from '@/blocks/Noteables/Component'
 import { InlineImageBlock } from '@/blocks/InlineImage/Component'
+import { TiltedBoxBlock } from '@/blocks/TiltedBox/Component'
 import { CMSLink } from '@/components/Link'
 import { cn } from '@/utilities/ui'
 
@@ -29,7 +31,7 @@ import {
 export type NodeTypes =
   | DefaultNodeTypes
   | SerializedBlockNode<MediaBlockProps | NoteablesBlockProps>
-  | SerializedInlineBlockNode<InlineImageBlockProps>
+  | SerializedInlineBlockNode<InlineImageBlockProps | TiltedBoxBlockProps>
 
 type Props = {
   nodes: NodeTypes[]
@@ -135,6 +137,8 @@ export function serializeLexical({ nodes }: Props): JSX.Element {
           switch (blockType) {
             case 'inlineImage':
               return <InlineImageBlock key={index} {...block} />
+            case 'tiltedBox':
+              return <TiltedBoxBlock key={index} {...block} />
             default:
               return null
           }
@@ -146,11 +150,21 @@ export function serializeLexical({ nodes }: Props): JSX.Element {
           }
           case 'paragraph': {
             const className =
-              node.format === 'center' ? 'text-center' : node.format === 'right' ? 'text-right' : undefined
+              node.format === 'center'
+                ? 'text-center'
+                : node.format === 'right'
+                  ? 'text-right'
+                  : undefined
             const children =
               node.children && node.children.length > 0 ? serializedChildrenFn(node) : <br />
             return (
-              <p className={className} key={index}>
+              <p
+                className={cn(
+                  // 'text-pretty **:text-pretty',
+                  className,
+                )}
+                key={index}
+              >
                 {children}
               </p>
             )
@@ -158,7 +172,11 @@ export function serializeLexical({ nodes }: Props): JSX.Element {
           case 'heading': {
             const Tag = node?.tag
             const className =
-              node.format === 'center' ? 'text-center' : node.format === 'right' ? 'text-right' : undefined
+              node.format === 'center'
+                ? 'text-center'
+                : node.format === 'right'
+                  ? 'text-right'
+                  : undefined
             return (
               <Tag className={className} key={index}>
                 {serializedChildren}
@@ -203,8 +221,7 @@ export function serializeLexical({ nodes }: Props): JSX.Element {
           case 'link': {
             const fields = node.fields
             const linkType = (fields.linkType === 'internal' ? 'reference' : 'custom') as
-              | 'reference'
-              | 'custom'
+              'reference' | 'custom'
 
             return (
               <CMSLink

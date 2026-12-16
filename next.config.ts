@@ -26,6 +26,11 @@ const nextConfig: NextConfig = {
     ],
     qualities: [100],
     remotePatterns: [
+      // TODO: Reroute through assets.samgiustizia.ca before launch
+      {
+        protocol: 'https',
+        hostname: 'pub-b9b82f29d6f744f593b2a6990f751501.r2.dev',
+      },
       ...[NEXT_PUBLIC_SERVER_URL /* 'https://example.com' */].map((item) => {
         const url = new URL(item)
 
