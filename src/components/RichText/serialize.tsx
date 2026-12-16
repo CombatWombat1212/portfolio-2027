@@ -150,7 +150,11 @@ export function serializeLexical({ nodes }: Props): JSX.Element {
           }
           case 'paragraph': {
             const className =
-              node.format === 'center' ? 'text-center' : node.format === 'right' ? 'text-right' : undefined
+              node.format === 'center'
+                ? 'text-center'
+                : node.format === 'right'
+                  ? 'text-right'
+                  : undefined
             const children =
               node.children && node.children.length > 0 ? serializedChildrenFn(node) : <br />
             return (
@@ -162,7 +166,11 @@ export function serializeLexical({ nodes }: Props): JSX.Element {
           case 'heading': {
             const Tag = node?.tag
             const className =
-              node.format === 'center' ? 'text-center' : node.format === 'right' ? 'text-right' : undefined
+              node.format === 'center'
+                ? 'text-center'
+                : node.format === 'right'
+                  ? 'text-right'
+                  : undefined
             return (
               <Tag className={className} key={index}>
                 {serializedChildren}
@@ -207,8 +215,7 @@ export function serializeLexical({ nodes }: Props): JSX.Element {
           case 'link': {
             const fields = node.fields
             const linkType = (fields.linkType === 'internal' ? 'reference' : 'custom') as
-              | 'reference'
-              | 'custom'
+              'reference' | 'custom'
 
             return (
               <CMSLink
