@@ -8,7 +8,8 @@ import { cn } from '@/utilities/ui'
 export const HomeHero: React.FC<Page['hero']> = ({ homeHeading, description }) => {
   return (
     <>
-      <section className="container flex flex-col ">
+      {/* container needs work, move over the container package I made so i can dial it in */}
+      <section className="container flex flex-col">
         {homeHeading && (
           <RichText
             data={homeHeading}
@@ -18,12 +19,7 @@ export const HomeHero: React.FC<Page['hero']> = ({ homeHeading, description }) =
           />
         )}
         {description && (
-          <RichText
-            data={description}
-            enableGutter={false}
-            enableProse={false}
-            className=""
-          />
+          <RichText data={description} enableGutter={false} enableProse={false} className="max-w-[48ch] mt-4" />
         )}
       </section>
     </>

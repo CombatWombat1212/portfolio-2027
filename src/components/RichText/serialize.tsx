@@ -158,7 +158,13 @@ export function serializeLexical({ nodes }: Props): JSX.Element {
             const children =
               node.children && node.children.length > 0 ? serializedChildrenFn(node) : <br />
             return (
-              <p className={className} key={index}>
+              <p
+                className={cn(
+                  // 'text-pretty **:text-pretty',
+                  className,
+                )}
+                key={index}
+              >
                 {children}
               </p>
             )
