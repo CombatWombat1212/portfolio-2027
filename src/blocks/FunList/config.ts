@@ -1,5 +1,5 @@
 import type { Block } from 'payload'
-import { sectionTitleFields } from 'src/components/SectionTitle/config'
+import { sectionTitleFields } from '@/fields/sectionTitle'
 import { sectionId } from '@/fields/sectionId/field'
 
 export const FunListBlock: Block = {
