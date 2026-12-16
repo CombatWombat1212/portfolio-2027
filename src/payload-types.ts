@@ -2196,6 +2196,16 @@ export interface InlineImageBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TiltedBoxBlock".
+ */
+export interface TiltedBoxBlock {
+  text: string;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'tiltedBox';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "auth".
  */
 export interface Auth {
