@@ -1,11 +1,9 @@
 # Nav Dropdown / Submenu — Migration Playbook
 
 A future-agent playbook for adding **CMS-driven dropdown (submenu) navigation** to the
-Header of this project. The pattern is ported from two reference Payload codebases that
-both implement it identically:
-
-- `Cascadia/cascadia-web` → `src/globals/Header/navbar/navbar.config.ts` + `src/fields/submenu.ts`
-- `Payblocks v2.5.1` → same file layout (identical approach)
+Header of this project. The pattern is a common one in production Payload sites: a navbar
+config (`src/globals/Header/navbar/navbar.config.ts`) plus a reusable submenu field
+(`src/fields/submenu.ts`).
 
 This doc exists because the feature was built once, reviewed, and then intentionally
 shelved. Everything needed to rebuild it faithfully is below. Nothing from this feature is
@@ -96,7 +94,7 @@ export const submenuBlock: Block = {
         // admin UI. The orphaned row is flagged with `_status: 'deleted'`, but validation
         // still runs on it and throws spurious "required" errors on nested fields like
         // `link.label`. Strip deleted/empty rows before validation so the rules only apply
-        // to rows the user actually kept. (Ported from Cascadia's submenu.ts.)
+        // to rows the user actually kept.
         beforeValidate: [
           ({ value }) => {
             if (Array.isArray(value)) {
