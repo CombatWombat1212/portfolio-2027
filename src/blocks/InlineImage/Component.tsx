@@ -53,9 +53,7 @@ export const InlineImageBlock: React.FC<InlineImageBlockProps> = ({ caption, ima
         className="w-(--thumbnail-width) z-10"
       />
 
-      <ImageFrame
-        images={images}
-        activeIndex={activeIndex}
+      <span
         className={cn(
           'pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50',
           'w-[calc((var(--thumbnail-width)-var(--pop-distance))*var(--expanded-scale)+var(--pop-distance))]',
@@ -67,7 +65,8 @@ export const InlineImageBlock: React.FC<InlineImageBlockProps> = ({ caption, ima
             {activeIndex + 1}/{count}
           </span>
         )}
-      </ImageFrame>
+        <ImageFrame images={images} activeIndex={activeIndex} />
+      </span>
     </span>
   )
 }
