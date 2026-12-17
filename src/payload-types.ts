@@ -292,6 +292,7 @@ export interface Work {
   id: string;
   title: string;
   description?: string | null;
+  thumbnail: string | Media;
   liveUrl?: {
     type?: ('reference' | 'custom') | null;
     newTab?: boolean | null;
@@ -334,38 +335,6 @@ export interface Work {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "WorkContentBlock".
- */
-export interface WorkContentBlock {
-  sectionId?: string | null;
-  heading?: string | null;
-  description?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  graphics?:
-    | {
-        media: (string | Media)[];
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'workContentBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -486,6 +455,38 @@ export interface FolderInterface {
   folderType?: 'media'[] | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "WorkContentBlock".
+ */
+export interface WorkContentBlock {
+  sectionId?: string | null;
+  heading?: string | null;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  graphics?:
+    | {
+        media: (string | Media)[];
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'workContentBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1516,6 +1517,7 @@ export interface RelatedWorkBlockSelect<T extends boolean = true> {
 export interface WorkSelect<T extends boolean = true> {
   title?: T;
   description?: T;
+  thumbnail?: T;
   liveUrl?:
     | T
     | {

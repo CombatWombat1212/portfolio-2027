@@ -11,7 +11,7 @@ export function SectionBlockTitle({ className, children }: SectionBlockTitleProp
   return (
     <h2
       className={cn(
-        'self-end rotate-[3.75deg] p-[1.4rem_1.8rem_2rem_1.8rem] bg-foreground text-background',
+        'self-end rotate-[3.5deg] p-[1.2rem_2.2rem_2.0rem_2.0rem] mr-18 -mb-7.25 bg-foreground text-background',
         className,
       )}
     >
