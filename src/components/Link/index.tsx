@@ -26,7 +26,7 @@ type CMSLinkType = {
 export const CMSLink: React.FC<CMSLinkType> = (props) => {
   const {
     type,
-    appearance = 'inline',
+    appearance = 'default',
     children,
     className,
     href: hrefOverride,

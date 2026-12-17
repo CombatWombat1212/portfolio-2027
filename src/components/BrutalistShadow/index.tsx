@@ -12,7 +12,7 @@ export type BrutalistShadowProps = React.HTMLAttributes<HTMLElement> & {
 }
 
 export function BrutalistShadow({
-  offset = "0.5rem",
+  offset = "0.45rem",
   stroke = "0.125rem",
   className,
   contentClassName,
