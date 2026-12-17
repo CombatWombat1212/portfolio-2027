@@ -4,6 +4,7 @@
 import clsx from 'clsx'
 import React from 'react'
 import RichText from '@/components/RichText'
+import { cmsObjectNotNull } from '@/utilities/cmsObjectNotNull'
 
 import type { Work, RelatedWorkBlock as RelatedWorkBlockProps } from '@/payload-types'
 
@@ -26,7 +27,7 @@ export const RelatedWorkBlock: React.FC<RelatedWorkProps> = (props) => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 items-stretch">
         {docs?.map((doc) => {
-          if (typeof doc === 'string') return null
+          if (!cmsObjectNotNull(doc)) return null
 
           // return <Card key={index} doc={doc} relationTo="work" showCategories />
           return null

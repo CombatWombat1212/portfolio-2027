@@ -4,6 +4,7 @@ import React from 'react'
 
 import type { InlineImageBlock as InlineImageBlockProps } from '@/payload-types'
 
+import { cmsObjectNotNull } from '@/utilities/cmsObjectNotNull'
 import { cn } from '@/utilities/ui'
 
 import { ImageFrame } from './ImageFrame'
@@ -20,7 +21,7 @@ const config = {
 }
 
 export const InlineImageBlock: React.FC<InlineImageBlockProps> = ({ caption, image }) => {
-  const images = (image ?? []).filter((img) => typeof img === 'object' && img !== null)
+  const images = (image ?? []).filter(cmsObjectNotNull)
   const count = images.length
 
   const { hovered, activeIndex, onMouseEnter, onMouseLeave } = useImageCycle(count, config)

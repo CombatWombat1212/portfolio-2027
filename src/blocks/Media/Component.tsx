@@ -1,5 +1,6 @@
 import type { StaticImageData } from 'next/image'
 
+import { cmsObjectNotNull } from '@/utilities/cmsObjectNotNull'
 import { cn } from '@/utilities/ui'
 import React from 'react'
 import RichText from '@/components/RichText'
@@ -30,7 +31,7 @@ export const MediaBlock: React.FC<Props> = (props) => {
   } = props
 
   let caption
-  if (media && typeof media === 'object') caption = media.caption
+  if (cmsObjectNotNull(media)) caption = media.caption
 
   return (
     <div

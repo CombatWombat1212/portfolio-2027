@@ -1,4 +1,5 @@
 import { Button, type ButtonProps } from '@/components/ui/button'
+import { cmsObjectNotNull } from '@/utilities/cmsObjectNotNull'
 import { cn } from '@/utilities/ui'
 import Link from 'next/link'
 import React from 'react'
@@ -36,7 +37,7 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
   } = props
 
   let href =
-    type === 'reference' && typeof reference?.value === 'object' && reference.value.slug
+    type === 'reference' && cmsObjectNotNull(reference?.value) && reference.value.slug
       ? `${reference?.relationTo !== 'pages' ? `/${reference?.relationTo}` : ''}/${
           reference.value.slug === 'home' && reference.relationTo === 'pages'
             ? ''
