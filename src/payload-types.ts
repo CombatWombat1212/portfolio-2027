@@ -320,7 +320,7 @@ export interface Work {
     work?: (string | Work)[] | null;
   };
   layout: WorkContentBlock[];
-  industry?: (string | Tag)[] | null;
+  industry: string | Tag;
   tags?: (string | Tag)[] | null;
   role?: (string | Tag)[] | null;
   tools?: (string | Tag)[] | null;

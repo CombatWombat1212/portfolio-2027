@@ -135,8 +135,8 @@ export const Work: CollectionConfig<'work'> = {
               admin: {
                 position: 'sidebar',
               },
-              hasMany: true,
               relationTo: 'tags',
+              required: true,
             },
             {
               name: 'tags',
