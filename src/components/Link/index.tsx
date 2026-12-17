@@ -10,6 +10,7 @@ type CMSLinkType = {
   appearance?: 'inline' | ButtonProps['variant']
   children?: React.ReactNode
   className?: string
+  href?: string | null
   label?: string | null
   newTab?: boolean | null
   reference?: {
@@ -28,6 +29,7 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
     appearance = 'inline',
     children,
     className,
+    href: hrefOverride,
     label,
     newTab,
     reference,
@@ -48,6 +50,8 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
   if (type === 'reference' && section && href) {
     href += `#${section}`
   }
+
+  if (hrefOverride) href = hrefOverride
 
   if (!href) return null
 
