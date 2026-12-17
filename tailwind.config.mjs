@@ -1,3 +1,5 @@
+import { containers } from 'tailwind-containers'
+
 /** @type {import('tailwindcss').Config} */
 const config = {
   theme: {
@@ -54,6 +56,24 @@ const config = {
       },
     },
   },
+
+  plugins: [
+    containers({
+      containers: {
+        default: {
+          center: true,
+          padding: { DEFAULT: '1rem', md: '2rem' },
+          maxWidth: {
+            // sm: '40rem',
+            // md: '48rem',
+            // lg: '64rem',
+            // xl: '80rem',
+            '2xl': '104rem',
+          },
+        },
+      },
+    }),
+  ],
 }
 
 export default config
