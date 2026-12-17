@@ -1,28 +1,41 @@
-// import Link from 'next/link'
-// import React from 'react'
+import Link from 'next/link'
+import React from 'react'
 
-// import type { Work } from '@/payload-types'
+import type { Work } from '@/payload-types'
 
-// import { tagTitles } from '../WorkHighlight'
+import { cn } from '@/utilities/ui'
 
-// export const WorkRest: React.FC<{ items: Work[] }> = ({ items }) => (
-//   <ul className="mt-36 border-b border-foreground/25">
-//     {items.map((item) => (
-//       <WorkRestRow key={item.id} item={item} />
-//     ))}
-//   </ul>
-// )
+export type WorkRestProps = {
+  items: Work[]
+  className?: string
+}
 
-// const WorkRestRow: React.FC<{ item: Work }> = ({ item }) => {
+export function WorkRest({ items, className }: WorkRestProps) {
+  return (
+    <div aria-label="Additional Work" className={cn('flex flex-col', className)}>
+      {items.map((item, key) => {
+        const { title, industry, slug } = item
+
+        return (
+          // This will eventually be its own component, reuseable, and able to be used by WorkRest or elsewhere.
+          //   <WorkRestRow key={item.id} item={item} />
+
+          <Link
+            key={`work-rest-${key}`}
+            href={`/work/${slug}`}
+            className="border-t-1 border-foreground py-4 px-4 last-of-type:border-b-1"
+          >
+            <h3 className="type-h3 font-medium">{title}</h3>
+          </Link>
+        )
+      })}
+    </div>
+  )
+}
+
+// function WorkRestRow({ item }: { item: Work }) {
 //   const { title, slug, industry } = item
-//   const industryLabel = tagTitles(industry).join(', ')
 
 //   return (
-//     <li className="border-t border-foreground/25">
-//       <Link href={`/work/${slug}`} className="flex items-center justify-between gap-8 py-6 pl-5.5">
-//         <h3>{title}</h3>
-//         {industryLabel && <span className="type-h3">{industryLabel}</span>}
-//       </Link>
-//     </li>
 //   )
 // }

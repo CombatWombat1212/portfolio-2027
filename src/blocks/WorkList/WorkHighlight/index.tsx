@@ -13,7 +13,7 @@ import { Media } from '@/components/Media'
 
 export function WorkHighlight({ items }: { items: Work[] }) {
   return (
-    <div className="flex flex-col gap-40">
+    <div aria-label="Highlighted Work" className="flex flex-col gap-40">
       {items.map((item) => (
         <WorkHighlightRow key={item.id} item={item} />
       ))}

@@ -7,7 +7,7 @@ import { SectionBlockWrapper } from '@/components/SectionBlock/SectionBlockWrapp
 import { cmsObjectNotNull } from '@/utilities/cmsObjectNotNull'
 
 import { WorkHighlight } from './WorkHighlight'
-// import { WorkRest } from './WorkRest'
+import { WorkRest } from './WorkRest'
 
 export const WorkListBlock: React.FC<WorkListBlockProps> = ({
   sectionTitle,
@@ -29,7 +29,7 @@ export const WorkListBlock: React.FC<WorkListBlockProps> = ({
 
       {hasWorkHighlighted && <WorkHighlight items={workHighlighted} />}
 
-      {/* {hasWorkRest && <WorkRest items={workRest} />} */}
+      {hasWorkRest && <WorkRest items={workRest} className="mt-36" />}
     </SectionBlockWrapper>
   )
 }
