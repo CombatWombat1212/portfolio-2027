@@ -2,10 +2,11 @@
 import { RequiredDataFromCollectionSlug } from 'payload'
 import type { WorkArgs } from './work-1'
 
-export const work3: (args: WorkArgs) => RequiredDataFromCollectionSlug<'work'> = () => {
+export const work3: (args: WorkArgs) => RequiredDataFromCollectionSlug<'work'> = ({ heroImage }) => {
   return {
     slug: 'dollar-and-sense-the-financial-forecast',
     _status: 'published',
+    thumbnail: heroImage.id,
     title: 'Dollar and Sense: The Financial Forecast',
     hero: {
       workHeading: 'Dollar and Sense: The Financial Forecast',

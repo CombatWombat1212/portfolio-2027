@@ -8,10 +8,11 @@ export type WorkArgs = {
   author: User
 }
 
-export const work1: (args: WorkArgs) => RequiredDataFromCollectionSlug<'work'> = () => {
+export const work1: (args: WorkArgs) => RequiredDataFromCollectionSlug<'work'> = ({ heroImage }) => {
   return {
     slug: 'digital-horizons',
     _status: 'published',
+    thumbnail: heroImage.id,
     title: 'Digital Horizons: A Glimpse into Tomorrow',
     hero: {
       workHeading: 'Digital Horizons: A Glimpse into Tomorrow',
