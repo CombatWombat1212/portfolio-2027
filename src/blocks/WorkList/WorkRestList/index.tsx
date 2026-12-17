@@ -3,12 +3,12 @@ import Link from 'next/link'
 import type { Work } from '@/payload-types'
 import { cn } from '@/utilities/ui'
 import { cmsObjectNotNull } from '@/utilities/cmsObjectNotNull'
-export type WorkRestProps = {
+export type WorkRestListProps = {
   items: Work[]
   className?: string
 }
 
-export function WorkRest({ items, className }: WorkRestProps) {
+export function WorkRestList({ items, className }: WorkRestListProps) {
   return (
     <div aria-label="Additional Work" className={cn('flex flex-col', className)}>
       {items.map((item, key) => {
@@ -18,7 +18,7 @@ export function WorkRest({ items, className }: WorkRestProps) {
         const ariaLabel = industry ? `${title}, ${industry}` : title
 
         return (
-          // This will eventually be its own component, reuseable, and able to be used by WorkRest or elsewhere.
+          // This will eventually be its own component, reuseable, and able to be used by WorkRestList or elsewhere.
           //   <WorkRestRow key={item.id} item={item} />
 
           <Link

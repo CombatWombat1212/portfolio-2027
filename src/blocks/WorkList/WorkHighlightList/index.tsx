@@ -11,7 +11,7 @@ import { Badge } from 'src/components/ui/badge'
 import { CMSLink } from 'src/components/Link'
 import { Media } from '@/components/Media'
 
-export function WorkHighlight({ items }: { items: Work[] }) {
+export function WorkHighlightList({ items }: { items: Work[] }) {
   return (
     <div aria-label="Highlighted Work" className="flex flex-col gap-40">
       {items.map((item) => (

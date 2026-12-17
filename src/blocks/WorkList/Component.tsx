@@ -6,8 +6,8 @@ import { SectionBlockTitle } from '@/components/SectionBlock/SectionBlockTitle'
 import { SectionBlockWrapper } from '@/components/SectionBlock/SectionBlockWrapper'
 import { cmsObjectNotNull } from '@/utilities/cmsObjectNotNull'
 
-import { WorkHighlight } from './WorkHighlight'
-import { WorkRest } from './WorkRest'
+import { WorkHighlightList } from './WorkHighlightList'
+import { WorkRestList } from './WorkRestList'
 
 export const WorkListBlock: React.FC<WorkListBlockProps> = ({
   sectionTitle,
@@ -27,9 +27,9 @@ export const WorkListBlock: React.FC<WorkListBlockProps> = ({
     <SectionBlockWrapper className="flex flex-col">
       {sectionTitle && <SectionBlockTitle>{sectionTitle}</SectionBlockTitle>}
 
-      {hasWorkHighlighted && <WorkHighlight items={workHighlighted} />}
+      {hasWorkHighlighted && <WorkHighlightList items={workHighlighted} />}
 
-      {hasWorkRest && <WorkRest items={workRest} className="mt-36" />}
+      {hasWorkRest && <WorkRestList items={workRest} className="mt-36" />}
     </SectionBlockWrapper>
   )
 }
