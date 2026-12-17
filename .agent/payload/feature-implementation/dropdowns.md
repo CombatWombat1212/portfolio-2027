@@ -5,8 +5,8 @@ expands to several sub-links.
 
 **The core idea:** model "dropdown-ness" at the **block level**, never as a flag on a link. The nav
 is a `blocks` field offering a `link` block and a `dropdown` block; the dropdown block holds a
-nested `array` of links. (This is how Cascadia / Payblocks do it — a `sub`/`submenu` block that
-contains links.) To go further, a dropdown's panel can hold richer content blocks instead of a
+nested `array` of links. (This is the common pattern in production Payload sites — a
+`sub`/`submenu` block that contains links.) To go further, a dropdown's panel can hold richer content blocks instead of a
 plain link list (a mega-menu) — see Part C.
 
 ---

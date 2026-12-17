@@ -1,8 +1,7 @@
 # A shared `type-*` typography scale (Tailwind v4)
 
 **Goal:** define each text style **once** and apply it three ways from one source of truth — via
-the bare semantic tag, a `.type-*` utility class, or inside a `.prose` container. (This is the
-Cascadia-style approach.)
+the bare semantic tag, a `.type-*` utility class, or inside a `.prose` container.
 
 **Prerequisite:** Tailwind CSS v4 (uses `@theme` and `@layer components`). If your stock Payload
 app has no Tailwind, add it first. This is a CSS guide — there is nothing to type-check.
