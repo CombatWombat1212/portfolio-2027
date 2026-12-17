@@ -1,9 +1,9 @@
 import React from 'react'
 
-import { BlockSection } from '@/components/SectionBlocks/BlockSection'
+import { SectionBlockWrapper } from '@/components/SectionBlock/SectionBlockWrapper'
 
 import type { FunGalleryBlock as FunGalleryBlockProps } from '@/payload-types'
 
 export const FunGalleryBlock: React.FC<FunGalleryBlockProps> = (props) => {
-  return <BlockSection />
+  return <SectionBlockWrapper />
 }

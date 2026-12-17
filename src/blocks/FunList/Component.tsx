@@ -1,9 +1,9 @@
 import React from 'react'
 
-import { BlockSection } from '@/components/SectionBlocks/BlockSection'
+import { SectionBlockWrapper } from '@/components/SectionBlock/SectionBlockWrapper'
 
 import type { FunListBlock as FunListBlockProps } from '@/payload-types'
 
 export const FunListBlock: React.FC<FunListBlockProps> = (props) => {
-  return <BlockSection />
+  return <SectionBlockWrapper />
 }
