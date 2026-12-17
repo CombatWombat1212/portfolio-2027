@@ -3,7 +3,6 @@ import Link from 'next/link'
 import type { Work } from '@/payload-types'
 import { cn } from '@/utilities/ui'
 import { cmsObjectNotNull } from '@/utilities/cmsObjectNotNull'
-
 export type WorkRestProps = {
   items: Work[]
   className?: string
@@ -26,20 +25,18 @@ export function WorkRest({ items, className }: WorkRestProps) {
             key={`work-rest-${key}`}
             href={`/work/${slug}`}
             aria-label={ariaLabel}
-            className="relative block overflow-hidden border-t-1 border-foreground last-of-type:border-b-1"
+            className="group relative block overflow-hidden border-t-1 border-foreground last-of-type:border-b-1"
           >
             <HoverRowInner title={title} industry={industry} variant="light" />
-            {/* TEMP: diagonal clip so both layers are visible for review */}
             <HoverRowInner
               title={title}
               industry={industry}
               variant="dark"
-              className="absolute inset-0 [clip-path:polygon(0_0,60%_0,40%_100%,0_100%)]"
+              className="absolute inset-0 [clip-path:inset(0_0_100%_0)] transition-[clip-path] duration-0 ease-[cubic-bezier(0.33,1,0.68,1)] group-hover:[clip-path:inset(0_0_0_0)]"
             />
           </Link>
         )
-      })}
-    </div>
+      })}    </div>
   )
 }
 
