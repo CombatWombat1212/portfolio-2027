@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { clamp } from '@/utilities/clamp'
 import { cn } from '@/utilities/ui'
 
+import { EdgeLine, type EdgeLineHandle } from './EdgeLine'
 import { createRectangle } from './utilities'
 
 const FLOOR_THICKNESS = 200
@@ -18,7 +19,7 @@ const CEILING_THICKNESS = 200
 const CEILING_HEIGHT = 2000
 const GRAVITY = 2
 const DRAG_STIFFNESS = 0.8
-const DRAG_DAMPING = 0.15
+const DRAG_DAMPING = 0.05
 const FRICTION_AIR = 0.01
 const FRICTION = 0.3
 const FRICTION_STATIC = 0
@@ -45,6 +46,7 @@ export type BadgePileProps = {
 export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const groupRef = useRef<HTMLDivElement>(null)
+  const edgeLineRef = useRef<EdgeLineHandle>(null)
 
   const isArrived = useInView(containerRef, { amount: INVIEW_START })
   const isNearby = useInView(containerRef, { margin: OUTVIEW_PADDING })
@@ -60,7 +62,8 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
 
     const container = containerRef.current
     const group = groupRef.current
-    if (!container || !group) return
+    const edgeLine = edgeLineRef.current
+    if (!container || !group || !edgeLine) return
 
     const engine = Matter.Engine.create({
       gravity: { x: 0, y: GRAVITY },
@@ -136,10 +139,8 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
       return { badgeElement, badgeRect, badge }
     })
 
-    Matter.Composite.add(
-      engine.world,
-      badges.map(({ badge }) => badge),
-    )
+    const badgeBodies = badges.map(({ badge }) => badge)
+    Matter.Composite.add(engine.world, badgeBodies)
 
     function syncBadges() {
       for (const { badgeElement, badgeRect, badge } of badges) {
@@ -147,6 +148,8 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
         const offsetY = badge.position.y - badgeRect.y
         badgeElement.style.transform = `translate(${offsetX}px, ${offsetY}px) rotate(${badge.angle}rad)`
       }
+
+      edgeLine?.update(badgeBodies, containerWidth, containerHeight)
     }
 
     Matter.Events.on(engine, 'afterUpdate', syncBadges)
@@ -209,6 +212,7 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
 
       // Reset
       for (const { badgeElement } of badges) badgeElement.style.transform = ''
+      edgeLine.clear()
     }
   }, [isDropped])
 
@@ -229,6 +233,8 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
           </Badge>
         ))}
       </div>
+
+      <EdgeLine ref={edgeLineRef} />
 
       <Button
         size="icon"
