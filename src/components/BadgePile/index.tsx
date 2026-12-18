@@ -17,7 +17,7 @@ import { createRectangle } from './utilities'
 const FLOOR_THICKNESS = 200
 const WALL_THICKNESS = 200
 const CEILING_THICKNESS = 200
-const CEILING_HEIGHT = 2000
+const CEILING_HEIGHT = 1600
 const GRAVITY = 2
 const DRAG_STIFFNESS = 0.8
 const DRAG_DAMPING = 0.1
@@ -52,6 +52,7 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const groupRef = useRef<HTMLDivElement>(null)
   const edgeLineRef = useRef<EdgeLineHandle>(null)
+  const resetButtonRef = useRef<HTMLButtonElement>(null)
 
   const isArrived = useInView(containerRef, { amount: INVIEW_START })
   const isNearby = useInView(containerRef, { margin: OUTVIEW_PADDING })
@@ -119,6 +120,24 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
     Matter.Composite.add(engine.world, [floor, leftWall, rightWall, ceiling])
 
     const containerBounds = container.getBoundingClientRect()
+
+    // The reset button is a static obstacle
+    const resetButton = resetButtonRef.current
+    let resetButtonBody: Matter.Body | null = null
+    if (resetButton) {
+      const resetButtonBounds = resetButton.getBoundingClientRect()
+
+      const resetButtonRect = {
+        x: resetButtonBounds.left - containerBounds.left + resetButtonBounds.width / 2,
+        y: resetButtonBounds.top - containerBounds.top + resetButtonBounds.height / 2,
+        width: resetButtonBounds.width,
+        height: resetButtonBounds.height,
+        options: { isStatic: true },
+      }
+
+      resetButtonBody = createRectangle(resetButtonRect)
+      Matter.Composite.add(engine.world, resetButtonBody)
+    }
     const badgeElements = Array.from(group.children) as HTMLElement[]
 
     const badges = badgeElements.map((badgeElement) => {
@@ -201,6 +220,24 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
         -CEILING_HEIGHT + reachUp,
         containerHeight - reachDown,
       )
+
+      // Same for the reset button, from the outside: if the target would put the badge inside it, move the target out the nearest side
+      if (resetButtonBody) {
+        const { min, max } = resetButtonBody.bounds
+        const outLeft = min.x - reachRight
+        const outRight = max.x + reachLeft
+        const outUp = min.y - reachDown
+        const outDown = max.y + reachUp
+        const { x, y } = mouse.position
+
+        if (x > outLeft && x < outRight && y > outUp && y < outDown) {
+          const nearest = Math.min(x - outLeft, outRight - x, y - outUp, outDown - y)
+          if (nearest === x - outLeft) mouse.position.x = outLeft
+          else if (nearest === outRight - x) mouse.position.x = outRight
+          else if (nearest === y - outUp) mouse.position.y = outUp
+          else mouse.position.y = outDown
+        }
+      }
     }
 
     Matter.Events.on(engine, 'beforeUpdate', clampDragTarget)
@@ -246,6 +283,7 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
       <EdgeLine ref={edgeLineRef} />
 
       <Button
+        ref={resetButtonRef}
         size="icon"
         aria-label="Drop the tags again"
         className="absolute top-7 right-8 z-10 cursor-pointer"
