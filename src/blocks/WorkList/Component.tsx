@@ -33,9 +33,9 @@ export const WorkListBlock: React.FC<WorkListBlockProps> = ({
 
       <SectionBlockWrapper
         innerClassName="flex flex-col"
-        sectionClassName="overflow-hidden pb-32 -mb-32"
+        sectionClassName="overflow-hidden pb-32 -mb-32 pt-36"
       >
-        {hasWorkRest && <WorkRestList items={workRest} className="mt-36" />}
+        {hasWorkRest && <WorkRestList items={workRest} />}
       </SectionBlockWrapper>
     </>
   )
