@@ -4,7 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/utilities/ui'
 
 const badgeVariants = cva(
-  'inline-flex items-center border px-2 py-0.5 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 cursor-default',
+  'inline-flex items-center border px-2 py-0.5 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 cursor-default h-fit',
   {
     variants: {
       variant: {
@@ -12,7 +12,7 @@ const badgeVariants = cva(
           'border-solid border-1 border-foreground bg-background text-foreground type-caption',
         secondary: 'bg-red-600 type-caption',
         focus:
-          'whitespace-nowrap border-2 border-foreground bg-background px-7.5 py-6 type-focus [text-box:trim-both_cap_alphabetic]',
+          'whitespace-nowrap border-2 border-foreground bg-background px-7.5 py-6 type-focus [text-box:trim-both_cap_alphabetic] h-fit',
       },
     },
     defaultVariants: {
