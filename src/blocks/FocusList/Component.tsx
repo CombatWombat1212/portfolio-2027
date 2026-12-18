@@ -14,7 +14,7 @@ export const FocusListBlock: React.FC<FocusListBlockProps> = ({ id, sectionTitle
   return (
     <SectionBlockWrapper id={id} innerClassName="flex flex-col">
       {sectionTitle && <SectionBlockTitle>{sectionTitle}</SectionBlockTitle>}
-      <BadgePile ariaLabel={sectionTitle ?? 'Focus'} items={focusItems} />
+      <BadgePile ariaLabel="My areas of focus" items={focusItems} />
     </SectionBlockWrapper>
   )
 }

@@ -217,16 +217,18 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
   }, [isDropped])
 
   return (
-    <div
-      ref={containerRef}
-      aria-label={ariaLabel}
-      className={cn('relative h-100 py-8 overflow-hidden', className)}
-    >
-      <div ref={groupRef} className="mx-auto max-w-300 flex flex-wrap justify-center gap-8">
+    <div ref={containerRef} className={cn('relative h-100 py-8 overflow-hidden', className)}>
+      <div
+        ref={groupRef}
+        role="list"
+        aria-label={ariaLabel}
+        className="mx-auto max-w-300 flex flex-wrap justify-center gap-8"
+      >
         {items.map((item, i) => (
           <Badge
             key={`${item}-${i}`}
             variant="focus"
+            role="listitem"
             className="cursor-grab select-none active:cursor-grabbing"
           >
             {item}
@@ -238,7 +240,7 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
 
       <Button
         size="icon"
-        aria-label="Reset"
+        aria-label="Drop the tags again"
         className="absolute top-7 right-8 z-10 cursor-pointer"
         onClick={() => {
           setIsDropped(false)
