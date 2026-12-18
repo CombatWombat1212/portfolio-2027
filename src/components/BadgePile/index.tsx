@@ -4,7 +4,9 @@ import Matter from 'matter-js'
 import { useInView } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 
+import { ResetIcon } from '@/assets/icons/ResetIcon'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { cn } from '@/utilities/ui'
 
 import { createRectangle } from './utilities'
@@ -13,6 +15,7 @@ const FLOOR_THICKNESS = 200
 const WALL_THICKNESS = 200
 const INVIEW_START = 0.5
 const OUTVIEW_PADDING = '50px'
+const RESET_HOLD_MS = 200
 
 export type BadgePileProps = {
   items: string[]
@@ -123,11 +126,7 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
   }, [isDropped])
 
   return (
-    <div
-      ref={containerRef}
-      aria-label={ariaLabel}
-      className={cn('h-100 py-8', className)}
-    >
+    <div ref={containerRef} aria-label={ariaLabel} className={cn('relative h-100 py-8', className)}>
       <div ref={groupRef} className="mx-auto max-w-300 flex flex-wrap justify-center gap-8">
         {items.map((item, i) => (
           <Badge key={`${item}-${i}`} variant="focus">
@@ -135,6 +134,18 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
           </Badge>
         ))}
       </div>
+
+      <Button
+        size="icon"
+        aria-label="Reset"
+        className="absolute top-7 right-8 z-10 cursor-pointer"
+        onClick={() => {
+          setIsDropped(false)
+          setTimeout(() => setIsDropped(true), RESET_HOLD_MS)
+        }}
+      >
+        <ResetIcon className="size-5" />
+      </Button>
     </div>
   )
 }
