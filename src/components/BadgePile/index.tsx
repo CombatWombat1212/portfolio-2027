@@ -21,6 +21,7 @@ const CEILING_HEIGHT = 2000
 const GRAVITY = 2
 const DRAG_STIFFNESS = 0.8
 const DRAG_DAMPING = 0.1
+const DRAG_ANGULAR_STIFFNESS = 0
 const FRICTION_AIR = 0.01
 const FRICTION = 0.3
 const FRICTION_STATIC = 0
@@ -37,6 +38,9 @@ type MouseWithListeners = Matter.Mouse & {
   mouseup: EventListener
   mousewheel: EventListener
 }
+
+// Matter's Constraint has angularStiffness, but its types don't list it
+type ConstraintWithAngularStiffness = Matter.Constraint & { angularStiffness: number }
 
 export type BadgePileProps = {
   items: string[]
@@ -171,8 +175,10 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
     window.addEventListener('mouseup', mouse.mouseup)
 
     const mouseConstraint = Matter.MouseConstraint.create(engine, { mouse })
-    mouseConstraint.constraint.stiffness = DRAG_STIFFNESS
-    mouseConstraint.constraint.damping = DRAG_DAMPING
+    const dragSpring = mouseConstraint.constraint as ConstraintWithAngularStiffness
+    dragSpring.stiffness = DRAG_STIFFNESS
+    dragSpring.damping = DRAG_DAMPING
+    dragSpring.angularStiffness = DRAG_ANGULAR_STIFFNESS
     Matter.Composite.add(engine.world, mouseConstraint)
 
     // Keep the point the drag spring pulls towards far enough inside the room (walls, floor, ceiling) that the held badge fits there. A stiff spring aimed past a wall would drag the badge through it
