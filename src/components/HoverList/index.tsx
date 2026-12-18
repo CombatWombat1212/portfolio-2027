@@ -1,6 +1,6 @@
 'use client'
 
-import { cva, type VariantProps } from 'class-variance-authority'
+import { cva } from 'class-variance-authority'
 import Link from 'next/link'
 import React, { useState } from 'react'
 import type { Media as MediaType } from '@/payload-types'
@@ -85,67 +85,37 @@ type HoverListRowProps = {
   onFocus: (e: React.FocusEvent<HTMLAnchorElement>) => void
 }
 
+const hoverListRowInnerVariants = cva('flex flex-row justify-between py-4 px-4', {
+  variants: {
+    active: {
+      false: 'bg-background text-foreground',
+      true: 'bg-foreground text-background',
+    },
+  },
+  defaultVariants: {
+    active: false,
+  },
+})
+
 function HoverListRow({ item, isActive, onPointerEnter, onFocus }: HoverListRowProps) {
   const { href, title, subtitle, ariaLabel: ariaLabelOverride } = item
 
   const ariaLabel = ariaLabelOverride ?? (subtitle ? `${title}, ${subtitle}` : title)
 
   return (
-    <>
-      {/* We don't technically need to have 2 copies of the same component anymore, we could just do one that changes style, but this makes it easier to animate with clip path which was originally the plan, even though it doesn't look as good as I thought so its mostly scrapped, but might come back. Its a bit too verbose this way. */}
-      <Link
-        href={href}
-        aria-label={ariaLabel}
-        onPointerEnter={onPointerEnter}
-        onFocus={onFocus}
-        data-active={isActive || undefined}
-        className="group relative block overflow-hidden border-t-1 border-foreground last-of-type:border-b-1"
-      >
-        <HoverListRowInner title={title} subtitle={subtitle} variant="light" />
-        <div
-          aria-hidden
-          className="absolute inset-0 grid [clip-path:inset(0_0_100%_0)] transition-[clip-path] duration-0 ease-[cubic-bezier(0.33,1,0.68,1)] group-data-[active]:[clip-path:inset(0_0_0_0)]"
-        >
-          <HoverListRowInner title={title} subtitle={subtitle} variant="dark" />
-        </div>
-      </Link>
-    </>
-  )
-}
-
-const hoverListRowInnerVariants = cva('py-4 px-4', {
-  variants: {
-    variant: {
-      light: 'bg-background text-foreground',
-      dark: 'bg-foreground text-background',
-    },
-  },
-  defaultVariants: {
-    variant: 'light',
-  },
-})
-
-type HoverListRowInnerProps = VariantProps<typeof hoverListRowInnerVariants> & {
-  title: string
-  subtitle?: string | null
-  className?: string
-}
-
-function HoverListRowInner({ title, subtitle, variant, className }: HoverListRowInnerProps) {
-  const isDark = variant === 'dark'
-
-  return (
-    <div
-      aria-hidden={isDark}
-      className={cn(
-        'flex flex-row justify-between',
-        hoverListRowInnerVariants({ variant }),
-        className,
-      )}
+    <Link
+      href={href}
+      aria-label={ariaLabel}
+      onPointerEnter={onPointerEnter}
+      onFocus={onFocus}
+      data-active={isActive || undefined}
+      className="block border-t-1 border-foreground last-of-type:border-b-1"
     >
-      <h3 className="type-h3 font-medium">{title}</h3>
-      {subtitle && <span className="type-h3 font-normal">{subtitle}</span>}
-    </div>
+      <div className={hoverListRowInnerVariants({ active: isActive })}>
+        <h3 className="type-h3 font-medium">{title}</h3>
+        {subtitle && <span className="type-h3 font-normal">{subtitle}</span>}
+      </div>
+    </Link>
   )
 }
 
