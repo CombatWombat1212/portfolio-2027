@@ -44,9 +44,9 @@ const WorkHighlightRow: React.FC<{ item: Work }> = ({ item }) => {
           </div>
         )}
 
-        {description && <p className="mt-9.5 max-w-[38ch]">{description}</p>}
+        {description && <p className="mt-9 max-w-[38ch]">{description}</p>}
 
-        <div className="flex flex-wrap gap-7 mt-12">
+        <div className="flex flex-wrap gap-7 mt-13">
           <CMSLink href={`/work/${slug}`}>Case Study</CMSLink>
           {liveUrl && <CMSLink {...liveUrl}>Live Site</CMSLink>}
         </div>
