@@ -54,6 +54,7 @@ const WorkHighlightRow: React.FC<{ item: Work }> = ({ item }) => {
 
       {media && (
         <BrutalistShadow offset="1.375rem" className="col-span-2">
+          {/* TODO: This wasn't supposed to be a link, but it might benefit from being one? but it might also be confusing. If you are going to treat it as a link then you should add the nicer looking outline on keyboard focus that the brutalist button and WorkRestList have. */}
           <Link href={`/work/${slug}`} className="block">
             <Media
               resource={media}
