@@ -35,7 +35,7 @@ const WorkHighlightRow: React.FC<{ item: Work }> = ({ item }) => {
         <h3 className="type-h3">{title}</h3>
 
         {hasTags && (
-          <div aria-label="Tags" className="flex flex-row gap-2.5 mt-3.75">
+          <div aria-label="Tags" className="flex flex-row gap-2.5 mt-4.5">
             {tags.map((tag, i) => (
               <Badge key={`${tag}-${i}`} className="" variant={'default'}>
                 {tag}

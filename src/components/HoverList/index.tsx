@@ -1,10 +1,13 @@
 'use client'
 
+// TODO: You can always return to adding spring tuning to the motion of the preview following the cursor. You can create a popover utility to tune it live, but honestly right now I kinda like that its as stock as possible, kinda fits the vibe of the site, I like how static it feels.
+
 import { cva } from 'class-variance-authority'
 import Link from 'next/link'
-import React, { useState } from 'react'
+import { useMotionValue, type MotionStyle } from 'motion/react'
+import React, { useRef, useState } from 'react'
 import type { Media as MediaType } from '@/payload-types'
-import { BrutalistShadow } from '@/components/BrutalistShadow'
+import { MotionBrutalistShadow } from '@/components/BrutalistShadow/index.client'
 import { Media } from '@/components/Media'
 import { cmsObjectNotNull } from '@/utilities/cmsObjectNotNull'
 import { cn } from '@/utilities/ui'
@@ -30,20 +33,37 @@ type ActiveRow = {
 }
 
 export function HoverList({ items, ariaLabel, className }: HoverListProps) {
+  const listRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState<ActiveRow | null>(null)
 
-  function activateRow(item: HoverListItem, row: HTMLElement) {
+  const x = useMotionValue(0)
+
+  function activateRow(item: HoverListItem, row: HTMLElement, targetX: number) {
     const centerY = row.offsetTop + row.offsetHeight / 2
+    x.set(targetX)
+
     setActive({ item, centerY })
+  }
+
+  function pointerX(clientX: number) {
+    const list = listRef.current
+    return list ? clientX - list.getBoundingClientRect().left : 0
   }
 
   function handleRowPointerEnter(item: HoverListItem, e: React.PointerEvent<HTMLAnchorElement>) {
     if (e.pointerType === 'touch') return
-    activateRow(item, e.currentTarget)
+    activateRow(item, e.currentTarget, pointerX(e.clientX))
   }
 
+  // Keyboard: treat it as a cursor in the middle of the row
   function handleRowFocus(item: HoverListItem, e: React.FocusEvent<HTMLAnchorElement>) {
-    activateRow(item, e.currentTarget)
+    const row = e.currentTarget
+    activateRow(item, row, row.offsetLeft + row.offsetWidth / 2)
+  }
+
+  function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    if (e.pointerType === 'touch') return
+    x.set(pointerX(e.clientX))
   }
 
   function handlePointerLeave(e: React.PointerEvent<HTMLDivElement>) {
@@ -58,7 +78,9 @@ export function HoverList({ items, ariaLabel, className }: HoverListProps) {
 
   return (
     <div
+      ref={listRef}
       aria-label={ariaLabel}
+      onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       onBlur={handleBlur}
       className={cn('relative flex flex-col', className)}
@@ -73,8 +95,7 @@ export function HoverList({ items, ariaLabel, className }: HoverListProps) {
         />
       ))}
 
-      {active && <HoverListPreview image={active.item.image} style={{ top: active.centerY }} />}
-      
+      {active && <HoverListPreview image={active.item.image} style={{ top: active.centerY, x }} />}
     </div>
   )
 }
@@ -126,18 +147,18 @@ function HoverListRow({ item, isActive, onPointerEnter, onFocus }: HoverListRowP
 
 type HoverListPreviewProps = {
   image: HoverListItem['image']
-  style?: React.CSSProperties
+  style?: MotionStyle
 }
 
 function HoverListPreview({ image, style }: HoverListPreviewProps) {
   if (!cmsObjectNotNull(image)) return null
 
   return (
-    <BrutalistShadow
+    <MotionBrutalistShadow
       aria-hidden
       offset="0.4rem"
       stroke="0.125rem"
-      className="pointer-events-none absolute left-1/2 z-20 w-108 -translate-x-1/2 -translate-y-1/2"
+      className="pointer-events-none absolute left-0 z-20 w-108 -translate-x-1/2 -translate-y-1/2"
       style={style}
     >
       <Media
@@ -148,6 +169,6 @@ function HoverListPreview({ image, style }: HoverListPreviewProps) {
         imgClassName="size-full object-cover"
         videoClassName="size-full object-cover"
       />
-    </BrutalistShadow>
+    </MotionBrutalistShadow>
   )
 }
