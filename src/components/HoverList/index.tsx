@@ -2,7 +2,7 @@
 
 // TODO: Revisit and test once videos are in.
 
-// TODO: You can reimpliment y axis animation if you want using this guide ../../../docs/hover-list-animation.md but the reason why i went without it is because I think not having it gives more harmony and intention to their being no transition to the row itself, and the rapid feel of the movement feels more brutalist and matches the vibe much better in my optionin. That being said, having the animation, but having it be it be very linear and block in its movement was its own kinda brutalist vibe, felt a little mechanical. It was neat too. So we can revisit this and see which is best.
+// TODO: You can reimpliment y axis animation if you want using this guide ../../../docs/hover-list-animation.md, or _index.tsx in this folder, but the reason why i went without it is because I think not having it gives more harmony and intention to their being no transition to the row itself, and the rapid feel of the movement feels more brutalist and matches the vibe much better in my optionin. That being said, having the animation, but having it be it be very linear and block in its movement was its own kinda brutalist vibe, felt a little mechanical. It was neat too. So we can revisit this and see which is best.
 
 // TODO: You can always return to adding spring tuning to the motion of the preview following the cursor. You can create a popover utility to tune it live, but honestly right now I kinda like that its as stock as possible, kinda fits the vibe of the site, I like how static it feels.
 

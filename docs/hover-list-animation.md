@@ -1,73 +1,37 @@
-# HoverList preview: re-adding row-change animation
+# HoverList preview: row-change animation
 
-`src/components/HoverList/index.tsx` currently has **no** row-change animation: when you move to another row, the preview jumps straight there and shows the new image instantly. This guide covers what we tried, what worked, and how to bring it back without reintroducing the bugs we hit.
+`src/components/HoverList/index.tsx` ships with **no** row-change animation: the preview jumps straight to the new row and swaps its image instantly. That's a deliberate choice (see the TODO at the top of the file).
 
-## Current setup (the baseline to build on)
+The steps below add two motions, both quick and linear:
 
-- **x (cursor follow)** is a Motion value (`useMotionValue`) set 1:1 from `pointermove`. It updates outside React, so moving the cursor never re-renders. There's no spring because the stock 1:1 feel suits the site.
-- **The row position** is plain `style={{ top: active.centerY }}` from React state, *not* a Motion value. This is deliberate (see "The flash" below).
-- **The images** are all mounted at once, stacked at the same spot, and the active one gets `z-10`. They're never `invisible` / `display: none`, because browsers stop updating hidden videos and show a stale frame when they're revealed.
-- **The edge gap fix:** each image slot is `-inset-[2px]` so it bleeds under the frame stroke. Without it, a 1px row at the bottom edge showed the frame's white background. (`contentClassName="bg-foreground"` on the frame also fixes the gap, but makes the stroke look uneven.)
+- **Frame travel:** the preview frame slides to the new row instead of jumping.
+- **Image slide:** the images move like a filmstrip. Moving down, the old image slides up and out while the new one comes in from below. Jumping several rows scrolls past the images in between.
 
-## Preferences
+Both were tried and work well. These are the exact edits.
 
-- **Easing: linear.** A fast, linear, "blocky" move fits the brutalist look better than ease-out curves or springs. Use `ease: 'linear'`.
-- **Two constants at the top of the file**, in CAPITAL_CASE, one per motion so each can be tuned on its own:
+## 1. Imports
 
-  ```ts
-  import type { Transition } from 'motion/react'
-
-  const PREVIEW_Y_TRANSITION: Transition = { duration: 0.15, ease: 'linear' }
-  const PREVIEW_SLIDE_TRANSITION: Transition = { duration: 0.15, ease: 'linear' }
-  ```
-
-  Durations tried: 0.15–0.3s (0.15 was the last one in use). A `duration` of `0` turns a motion off but keeps the wiring in place.
-- **Values used in one place only** (e.g. the divider width) stay local to their component, not at the top of the file.
-
-## 1. The image slide (filmstrip)
-
-Moving down a row, the old image slides up and out while the new one comes in from below; moving up, the reverse. Jumping several rows scrolls past the images in between.
-
-**Do this:** every image animates its own `y` relative to the *active* image. The active one sits at exactly 0.
-
-```tsx
-// in HoverListPreview
-const dividerWidth = 0.125 // rem: black line between images, the clip box's background shows through
-
-// n image-heights (plus dividers) away from the active image. Keep the same calc() shape everywhere so Motion can interpolate
-const stripOffset = (n: number) => `calc(${n * 100}% + ${n * dividerWidth}rem)`
-
-<div className="relative aspect-[5/3.5] overflow-hidden bg-foreground">
-  {items.map((item, index) => (
-    <motion.div
-      key={item.id}
-      initial={false} // already on the right image when the preview appears
-      animate={{ y: stripOffset(index - activeIndex) }}
-      transition={PREVIEW_SLIDE_TRANSITION}
-      className="absolute inset-0"
-    >
-      {/* Media */}
-    </motion.div>
-  ))}
-</div>
+```diff
+- import { useMotionValue, type MotionStyle } from 'motion/react'
+- import React, { useRef, useState } from 'react'
++ import { animate, motion, useMotionValue, type MotionStyle, type Transition } from 'motion/react'
++ import React, { useLayoutEffect, useRef, useState } from 'react'
 ```
 
-**Don't do these (both were tried and dropped):**
+## 2. Transition constants (top of the file, under the imports)
 
-- **`AnimatePresence` enter/exit ("rolodex").** If you change rows mid-slide, the entering and exiting images overlap.
-- **One shared strip `motion.div` that moves.** It works, but the active image never sits on a whole pixel, so it's soft even at rest (see "Sharpness").
+Keep these linear. A `duration` of `0` turns a motion off without removing the wiring.
 
-## 2. The frame travelling between rows (y)
+```ts
+const PREVIEW_Y_TRANSITION: Transition = { duration: 0.15, ease: 'linear' }
+const PREVIEW_SLIDE_TRANSITION: Transition = { duration: 0.15, ease: 'linear' }
+```
 
-**The flash, and why `top` comes from React state:** the first version animated a `y` Motion value set straight from the hover event. Motion applies that on the very next frame, but the image swap goes through React state and lands about a frame later. A frame-by-frame capture showed exactly one bad frame on *every* row change, with the old image already in the new row's position. Putting the position in React state (`top`) put both in the same render and fixed it.
-
-So whatever you add must **not** let the frame move before the content swaps. The recommended approach is **FLIP**:
-
-1. Keep `top: active.centerY` from state, so the frame's final position still lands in the same render as the image swap.
-2. In a `useLayoutEffect` on the active row, offset the frame back to where it was (`y.jump(previousCenterY - centerY)`), then animate that offset to 0:
+## 3. Frame travel (in `HoverList`, under `const x = useMotionValue(0)`)
 
 ```tsx
 const y = useMotionValue(0)
+
 const previousCenterY = useRef<number | null>(null)
 
 useLayoutEffect(() => {
@@ -76,33 +40,100 @@ useLayoutEffect(() => {
     return
   }
   if (previousCenterY.current !== null && previousCenterY.current !== active.centerY) {
-    y.jump(previousCenterY.current - active.centerY)
+    y.jump(previousCenterY.current - active.centerY + y.get())
     animate(y, 0, PREVIEW_Y_TRANSITION)
   }
   previousCenterY.current = active.centerY
 }, [active, y])
-
-// style={{ top: active.centerY, x, y }}
 ```
 
-This should keep position and content in step, but it hasn't been tested. **Verify it with a frame-by-frame capture before keeping it** (see below).
+Then pass `y` to the preview:
 
-## Known downside: sharpness (not fixed)
+```diff
+- style={{ top: active.centerY, x }}
++ style={{ top: active.centerY, x, y }}
+```
 
-Anything that leaves an image at a fractional pixel position makes the browser blend neighbouring pixels, and the image looks soft:
+## 4. Image slide (in `HoverListPreview`)
 
-- **calc offsets:** `calc(i × 100% + i × 0.125rem)` almost never lands on a whole pixel. The per-image approach above keeps the *active* image at exactly 0, which helps a lot, but it's still not perfect.
-- **The preview's height is fractional.** `w-108` with `aspect-[5/3.5]` comes out at about 295.125px.
-- **The frame itself sits on half pixels.** The cursor `x` plus `-translate-x-1/2` / `-translate-y-1/2` often lands on .5px. That softens the outer edges and the image.
-- **Things that don't help:** `will-change: transform`, `translateZ(0)` and `backface-visibility` hacks don't fix this; `will-change` usually makes it worse.
+Add these under the `cmsObjectNotNull` early return:
 
-The likely fix, not yet attempted, is to round `x` and `top` to whole pixels and give the preview whole-pixel dimensions.
+```tsx
+const dividerWidth = 0.125
+const stripOffset = (n: number) => `calc(${n * 100}% + ${n * dividerWidth}rem)`
+```
 
-## Verifying with a frame-by-frame capture
+Make the clip box black (that's the divider line between images while they slide), and make each image slot a `motion.div`:
 
-This is how the flash was confirmed and how its fix was checked. The scripts were deleted afterwards; rebuild them if needed:
+```diff
+- <div className="relative aspect-[5/3.5] overflow-hidden">
++ <div className="relative aspect-[5/3.5] overflow-hidden bg-foreground">
+    {items.map((item, index) => (
+-     <div
+-       key={item.id}
+-       className={cn('absolute -inset-[2px]', index === activeIndex && 'z-10')}
+-     >
++     <motion.div
++       key={item.id}
++       initial={false}
++       animate={{ y: stripOffset(index - activeIndex) }}
++       transition={PREVIEW_SLIDE_TRANSITION}
++       className="absolute -inset-[2px]"
++     >
+        {/* Media unchanged */}
+-     </div>
++     </motion.div>
+    ))}
+  </div>
+```
 
-1. **Drive the page:** Playwright with system Chrome (`chromium.launch({ channel: 'chrome', headless: false })`). Load `/`, hover each row for a full loop to build a reference library of what each row's image looks like, then jump between rows (16–200ms dwell) and sweep up and down.
-2. **Capture frames:** record every painted frame with CDP `Page.startScreencast`. Use `maxWidth`/`maxHeight` and JPEG quality around 70 to keep disk use small (about 50MB per run). Log each hover's timestamp.
-3. **Classify:** in Python with PIL, crop the preview area from each frame and match it against the reference library to work out which image is showing and at which row.
-4. **What to flag:** any frame where the frame is at the new row but shows a different row's image. A frame still showing the old row's image at the old position is just normal latency, not a bug.
+## Background (why it's built this way)
+
+- **`top` stays in React state, and `y` is only an offset on top of it.** An earlier version moved the frame with a Motion value set straight from the hover event. The frame then moved one frame before the image swapped, so on every row change you'd briefly see the previous image in the new row's spot. Here, `top` jumps to the new row in the same render as the image swap. The layout effect then shifts the frame back to where it was and animates that shift to 0, so position and image never get out of step. The `+ y.get()` makes a row change mid-travel continue from wherever the frame currently is.
+- **Each image moves itself, relative to the active one.** One shared strip that moves left the active image on a fractional pixel, so it looked soft even at rest. With per-image offsets, the active image sits at exactly 0.
+- **No enter/exit animation.** An `AnimatePresence` "rolodex" version let the entering and exiting images overlap if you changed rows mid-slide.
+- **`initial={false}`:** when the preview first appears, it's already on the right image, with no slide.
+- **The `-inset-[2px]` bleed stays.** At rest it covers the black clip box, so the edge fix still holds. The divider only shows between images while they slide.
+- **Known downside (not fixed):** while sliding, images pass through fractional pixel positions and can look slightly soft. The frame itself can also sit on half pixels (the cursor `x` plus the `-translate-1/2` centring). Rounding `x`/`top` and giving the preview whole-pixel dimensions is the likely fix; it hasn't been tried.
+
+---
+
+## Separate feature: demo videos
+
+These are temporary hardcoded videos, for judging the preview (with or without the animation) before real videos are in the CMS.
+
+Add under the constants:
+
+```ts
+// TEMP: hardcoded demo videos so the preview can be judged with motion in it. Rows cycle through
+// these instead of their thumbnails. Delete once real videos are in the CMS.
+const DEMO_VIDEOS = [
+  'https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_2MB.mp4',
+  'https://test-videos.co.uk/vids/sintel/mp4/h264/720/Sintel_720_10s_2MB.mp4',
+  'https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_2MB.mp4',
+  'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4',
+]
+```
+
+Inside each image slot, swap the `<Media>` for a video. Keep the original commented out so it's easy to restore:
+
+```tsx
+{/* TEMP: demo video in place of the thumbnail; the original is below */}
+<video
+  src={DEMO_VIDEOS[index % DEMO_VIDEOS.length]}
+  autoPlay
+  loop
+  muted
+  playsInline
+  className="size-full object-cover"
+/>
+{/* {cmsObjectNotNull(item.image) && (
+  <Media ... />
+)} */}
+```
+
+Notes:
+
+- **Why a plain `<video>`:** `<Media>`'s video component only plays files uploaded to `/media/`, so it can't play these external links.
+- **Sintel's black bars:** the Sintel clip has letterbox bars baked into the file. That's the footage, not the layout.
+- **Load size:** every video loads and plays while the preview is open, about 7MB for all four.
