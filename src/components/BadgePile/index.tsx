@@ -6,6 +6,8 @@ import { useEffect, useRef } from 'react'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/utilities/ui'
 
+import { createRectangle } from './utilities'
+
 const FLOOR_THICKNESS = 200
 const WALL_THICKNESS = 200
 
@@ -27,7 +29,7 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
     const containerWidth = container.clientWidth
     const containerHeight = container.clientHeight
 
-    // Shapes that will be used to define the domain.
+    // Domain shapes (Not a sim domain, but a negative space with walls and floor.)
     const floorRect = {
       x: containerWidth / 2,
       y: containerHeight + FLOOR_THICKNESS / 2,
@@ -76,17 +78,4 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
       ))}
     </div>
   )
-}
-
-type Rect = {
-  x: number
-  y: number
-  width: number
-  height: number
-  options?: Matter.IChamferableBodyDefinition
-}
-
-// Matter.Bodies.rectangle with its arguments labelled
-function createRectangle({ x, y, width, height, options }: Rect) {
-  return Matter.Bodies.rectangle(x, y, width, height, options)
 }
