@@ -32,7 +32,7 @@ https://www.figma.com/design/gPJTaWdV3vY7tFdrfMuBAB/Portfolio-2026?node-id=438-9
 
 ## Type Styles
 
-`h1`–`h6`, `p` (body), and `.type-caption`. Each also has a `.type-<name>` class (`.type-h1` … `.type-h6`, `.type-body`, `.type-caption`) and applies inside `.prose`. Full values are in [TYPESCALE.md#styles](reference/TYPESCALE.md#styles).
+`h1`–`h6`, `p` (body), `.type-caption`, and `.type-focus` (class only). Each also has a `.type-<name>` class (`.type-h1` … `.type-h6`, `.type-body`, `.type-caption`) and applies inside `.prose`. Full values are in [TYPESCALE.md#styles](reference/TYPESCALE.md#styles).
 
 ## Rules
 

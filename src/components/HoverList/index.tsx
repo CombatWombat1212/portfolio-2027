@@ -1,3 +1,5 @@
+// Version With Light Animation, its not bad either but a different vibe
+
 'use client'
 
 // TODO: Revisit and test once videos are in.
@@ -10,13 +12,16 @@
 
 import { cva } from 'class-variance-authority'
 import Link from 'next/link'
-import { useMotionValue, type MotionStyle } from 'motion/react'
-import React, { useRef, useState } from 'react'
+import { animate, motion, useMotionValue, type MotionStyle, type Transition } from 'motion/react'
+import React, { useLayoutEffect, useRef, useState } from 'react'
 import type { Media as MediaType } from '@/payload-types'
 import { MotionBrutalistShadow } from '@/components/BrutalistShadow/index.client'
 import { Media } from '@/components/Media'
 import { cmsObjectNotNull } from '@/utilities/cmsObjectNotNull'
 import { cn } from '@/utilities/ui'
+
+const PREVIEW_Y_TRANSITION: Transition = { duration: 0.15, ease: 'linear' }
+const PREVIEW_SLIDE_TRANSITION: Transition = { duration: 0.15, ease: 'linear' }
 
 export type HoverListItem = {
   id: string
@@ -42,9 +47,25 @@ export function HoverList({ items, ariaLabel, className }: HoverListProps) {
   const listRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState<ActiveRow | null>(null)
 
-  // x follows the cursor outside React (no re-render per move). The row position (top) comes from `active` instead, so it lands in the same render as the video swap; as a motion value it moved a frame early and briefly showed the previous row's video in the new spot
+  // x follows the cursor outside React (no re-render per move). The row position (top) comes from `active`, so it lands in the same render as the video swap; as a motion value set on hover it moved a frame early and briefly showed the previous row's video in the new spot.
+  // y is only a travel offset on top of that: after the render, the layout effect offsets the frame back to where it was and animates the offset to 0
 
   const x = useMotionValue(0)
+  const y = useMotionValue(0)
+
+  const previousCenterY = useRef<number | null>(null)
+
+  useLayoutEffect(() => {
+    if (!active) {
+      previousCenterY.current = null
+      return
+    }
+    if (previousCenterY.current !== null && previousCenterY.current !== active.centerY) {
+      y.jump(previousCenterY.current - active.centerY + y.get())
+      animate(y, 0, PREVIEW_Y_TRANSITION)
+    }
+    previousCenterY.current = active.centerY
+  }, [active, y])
 
   function activateRow(item: HoverListItem, row: HTMLElement, targetX: number) {
     const centerY = row.offsetTop + row.offsetHeight / 2
@@ -107,7 +128,7 @@ export function HoverList({ items, ariaLabel, className }: HoverListProps) {
         <HoverListPreview
           items={items}
           activeIndex={items.indexOf(active.item)}
-          style={{ top: active.centerY, x }}
+          style={{ top: active.centerY, x, y }}
         />
       )}
     </div>
@@ -168,6 +189,9 @@ type HoverListPreviewProps = {
 function HoverListPreview({ items, activeIndex, style }: HoverListPreviewProps) {
   if (!cmsObjectNotNull(items[activeIndex]?.image)) return null
 
+  const dividerWidth = 0.125
+  const stripOffset = (n: number) => `calc(${n * 100}% + ${n * dividerWidth}rem)`
+
   return (
     <MotionBrutalistShadow
       aria-hidden
@@ -177,11 +201,14 @@ function HoverListPreview({ items, activeIndex, style }: HoverListPreviewProps) 
       // contentClassName="bg-foreground" //Fixes gap below videos/images but makes the stroke uneven, so I added inset to the video to fix instead, see below.
       style={style}
     >
-      <div className="relative aspect-[5/3.5] overflow-hidden">
+      <div className="relative aspect-[5/3.5] overflow-hidden bg-foreground">
         {items.map((item, index) => (
-          <div
+          <motion.div
             key={item.id}
-            className={cn('absolute -inset-[2px]', index === activeIndex && 'z-10')}
+            initial={false}
+            animate={{ y: stripOffset(index - activeIndex) }}
+            transition={PREVIEW_SLIDE_TRANSITION}
+            className="absolute -inset-[2px]"
           >
             {cmsObjectNotNull(item.image) && (
               <Media
@@ -193,7 +220,7 @@ function HoverListPreview({ items, activeIndex, style }: HoverListPreviewProps) 
                 videoClassName="size-full object-cover"
               />
             )}
-          </div>
+          </motion.div>
         ))}
       </div>
     </MotionBrutalistShadow>

@@ -27,13 +27,13 @@ export const WorkListBlock: React.FC<WorkListBlockProps> = ({
   return (
     <>
       <SectionBlockWrapper id={id} innerClassName="flex flex-col">
-        {sectionTitle && <SectionBlockTitle>{sectionTitle}</SectionBlockTitle>}
+        {sectionTitle && <SectionBlockTitle border={false}>{sectionTitle}</SectionBlockTitle>}
         {hasWorkHighlighted && <WorkHighlightList items={workHighlighted} />}
       </SectionBlockWrapper>
 
       <SectionBlockWrapper
         innerClassName="flex flex-col"
-        sectionClassName="overflow-hidden pb-32 -mb-32 pt-36"
+        sectionClassName="overflow-hidden pb-32 -mb-32 pt-32 -mt-32"
       >
         {hasWorkRest && <WorkRestList items={workRest} />}
       </SectionBlockWrapper>

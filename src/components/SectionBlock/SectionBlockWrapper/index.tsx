@@ -15,9 +15,10 @@ export function SectionBlockWrapper({
   innerClassName,
   children,
 }: SectionBlockWrapperProps) {
+  // TODO: Tune the spacing between sections and how its defined. Especially related to the hero, and work underneath. Just because that should look extra nice.
   return (
-    <section id={id ?? undefined} className={cn('my-16', sectionClassName)}>
-      <div className={cn('container', innerClassName)}>{children}</div>
+    <section id={id ?? undefined} className={sectionClassName}>
+      <div className={cn('container my-24', innerClassName)}>{children}</div>
     </section>
   )
 }

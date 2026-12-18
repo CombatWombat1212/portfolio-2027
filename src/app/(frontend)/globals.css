@@ -111,6 +111,16 @@
     letter-spacing: -3%;
   }
 
+  .type-focus {
+    font-family: var(--font-secondary);
+    font-size: 1.4375rem;
+    /* font-size: clamp(1.4375rem, 1.4375rem + ((100vw - 20rem) / 44) * 0, 1.4375rem); */
+    font-style: normal;
+    font-weight: 400;
+    line-height: 100%;
+    letter-spacing: -5%;
+  }
+
   .type-caption {
     font-family: var(--font-secondary);
     font-size: 0.875rem;

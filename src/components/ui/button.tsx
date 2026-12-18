@@ -41,6 +41,7 @@ const buttonStyles = {
     default: { content: 'p-[0.4rem_1.25rem_0.4rem_1.25rem] min-w-28 has-[>svg]:px-3' },
     md: { content: 'rounded-md px-3 has-[>svg]:px-2.5' },
     lg: { content: 'rounded-md px-8 has-[>svg]:px-4' },
+    icon: { content: 'w-14 h-14' },
   },
 } satisfies {
   base: ButtonParts
