@@ -109,7 +109,11 @@ function HoverListRow({ item, isActive, onPointerEnter, onFocus }: HoverListRowP
       onPointerEnter={onPointerEnter}
       onFocus={onFocus}
       data-active={isActive || undefined}
-      className="block border-t-1 border-foreground last-of-type:border-b-1"
+      className={cn(
+        'block border-t-1 border-foreground last-of-type:border-b-1',
+        'outline-none outline-foreground outline-offset-[0.125rem] focus-visible:outline-solid focus-visible:outline-[0.125rem]',
+        'relative focus-visible:z-10',
+      )}
     >
       <div className={hoverListRowInnerVariants({ active: isActive })}>
         <h3 className="type-h3 font-medium">{title}</h3>
