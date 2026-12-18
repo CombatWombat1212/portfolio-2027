@@ -1,19 +1,24 @@
-// // Version With Light Animation, its not bad either but a different vibe
+// // Version Without Animation, swapped out for the light animation version
 
 // 'use client'
 
+// // TODO: Revisit and test once videos are in.
+
+// // TODO: You can reimpliment y axis animation if you want using this guide ../../../docs/hover-list-animation.md, or _index.tsx in this folder, but the reason why i went without it is because I think not having it gives more harmony and intention to their being no transition to the row itself, and the rapid feel of the movement feels more brutalist and matches the vibe much better in my optionin. That being said, having the animation, but having it be it be very linear and block in its movement was its own kinda brutalist vibe, felt a little mechanical. It was neat too. So we can revisit this and see which is best.
+
+// // TODO: You can always return to adding spring tuning to the motion of the preview following the cursor. You can create a popover utility to tune it live, but honestly right now I kinda like that its as stock as possible, kinda fits the vibe of the site, I like how static it feels.
+
+// // TODO: You could also go back to the version before you added the motion to follow the cursor, there's a lot of directions this could go but I like what you've got.
+
 // import { cva } from 'class-variance-authority'
 // import Link from 'next/link'
-// import { animate, motion, useMotionValue, type MotionStyle, type Transition } from 'motion/react'
-// import React, { useLayoutEffect, useRef, useState } from 'react'
+// import { useMotionValue, type MotionStyle } from 'motion/react'
+// import React, { useRef, useState } from 'react'
 // import type { Media as MediaType } from '@/payload-types'
 // import { MotionBrutalistShadow } from '@/components/BrutalistShadow/index.client'
 // import { Media } from '@/components/Media'
 // import { cmsObjectNotNull } from '@/utilities/cmsObjectNotNull'
 // import { cn } from '@/utilities/ui'
-
-// const PREVIEW_Y_TRANSITION: Transition = { duration: 0.15, ease: 'linear' }
-// const PREVIEW_SLIDE_TRANSITION: Transition = { duration: 0.15, ease: 'linear' }
 
 // export type HoverListItem = {
 //   id: string
@@ -39,25 +44,9 @@
 //   const listRef = useRef<HTMLDivElement>(null)
 //   const [active, setActive] = useState<ActiveRow | null>(null)
 
-//   // x follows the cursor outside React (no re-render per move). The row position (top) comes from `active`, so it lands in the same render as the video swap; as a motion value set on hover it moved a frame early and briefly showed the previous row's video in the new spot.
-//   // y is only a travel offset on top of that: after the render, the layout effect offsets the frame back to where it was and animates the offset to 0
+//   // x follows the cursor outside React (no re-render per move). The row position (top) comes from `active` instead, so it lands in the same render as the video swap; as a motion value it moved a frame early and briefly showed the previous row's video in the new spot
 
 //   const x = useMotionValue(0)
-//   const y = useMotionValue(0)
-
-//   const previousCenterY = useRef<number | null>(null)
-
-//   useLayoutEffect(() => {
-//     if (!active) {
-//       previousCenterY.current = null
-//       return
-//     }
-//     if (previousCenterY.current !== null && previousCenterY.current !== active.centerY) {
-//       y.jump(previousCenterY.current - active.centerY + y.get())
-//       animate(y, 0, PREVIEW_Y_TRANSITION)
-//     }
-//     previousCenterY.current = active.centerY
-//   }, [active, y])
 
 //   function activateRow(item: HoverListItem, row: HTMLElement, targetX: number) {
 //     const centerY = row.offsetTop + row.offsetHeight / 2
@@ -120,7 +109,7 @@
 //         <HoverListPreview
 //           items={items}
 //           activeIndex={items.indexOf(active.item)}
-//           style={{ top: active.centerY, x, y }}
+//           style={{ top: active.centerY, x }}
 //         />
 //       )}
 //     </div>
@@ -181,9 +170,6 @@
 // function HoverListPreview({ items, activeIndex, style }: HoverListPreviewProps) {
 //   if (!cmsObjectNotNull(items[activeIndex]?.image)) return null
 
-//   const dividerWidth = 0.125
-//   const stripOffset = (n: number) => `calc(${n * 100}% + ${n * dividerWidth}rem)`
-
 //   return (
 //     <MotionBrutalistShadow
 //       aria-hidden
@@ -193,14 +179,11 @@
 //       // contentClassName="bg-foreground" //Fixes gap below videos/images but makes the stroke uneven, so I added inset to the video to fix instead, see below.
 //       style={style}
 //     >
-//       <div className="relative aspect-[5/3.5] overflow-hidden bg-foreground">
+//       <div className="relative aspect-[5/3.5] overflow-hidden">
 //         {items.map((item, index) => (
-//           <motion.div
+//           <div
 //             key={item.id}
-//             initial={false}
-//             animate={{ y: stripOffset(index - activeIndex) }}
-//             transition={PREVIEW_SLIDE_TRANSITION}
-//             className="absolute -inset-[2px]"
+//             className={cn('absolute -inset-[2px]', index === activeIndex && 'z-10')}
 //           >
 //             {cmsObjectNotNull(item.image) && (
 //               <Media
@@ -212,7 +195,7 @@
 //                 videoClassName="size-full object-cover"
 //               />
 //             )}
-//           </motion.div>
+//           </div>
 //         ))}
 //       </div>
 //     </MotionBrutalistShadow>
