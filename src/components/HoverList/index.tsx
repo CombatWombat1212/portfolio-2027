@@ -1,7 +1,11 @@
 'use client'
 
 // TODO: Revisit and test once videos are in.
+
+// TODO: You can reimpliment y axis animation if you want using this guide ../../../docs/hover-list-animation.md but the reason why i went without it is because I think not having it gives more harmony and intention to their being no transition to the row itself, and the rapid feel of the movement feels more brutalist and matches the vibe much better in my optionin. That being said, having the animation, but having it be it be very linear and block in its movement was its own kinda brutalist vibe, felt a little mechanical. It was neat too. So we can revisit this and see which is best.
+
 // TODO: You can always return to adding spring tuning to the motion of the preview following the cursor. You can create a popover utility to tune it live, but honestly right now I kinda like that its as stock as possible, kinda fits the vibe of the site, I like how static it feels.
+
 // TODO: You could also go back to the version before you added the motion to follow the cursor, there's a lot of directions this could go but I like what you've got.
 
 import { cva } from 'class-variance-authority'
@@ -37,6 +41,8 @@ type ActiveRow = {
 export function HoverList({ items, ariaLabel, className }: HoverListProps) {
   const listRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState<ActiveRow | null>(null)
+
+  // x follows the cursor outside React (no re-render per move). The row position (top) comes from `active` instead, so it lands in the same render as the video swap; as a motion value it moved a frame early and briefly showed the previous row's video in the new spot
 
   const x = useMotionValue(0)
 
@@ -97,7 +103,13 @@ export function HoverList({ items, ariaLabel, className }: HoverListProps) {
         />
       ))}
 
-      {active && <HoverListPreview image={active.item.image} style={{ top: active.centerY, x }} />}
+      {active && (
+        <HoverListPreview
+          items={items}
+          activeIndex={items.indexOf(active.item)}
+          style={{ top: active.centerY, x }}
+        />
+      )}
     </div>
   )
 }
@@ -148,12 +160,13 @@ function HoverListRow({ item, isActive, onPointerEnter, onFocus }: HoverListRowP
 }
 
 type HoverListPreviewProps = {
-  image: HoverListItem['image']
+  items: HoverListItem[]
+  activeIndex: number
   style?: MotionStyle
 }
 
-function HoverListPreview({ image, style }: HoverListPreviewProps) {
-  if (!cmsObjectNotNull(image)) return null
+function HoverListPreview({ items, activeIndex, style }: HoverListPreviewProps) {
+  if (!cmsObjectNotNull(items[activeIndex]?.image)) return null
 
   return (
     <MotionBrutalistShadow
@@ -161,16 +174,28 @@ function HoverListPreview({ image, style }: HoverListPreviewProps) {
       offset="0.4rem"
       stroke="0.125rem"
       className="pointer-events-none absolute left-0 z-20 w-108 -translate-x-1/2 -translate-y-1/2"
+      // contentClassName="bg-foreground" //Fixes gap below videos/images but makes the stroke uneven, so I added inset to the video to fix instead, see below.
       style={style}
     >
-      <Media
-        resource={image}
-        loading="eager"
-        className="size-full relative aspect-[5/3.5] overflow-hidden"
-        pictureClassName="block size-full"
-        imgClassName="size-full object-cover"
-        videoClassName="size-full object-cover"
-      />
+      <div className="relative aspect-[5/3.5] overflow-hidden">
+        {items.map((item, index) => (
+          <div
+            key={item.id}
+            className={cn('absolute -inset-[2px]', index === activeIndex && 'z-10')}
+          >
+            {cmsObjectNotNull(item.image) && (
+              <Media
+                resource={item.image}
+                loading="eager"
+                className="size-full"
+                pictureClassName="block size-full"
+                imgClassName="size-full object-cover"
+                videoClassName="size-full object-cover"
+              />
+            )}
+          </div>
+        ))}
+      </div>
     </MotionBrutalistShadow>
   )
 }
