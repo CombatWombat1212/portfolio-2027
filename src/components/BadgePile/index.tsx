@@ -1,7 +1,7 @@
 'use client'
 
 import Matter from 'matter-js'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/utilities/ui'
@@ -17,7 +17,6 @@ export type BadgePileProps = {
 
 export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
   const containerRef = useRef<HTMLDivElement>(null)
-  const [debugShapes, setDebugShapes] = useState<DebugShape[]>([])
 
   useEffect(() => {
     const container = containerRef.current
@@ -27,8 +26,6 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
 
     const containerWidth = container.clientWidth
     const containerHeight = container.clientHeight
-
-
 
     // Shapes that will be used to define the domain.
     const floorRect = {
@@ -61,13 +58,6 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
 
     Matter.Composite.add(engine.world, [floor, leftWall, rightWall])
 
-    // TEMP
-    setDebugShapes([
-      { name: 'floor', rect: floorRect, className: 'bg-red-500/10' },
-      { name: 'left-wall', rect: leftWallRect, className: 'bg-blue-500/10' },
-      { name: 'right-wall', rect: rightWallRect, className: 'bg-blue-500/10' },
-    ])
-
     return () => {
       Matter.Engine.clear(engine)
     }
@@ -77,26 +67,12 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
     <div
       ref={containerRef}
       aria-label={ariaLabel}
-      className={cn('relative h-90 content-start flex flex-wrap gap-4 py-8', className)}
+      className={cn('h-90 content-start flex flex-wrap gap-4 py-8', className)}
     >
       {items.map((item, i) => (
         <Badge key={`${item}-${i}`} variant="focus">
           {item}
         </Badge>
-      ))}
-
-      {debugShapes.map(({ name, rect, className }) => (
-        <div
-          key={name}
-          aria-hidden
-          className={cn('pointer-events-none absolute', className)}
-          style={{
-            left: rect.x - rect.width / 2,
-            top: rect.y - rect.height / 2,
-            width: rect.width,
-            height: rect.height,
-          }}
-        />
       ))}
     </div>
   )
@@ -108,12 +84,6 @@ type Rect = {
   width: number
   height: number
   options?: Matter.IChamferableBodyDefinition
-}
-
-type DebugShape = {
-  name: string
-  rect: Rect
-  className: string
 }
 
 // Matter.Bodies.rectangle with its arguments labelled
