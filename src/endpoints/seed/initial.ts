@@ -157,10 +157,10 @@ export const seedInitial = async (payload: Payload): Promise<void> => {
         slug: w.slug,
         description: w.description,
         liveUrl: { type: 'custom', url: w.url, newTab: true },
-        industry: [tag[w.industry]],
+        industry: tag[w.industry],
         tags: w.tags.map((t) => tag[t]),
         layout: [{ blockType: 'workContentBlock' }],
-        meta: { image: randomPlaceholder() },
+        thumbnail: randomPlaceholder(),
       },
     })
     workIds.push(doc.id)

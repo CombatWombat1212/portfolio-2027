@@ -15,6 +15,7 @@ const collections: CollectionSlug[] = [
   'media',
   'pages',
   'work',
+  'tags',
   'forms',
   'form-submissions',
   // 'search',
@@ -139,6 +140,13 @@ export const seed = async ({
     ),
   ])
 
+  payload.logger.info(`— Seeding industry tag...`)
+
+  const industryTag = await payload.create({
+    collection: 'tags',
+    data: { title: 'Technology' },
+  })
+
   payload.logger.info(`— Seeding work...`)
 
   // Do not create work with `Promise.all` because we want the work to be created in order
@@ -149,7 +157,7 @@ export const seed = async ({
     context: {
       disableRevalidate: true,
     },
-    data: work1({ heroImage: image1Doc, blockImage: image2Doc, author: demoAuthor }),
+    data: work1({ heroImage: image1Doc, blockImage: image2Doc, author: demoAuthor, industry: industryTag }),
   })
 
   const work2Doc = await payload.create({
@@ -158,7 +166,7 @@ export const seed = async ({
     context: {
       disableRevalidate: true,
     },
-    data: work2({ heroImage: image2Doc, blockImage: image3Doc, author: demoAuthor }),
+    data: work2({ heroImage: image2Doc, blockImage: image3Doc, author: demoAuthor, industry: industryTag }),
   })
 
   const work3Doc = await payload.create({
@@ -167,7 +175,7 @@ export const seed = async ({
     context: {
       disableRevalidate: true,
     },
-    data: work3({ heroImage: image3Doc, blockImage: image1Doc, author: demoAuthor }),
+    data: work3({ heroImage: image3Doc, blockImage: image1Doc, author: demoAuthor, industry: industryTag }),
   })
 
   // update each work with related work

@@ -1,4 +1,5 @@
 import { Button, type ButtonProps } from '@/components/ui/button'
+import { cmsObjectNotNull } from '@/utilities/cmsObjectNotNull'
 import { cn } from '@/utilities/ui'
 import Link from 'next/link'
 import React from 'react'
@@ -9,6 +10,7 @@ type CMSLinkType = {
   appearance?: 'inline' | ButtonProps['variant']
   children?: React.ReactNode
   className?: string
+  href?: string | null
   label?: string | null
   newTab?: boolean | null
   reference?: {
@@ -24,19 +26,20 @@ type CMSLinkType = {
 export const CMSLink: React.FC<CMSLinkType> = (props) => {
   const {
     type,
-    appearance = 'inline',
+    appearance = 'default',
     children,
     className,
+    href: hrefOverride,
     label,
     newTab,
     reference,
     section,
-    size: sizeFromProps,
+    size,
     url,
   } = props
 
   let href =
-    type === 'reference' && typeof reference?.value === 'object' && reference.value.slug
+    type === 'reference' && cmsObjectNotNull(reference?.value) && reference.value.slug
       ? `${reference?.relationTo !== 'pages' ? `/${reference?.relationTo}` : ''}/${
           reference.value.slug === 'home' && reference.relationTo === 'pages'
             ? ''
@@ -48,9 +51,11 @@ export const CMSLink: React.FC<CMSLinkType> = (props) => {
     href += `#${section}`
   }
 
+  if (hrefOverride) href = hrefOverride
+
   if (!href) return null
 
-  const size = appearance === 'link' ? 'clear' : sizeFromProps
+  // const size = appearance === 'link' ? 'clear' : sizeFromProps
   const newTabProps = newTab ? { rel: 'noopener noreferrer', target: '_blank' } : {}
 
   /* Ensure we don't break any styles set by richText */

@@ -3,7 +3,7 @@ import type { Metadata } from 'next/types'
 // Disabled component, code kept for reference in src/components/_CollectionArchive
 // import { CollectionArchive } from '@/components/_CollectionArchive'
 import { PageRange } from '@/components/_PageRange'
-import { Pagination } from '@/components/_Pagination'
+// import { Pagination } from '@/components/_Pagination'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import React from 'react'
@@ -48,11 +48,12 @@ export default async function Page() {
 
       {/* <CollectionArchive work={work.docs} /> */}
 
-      <div className="container">
+      {/* Temporarily disabled */}
+      {/* <div className="container">
         {work.totalPages > 1 && work.page && (
           <Pagination page={work.page} totalPages={work.totalPages} />
         )}
-      </div>
+      </div> */}
     </div>
   )
 }

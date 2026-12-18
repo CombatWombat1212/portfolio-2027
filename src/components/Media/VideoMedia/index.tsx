@@ -1,5 +1,6 @@
 'use client'
 
+import { cmsObjectNotNull } from '@/utilities/cmsObjectNotNull'
 import { cn } from '@/utilities/ui'
 import React, { useEffect, useRef } from 'react'
 
@@ -23,7 +24,7 @@ export const VideoMedia: React.FC<MediaProps> = (props) => {
     }
   }, [])
 
-  if (resource && typeof resource === 'object') {
+  if (cmsObjectNotNull(resource)) {
     const { filename } = resource
 
     return (

@@ -30,13 +30,17 @@ export const Work: CollectionConfig<'work'> = {
     read: authenticatedOrPublished,
     update: authenticated,
   },
-  // This config controls what's populated by default when a work is referenced
-  // https://payloadcms.com/docs/queries/select#defaultpopulate-collection-config-property
-  // Type safe if the collection slug generic is passed to `CollectionConfig` - `CollectionConfig<'work'>
+
   defaultPopulate: {
     title: true,
     description: true,
+    thumbnail: true,
     slug: true,
+    liveUrl: true,
+    industry: true,
+    tags: true,
+    role: true,
+    tools: true,
     meta: {
       image: true,
       description: true,
@@ -69,6 +73,15 @@ export const Work: CollectionConfig<'work'> = {
     {
       name: 'description',
       type: 'textarea',
+    },
+    {
+      name: 'thumbnail',
+      type: 'upload',
+      relationTo: 'media',
+      required: true,
+      filterOptions: {
+        or: [{ mimeType: { contains: 'image' } }, { mimeType: { contains: 'video' } }],
+      },
     },
     link({
       disableLabel: true,
@@ -122,8 +135,8 @@ export const Work: CollectionConfig<'work'> = {
               admin: {
                 position: 'sidebar',
               },
-              hasMany: true,
               relationTo: 'tags',
+              required: true,
             },
             {
               name: 'tags',

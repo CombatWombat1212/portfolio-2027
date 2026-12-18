@@ -4,9 +4,10 @@ import React from 'react'
 
 import type { InlineImageBlock as InlineImageBlockProps } from '@/payload-types'
 
+import { cmsObjectNotNull } from '@/utilities/cmsObjectNotNull'
 import { cn } from '@/utilities/ui'
 
-import { ImageFrame } from './ImageFrame'
+import { ImageHoverCycle } from './ImageHoverCycle'
 import { useImageCycle } from './utilities/useImageCycle'
 
 const config = {
@@ -20,7 +21,7 @@ const config = {
 }
 
 export const InlineImageBlock: React.FC<InlineImageBlockProps> = ({ caption, image }) => {
-  const images = (image ?? []).filter((img) => typeof img === 'object' && img !== null)
+  const images = (image ?? []).filter(cmsObjectNotNull)
   const count = images.length
 
   const { hovered, activeIndex, onMouseEnter, onMouseLeave } = useImageCycle(count, config)
@@ -46,15 +47,13 @@ export const InlineImageBlock: React.FC<InlineImageBlockProps> = ({ caption, ima
         </span>
       )}
 
-      <ImageFrame
+      <ImageHoverCycle
         images={images.slice(0, 1)}
         activeIndex={0}
         className="w-(--thumbnail-width) z-10"
       />
 
-      <ImageFrame
-        images={images}
-        activeIndex={activeIndex}
+      <span
         className={cn(
           'pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50',
           'w-[calc((var(--thumbnail-width)-var(--pop-distance))*var(--expanded-scale)+var(--pop-distance))]',
@@ -66,7 +65,8 @@ export const InlineImageBlock: React.FC<InlineImageBlockProps> = ({ caption, ima
             {activeIndex + 1}/{count}
           </span>
         )}
-      </ImageFrame>
+        <ImageHoverCycle images={images} activeIndex={activeIndex} />
+      </span>
     </span>
   )
 }

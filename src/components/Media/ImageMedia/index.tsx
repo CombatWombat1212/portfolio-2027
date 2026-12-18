@@ -2,6 +2,7 @@
 
 import type { StaticImageData } from 'next/image'
 
+import { cmsObjectNotNull } from '@/utilities/cmsObjectNotNull'
 import { cn } from '@/utilities/ui'
 import NextImage from 'next/image'
 import React from 'react'
@@ -63,7 +64,7 @@ export const ImageMedia: React.FC<MediaProps> = (props) => {
   let alt = altFromProps
   let src: StaticImageData | string = srcFromProps || ''
 
-  if (!src && resource && typeof resource === 'object') {
+  if (!src && cmsObjectNotNull(resource)) {
     const { alt: altFromResource, height: fullHeight, url, width: fullWidth } = resource
 
     width = fullWidth!
