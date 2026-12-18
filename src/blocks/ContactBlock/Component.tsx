@@ -5,5 +5,5 @@ import { SectionBlockWrapper } from '@/components/SectionBlock/SectionBlockWrapp
 import type { ContactBlock as ContactBlockProps } from '@/payload-types'
 
 export const ContactBlock: React.FC<ContactBlockProps> = (props) => {
-  return <SectionBlockWrapper />
+  return <SectionBlockWrapper id={props.id} />
 }

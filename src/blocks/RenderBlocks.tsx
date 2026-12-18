@@ -59,11 +59,10 @@ export const RenderBlocks: React.FC<{
               const anchorId = block.sectionId ? slugify(block.sectionId) : block.id || undefined
 
               return (
-                <div className="my-16" key={index} id={anchorId}>
+                <Fragment key={index}>
                   {/* @ts-expect-error there may be some mismatch between the expected types here */}
-
-                  <Block {...block} disableInnerContainer />
-                </div>
+                  <Block {...block} id={anchorId} disableInnerContainer />
+                </Fragment>
               )
             }
           }

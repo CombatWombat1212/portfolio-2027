@@ -5,5 +5,5 @@ import { SectionBlockWrapper } from '@/components/SectionBlock/SectionBlockWrapp
 import type { ExperienceListBlock as ExperienceListBlockProps } from '@/payload-types'
 
 export const ExperienceListBlock: React.FC<ExperienceListBlockProps> = (props) => {
-  return <SectionBlockWrapper />
+  return <SectionBlockWrapper id={props.id} />
 }

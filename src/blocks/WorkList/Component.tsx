@@ -10,6 +10,7 @@ import { WorkHighlightList } from './WorkHighlightList'
 import { WorkRestList } from './WorkRestList'
 
 export const WorkListBlock: React.FC<WorkListBlockProps> = ({
+  id,
   sectionTitle,
   work,
   highlightCount,
@@ -24,12 +25,22 @@ export const WorkListBlock: React.FC<WorkListBlockProps> = ({
   const hasWorkRest = workRest.length > 0
 
   return (
-    <SectionBlockWrapper className="flex flex-col">
-      {sectionTitle && <SectionBlockTitle>{sectionTitle}</SectionBlockTitle>}
+    <>
+      <SectionBlockWrapper
+        id={id}
+        innerClassName="flex flex-col"
+      >
+        {sectionTitle && <SectionBlockTitle>{sectionTitle}</SectionBlockTitle>}
+        {hasWorkHighlighted && <WorkHighlightList items={workHighlighted} />}
+      </SectionBlockWrapper>
 
-      {hasWorkHighlighted && <WorkHighlightList items={workHighlighted} />}
-
-      {hasWorkRest && <WorkRestList items={workRest} className="mt-36" />}
-    </SectionBlockWrapper>
+      <SectionBlockWrapper
+        id={id}
+        innerClassName="flex flex-col"
+        sectionClassName="overflow-hidden pb-32 -mb-32"
+      >
+        {hasWorkRest && <WorkRestList items={workRest} className="mt-36" />}
+      </SectionBlockWrapper>
+    </>
   )
 }

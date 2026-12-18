@@ -5,5 +5,5 @@ import { SectionBlockWrapper } from '@/components/SectionBlock/SectionBlockWrapp
 import type { FunListBlock as FunListBlockProps } from '@/payload-types'
 
 export const FunListBlock: React.FC<FunListBlockProps> = (props) => {
-  return <SectionBlockWrapper />
+  return <SectionBlockWrapper id={props.id} />
 }

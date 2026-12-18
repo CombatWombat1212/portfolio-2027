@@ -5,5 +5,5 @@ import { SectionBlockWrapper } from '@/components/SectionBlock/SectionBlockWrapp
 import type { WorkContentBlock as WorkContentBlockProps } from '@/payload-types'
 
 export const WorkContentBlock: React.FC<WorkContentBlockProps> = (props) => {
-  return <SectionBlockWrapper />
+  return <SectionBlockWrapper id={props.id} />
 }
