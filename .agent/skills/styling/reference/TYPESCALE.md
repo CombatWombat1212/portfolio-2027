@@ -17,6 +17,7 @@ https://www.figma.com/design/gPJTaWdV3vY7tFdrfMuBAB/Portfolio-2026?node-id=438-9
 | Heading 6 (pronouns) | `h6`, `.type-h6`, `.prose h6` | primary | `1.038rem` (16.611px) | 400 | 100% | -5% |
 | Body | `p`, `.type-body`, `.prose p` | secondary | `1rem` (16px) | 400 | 150% | -2% |
 | Caption | `.type-caption` | secondary | `0.875rem` (14px) | 400 | 150% | -2% |
+| Focus | `.type-focus` | secondary | `1.4375rem` (23px) | 400 | 100% | -5% |
 
 "primary" is `var(--font-primary)` and "secondary" is `var(--font-secondary)`. See [FONTS.md](FONTS.md).
 
@@ -24,6 +25,7 @@ https://www.figma.com/design/gPJTaWdV3vY7tFdrfMuBAB/Portfolio-2026?node-id=438-9
 
 - Use the semantic element when it fits (`<h2>`, `<p>`). It picks up its style automatically.
 - When the look and the meaning differ, use the class: `<h2 className="type-h4">` gives an h2 for the document outline that looks like an h4.
+- Badges in the BadgePile (Focus List block): `.type-focus` (class only, no element or `.prose` mapping).
 - Captions and other small text: `.type-caption`.
 - Don't restyle type with ad-hoc Tailwind (`text-[34px] font-semibold tracking-…`). If the design needs a style that doesn't exist, add it to the typescale (and Figma) rather than one-off overriding it.
 - `@layer base` resets `font-size` and `font-weight` on `h1`–`h6` (`unset`). The `@layer components` rules then win over that reset.
