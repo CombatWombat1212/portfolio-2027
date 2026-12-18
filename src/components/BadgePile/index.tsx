@@ -7,15 +7,34 @@ import { useEffect, useRef, useState } from 'react'
 import { ResetIcon } from '@/assets/icons/ResetIcon'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { clamp } from '@/utilities/clamp'
 import { cn } from '@/utilities/ui'
 
 import { createRectangle } from './utilities'
 
 const FLOOR_THICKNESS = 200
 const WALL_THICKNESS = 200
+const CEILING_THICKNESS = 200
+const CEILING_HEIGHT = 2000
+const GRAVITY = 2
+const DRAG_STIFFNESS = 0.8
+const DRAG_DAMPING = 0.15
+const FRICTION_AIR = 0.01
+const FRICTION = 0.3
+const FRICTION_STATIC = 0
+const SLOP = 0
+const SLEEPING = true
 const INVIEW_START = 0.5
 const OUTVIEW_PADDING = '50px'
 const RESET_HOLD_MS = 200
+
+// Matter's Mouse keeps its DOM listeners on the object, but its types don't list them
+type MouseWithListeners = Matter.Mouse & {
+  mousemove: EventListener
+  mousedown: EventListener
+  mouseup: EventListener
+  mousewheel: EventListener
+}
 
 export type BadgePileProps = {
   items: string[]
@@ -43,7 +62,10 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
     const group = groupRef.current
     if (!container || !group) return
 
-    const engine = Matter.Engine.create()
+    const engine = Matter.Engine.create({
+      gravity: { x: 0, y: GRAVITY },
+      enableSleeping: SLEEPING,
+    })
 
     const containerWidth = container.clientWidth
     const containerHeight = container.clientHeight
@@ -59,25 +81,34 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
 
     const leftWallRect = {
       x: -WALL_THICKNESS / 2,
-      y: containerHeight / 2,
+      y: (containerHeight - CEILING_HEIGHT) / 2,
       width: WALL_THICKNESS,
-      height: containerHeight,
+      height: containerHeight + CEILING_HEIGHT,
       options: { isStatic: true },
     }
 
     const rightWallRect = {
       x: containerWidth + WALL_THICKNESS / 2,
-      y: containerHeight / 2,
+      y: (containerHeight - CEILING_HEIGHT) / 2,
       width: WALL_THICKNESS,
-      height: containerHeight,
+      height: containerHeight + CEILING_HEIGHT,
+      options: { isStatic: true },
+    }
+
+    const ceilingRect = {
+      x: containerWidth / 2,
+      y: -CEILING_HEIGHT - CEILING_THICKNESS / 2,
+      width: containerWidth,
+      height: CEILING_THICKNESS,
       options: { isStatic: true },
     }
 
     const floor = createRectangle(floorRect)
     const leftWall = createRectangle(leftWallRect)
     const rightWall = createRectangle(rightWallRect)
+    const ceiling = createRectangle(ceilingRect)
 
-    Matter.Composite.add(engine.world, [floor, leftWall, rightWall])
+    Matter.Composite.add(engine.world, [floor, leftWall, rightWall, ceiling])
 
     const containerBounds = container.getBoundingClientRect()
     const badgeElements = Array.from(group.children) as HTMLElement[]
@@ -92,7 +123,15 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
         height: badgeBounds.height,
       }
 
-      const badge = createRectangle(badgeRect)
+      const badge = createRectangle({
+        ...badgeRect,
+        options: {
+          frictionAir: FRICTION_AIR,
+          friction: FRICTION,
+          frictionStatic: FRICTION_STATIC,
+          slop: SLOP,
+        },
+      })
 
       return { badgeElement, badgeRect, badge }
     })
@@ -112,12 +151,60 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
 
     Matter.Events.on(engine, 'afterUpdate', syncBadges)
 
+    // Dragging
+    const mouse = Matter.Mouse.create(container) as MouseWithListeners
+
+    // Cancel scroll capture to avoid inturrupting the page.
+    container.removeEventListener('wheel', mouse.mousewheel)
+    container.removeEventListener('touchstart', mouse.mousedown)
+    container.removeEventListener('touchmove', mouse.mousemove)
+    container.removeEventListener('touchend', mouse.mouseup)
+
+    // Move and release are watched on the whole window instead, so you can keep dragging above the line (or anywhere off the pile) and let go there
+    container.removeEventListener('mousemove', mouse.mousemove)
+    container.removeEventListener('mouseup', mouse.mouseup)
+    window.addEventListener('mousemove', mouse.mousemove)
+    window.addEventListener('mouseup', mouse.mouseup)
+
+    const mouseConstraint = Matter.MouseConstraint.create(engine, { mouse })
+    mouseConstraint.constraint.stiffness = DRAG_STIFFNESS
+    mouseConstraint.constraint.damping = DRAG_DAMPING
+    Matter.Composite.add(engine.world, mouseConstraint)
+
+    // Keep the point the drag spring pulls towards far enough inside the room (walls, floor, ceiling) that the held badge fits there. A stiff spring aimed past a wall would drag the badge through it
+    function clampDragTarget() {
+      const heldBody = mouseConstraint.body
+      if (!heldBody) return
+
+      // How far the held badge reaches from the point it's held by, in each direction (its rotated bounding box)
+      const { pointB } = mouseConstraint.constraint
+      const heldX = heldBody.position.x + (pointB?.x ?? 0)
+      const heldY = heldBody.position.y + (pointB?.y ?? 0)
+      const reachLeft = heldX - heldBody.bounds.min.x
+      const reachRight = heldBody.bounds.max.x - heldX
+      const reachUp = heldY - heldBody.bounds.min.y
+      const reachDown = heldBody.bounds.max.y - heldY
+
+      mouse.position.x = clamp(mouse.position.x, reachLeft, containerWidth - reachRight)
+      mouse.position.y = clamp(
+        mouse.position.y,
+        -CEILING_HEIGHT + reachUp,
+        containerHeight - reachDown,
+      )
+    }
+
+    Matter.Events.on(engine, 'beforeUpdate', clampDragTarget)
+
     const runner = Matter.Runner.create()
     Matter.Runner.run(runner, engine)
 
     return () => {
       Matter.Runner.stop(runner)
       Matter.Events.off(engine, 'afterUpdate', syncBadges)
+      Matter.Events.off(engine, 'beforeUpdate', clampDragTarget)
+      container.removeEventListener('mousedown', mouse.mousedown)
+      window.removeEventListener('mousemove', mouse.mousemove)
+      window.removeEventListener('mouseup', mouse.mouseup)
       Matter.Engine.clear(engine)
 
       // Reset
@@ -126,10 +213,18 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
   }, [isDropped])
 
   return (
-    <div ref={containerRef} aria-label={ariaLabel} className={cn('relative h-100 py-8', className)}>
+    <div
+      ref={containerRef}
+      aria-label={ariaLabel}
+      className={cn('relative h-100 py-8 overflow-hidden', className)}
+    >
       <div ref={groupRef} className="mx-auto max-w-300 flex flex-wrap justify-center gap-8">
         {items.map((item, i) => (
-          <Badge key={`${item}-${i}`} variant="focus">
+          <Badge
+            key={`${item}-${i}`}
+            variant="focus"
+            className="cursor-grab select-none active:cursor-grabbing"
+          >
             {item}
           </Badge>
         ))}
