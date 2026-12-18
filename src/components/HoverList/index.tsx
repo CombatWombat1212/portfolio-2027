@@ -1,6 +1,8 @@
 'use client'
 
+// TODO: Revisit and test once videos are in.
 // TODO: You can always return to adding spring tuning to the motion of the preview following the cursor. You can create a popover utility to tune it live, but honestly right now I kinda like that its as stock as possible, kinda fits the vibe of the site, I like how static it feels.
+// TODO: You could also go back to the version before you added the motion to follow the cursor, there's a lot of directions this could go but I like what you've got.
 
 import { cva } from 'class-variance-authority'
 import Link from 'next/link'
