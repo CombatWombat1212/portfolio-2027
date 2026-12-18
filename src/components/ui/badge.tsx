@@ -12,7 +12,7 @@ const badgeVariants = cva(
           'border-solid border-1 border-foreground bg-background text-foreground type-caption',
         secondary: 'bg-red-600 type-caption',
         focus:
-          'whitespace-nowrap border-2 border-foreground bg-background px-7 py-5.5 type-focus [text-box:trim-both_cap_alphabetic] h-fit',
+          'whitespace-nowrap border-2 border-foreground bg-background px-7 py-5 type-focus [text-box:trim-both_cap_alphabetic] h-fit',
       },
     },
     defaultVariants: {

@@ -13,13 +13,14 @@ import { cn } from '@/utilities/ui'
 import { EdgeLine, type EdgeLineHandle } from './EdgeLine'
 import { createRectangle } from './utilities'
 
+// TODO: You can still retune later if you want.
 const FLOOR_THICKNESS = 200
 const WALL_THICKNESS = 200
 const CEILING_THICKNESS = 200
 const CEILING_HEIGHT = 2000
 const GRAVITY = 2
 const DRAG_STIFFNESS = 0.8
-const DRAG_DAMPING = 0.05
+const DRAG_DAMPING = 0.1
 const FRICTION_AIR = 0.01
 const FRICTION = 0.3
 const FRICTION_STATIC = 0
