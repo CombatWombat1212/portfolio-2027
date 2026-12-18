@@ -7,7 +7,7 @@ import type { InlineImageBlock as InlineImageBlockProps } from '@/payload-types'
 import { cmsObjectNotNull } from '@/utilities/cmsObjectNotNull'
 import { cn } from '@/utilities/ui'
 
-import { ImageFrame } from './ImageFrame'
+import { ImageHoverCycle } from './ImageHoverCycle'
 import { useImageCycle } from './utilities/useImageCycle'
 
 const config = {
@@ -47,7 +47,7 @@ export const InlineImageBlock: React.FC<InlineImageBlockProps> = ({ caption, ima
         </span>
       )}
 
-      <ImageFrame
+      <ImageHoverCycle
         images={images.slice(0, 1)}
         activeIndex={0}
         className="w-(--thumbnail-width) z-10"
@@ -65,7 +65,7 @@ export const InlineImageBlock: React.FC<InlineImageBlockProps> = ({ caption, ima
             {activeIndex + 1}/{count}
           </span>
         )}
-        <ImageFrame images={images} activeIndex={activeIndex} />
+        <ImageHoverCycle images={images} activeIndex={activeIndex} />
       </span>
     </span>
   )

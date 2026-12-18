@@ -6,13 +6,13 @@ import { BrutalistShadow } from '@/components/BrutalistShadow'
 import { Media } from '@/components/Media'
 import { cn } from '@/utilities/ui'
 
-export type ImageFrameProps = {
+export type ImageHoverCycleProps = {
   images: MediaType[]
   activeIndex: number
   className?: string
 }
 
-export function ImageFrame({ images, activeIndex, className }: ImageFrameProps) {
+export function ImageHoverCycle({ images, activeIndex, className }: ImageHoverCycleProps) {
   return (
     <BrutalistShadow offset="var(--pop-distance)" stroke="0.125rem" className={className}>
       {images.map((img, i) => {
