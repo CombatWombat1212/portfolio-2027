@@ -1,7 +1,8 @@
 'use client'
 
 import Matter from 'matter-js'
-import { useEffect, useRef } from 'react'
+import { useInView } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
 
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/utilities/ui'
@@ -10,6 +11,8 @@ import { createRectangle } from './utilities'
 
 const FLOOR_THICKNESS = 200
 const WALL_THICKNESS = 200
+const INVIEW_START = 0.5
+const OUTVIEW_PADDING = '50px'
 
 export type BadgePileProps = {
   items: string[]
@@ -21,7 +24,18 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const groupRef = useRef<HTMLDivElement>(null)
 
+  const isArrived = useInView(containerRef, { amount: INVIEW_START })
+  const isNearby = useInView(containerRef, { margin: OUTVIEW_PADDING })
+  const [isDropped, setIsDropped] = useState(false)
+
   useEffect(() => {
+    if (isArrived) setIsDropped(true)
+    else if (!isNearby) setIsDropped(false)
+  }, [isArrived, isNearby])
+
+  useEffect(() => {
+    if (!isDropped) return
+
     const container = containerRef.current
     const group = groupRef.current
     if (!container || !group) return
@@ -102,8 +116,11 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
       Matter.Runner.stop(runner)
       Matter.Events.off(engine, 'afterUpdate', syncBadges)
       Matter.Engine.clear(engine)
+
+      // Reset
+      for (const { badgeElement } of badges) badgeElement.style.transform = ''
     }
-  }, [])
+  }, [isDropped])
 
   return (
     <div
