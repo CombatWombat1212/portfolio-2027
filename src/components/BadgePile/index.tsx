@@ -60,7 +60,35 @@ export function BadgePile({ items, className, ariaLabel }: BadgePileProps) {
 
     Matter.Composite.add(engine.world, [floor, leftWall, rightWall])
 
+    const badgeElement = container.children[0] as HTMLElement
+    const badgeBounds = badgeElement.getBoundingClientRect()
+    const containerBounds = container.getBoundingClientRect()
+
+    const badgeRect = {
+      x: badgeBounds.left - containerBounds.left + badgeBounds.width / 2,
+      y: badgeBounds.top - containerBounds.top + badgeBounds.height / 2,
+      width: badgeBounds.width,
+      height: badgeBounds.height,
+    }
+
+    const badge = createRectangle(badgeRect)
+
+    Matter.Composite.add(engine.world, badge)
+
+    function syncBadge() {
+      const offsetX = badge.position.x - badgeRect.x
+      const offsetY = badge.position.y - badgeRect.y
+      badgeElement.style.transform = `translate(${offsetX}px, ${offsetY}px) rotate(${badge.angle}rad)`
+    }
+
+    Matter.Events.on(engine, 'afterUpdate', syncBadge)
+
+    const runner = Matter.Runner.create()
+    Matter.Runner.run(runner, engine)
+
     return () => {
+      Matter.Runner.stop(runner)
+      Matter.Events.off(engine, 'afterUpdate', syncBadge)
       Matter.Engine.clear(engine)
     }
   }, [])
