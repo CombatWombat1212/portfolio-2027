@@ -74,6 +74,7 @@ export function HoverList({ items, ariaLabel, className }: HoverListProps) {
       ))}
 
       {active && <HoverListPreview image={active.item.image} style={{ top: active.centerY }} />}
+      
     </div>
   )
 }
