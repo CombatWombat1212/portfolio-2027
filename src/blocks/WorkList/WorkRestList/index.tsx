@@ -22,5 +22,5 @@ export function WorkRestList({ items, className }: WorkRestListProps) {
     }
   })
 
-  return <HoverList aria-label="Additional Work" items={hoverListItems} className={className} />
+  return <HoverList ariaLabel="Additional Work" items={hoverListItems} className={className} />
 }

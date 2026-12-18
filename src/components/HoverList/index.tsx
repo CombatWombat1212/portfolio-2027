@@ -13,13 +13,15 @@ export type HoverListItem = {
   ariaLabel?: string
 }
 
-export type HoverListProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'children'> & {
+export type HoverListProps = {
   items: HoverListItem[]
+  ariaLabel?: string
+  className?: string
 }
 
-export function HoverList({ items, className, ...props }: HoverListProps) {
+export function HoverList({ items, ariaLabel, className }: HoverListProps) {
   return (
-    <div {...props} className={cn('relative flex flex-col', className)}>
+    <div aria-label={ariaLabel} className={cn('relative flex flex-col', className)}>
       {items.map((item) => (
         <HoverListRow key={item.id} item={item} />
       ))}
